@@ -154,8 +154,8 @@ p.body{font-size:18px;line-height:1.75;color:var(--sub)}
 .card{padding:12px 12px 26px;min-height:250px;display:flex;flex-direction:column;transform-style:preserve-3d;position:relative;overflow:hidden}
 .card::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;bottom:-70px;background:var(--c);opacity:.28;filter:blur(10px);transition:transform .5s}
 .card:hover::before{transform:scale(1.5)}
-.card::after,.links a::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.7),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
-.card:hover::after,.links a:hover::after{opacity:1}
+.card::after,.links .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.7),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::after,.links .glass:hover::after{opacity:1}
 .card:hover{box-shadow:0 30px 70px -24px rgba(42,34,64,.35)}
 .card.reveal{transform:translateY(60px) rotateX(-24deg) scale(.96);transform-origin:50% 100%}
 .card.ready{transition:transform .35s var(--ease),box-shadow .35s}
@@ -201,11 +201,35 @@ p.body{font-size:18px;line-height:1.75;color:var(--sub)}
 .contact{text-align:center;justify-content:center}
 .contact .wrap{max-width:900px}
 .contact h2{font-size:clamp(40px,6vw,84px)}
-.links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
-.links a{position:relative;overflow:hidden;padding:26px 18px;text-align:left}
-.links a.ready{transition:opacity 1s var(--ease),transform 1s var(--ease),translate .4s var(--ease)}
+/* booking form: same glass tiles as before, two of them take input, the third sends */
+.links{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:40px}
+.links .glass{position:relative;overflow:hidden;display:block;width:100%;padding:26px 18px;text-align:left;font:inherit;color:inherit}
+.links .glass.ready{transition:opacity 1s var(--ease),transform 1s var(--ease),translate .4s var(--ease)}
 .links small{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:8px}
-.links b{font-size:17px;letter-spacing:-.02em;word-break:break-all}
+.links b{font-size:19px;letter-spacing:-.02em}
+.links label.glass{cursor:text}
+.links label.glass:focus-within{box-shadow:0 0 0 3px rgba(47,191,143,.4),0 20px 60px -24px rgba(42,34,64,.25)}
+.links input:not([type=checkbox]){display:block;width:100%;padding:2px 0 6px;border:0;border-bottom:2px dashed rgba(42,34,64,.2);border-radius:0;background:none;font:inherit;font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--ink);outline:0}
+.links input:not([type=checkbox]):focus{border-bottom:2px solid var(--green)}
+.links input::placeholder{color:rgba(94,86,116,.45);font-weight:600}
+.links [aria-invalid=true]{border-bottom-color:#D9485F!important;outline-color:#D9485F}
+.links .send{cursor:pointer;border:0;background:linear-gradient(135deg,var(--ink),#43356e);color:#fff}
+.links .send:hover{background:linear-gradient(135deg,var(--deep),var(--green))}
+.links .send small{color:rgba(255,255,255,.72)}
+.links .send:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.links .send:disabled{opacity:.65;cursor:progress}
+.links .agree{grid-column:1/-1;margin-top:4px;text-align:center;font-size:14px;color:var(--sub)}
+.links .agree label{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);cursor:pointer}
+.links .agree input{width:18px;height:18px;accent-color:var(--green)}
+.links .agree input[aria-invalid=true]{outline:2px solid #D9485F;outline-offset:2px}
+.links .agree em{font-style:normal;color:var(--deep)}
+.links .agree p{margin-top:6px;font-size:12.5px;line-height:1.6}
+.form-msg{grid-column:1/-1;min-height:1.6em;text-align:center;font-size:15px;font-weight:700}
+.form-msg.ok{color:var(--deep)}
+.form-msg.err{color:#D9485F}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.contact .alt{margin-top:14px;font-size:14px;color:var(--sub)}
+.contact .alt a{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
 /* footer with moving waves */
 footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);line-height:1.8;overflow:hidden}
@@ -249,8 +273,8 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 .ico::before{content:"";position:absolute;inset:5%;background:url(images/icons.webp) calc(var(--i) * 100% / 9) 0/1000% 100% no-repeat;mix-blend-mode:multiply;transform:scale(0) rotate(-40deg);transition:transform .9s cubic-bezier(.3,1.7,.5,1)}
 .ico.pop::before{transform:none;animation:icoFloat 4.6s ease-in-out 1.2s infinite}
 .ico::after{content:"";position:absolute;inset:-5px;border-radius:36%;border:2px solid var(--g,var(--green));opacity:0;pointer-events:none}
-:is(.value,.step,.links a):hover .ico::before{animation:icoJump .75s cubic-bezier(.3,1.6,.5,1)}
-:is(.value,.step,.links a):hover .ico::after{animation:icoRing .8s ease-out}
+:is(.value,.step,.links .glass):hover .ico::before{animation:icoJump .75s cubic-bezier(.3,1.6,.5,1)}
+:is(.value,.step,.links .glass):hover .ico::after{animation:icoRing .8s ease-out}
 @keyframes icoFloat{50%{transform:translateY(-4px) rotate(-5deg)}}
 @keyframes icoJump{30%{transform:translateY(-9px) scale(1.18) rotate(-10deg)}60%{transform:scale(.94) rotate(6deg)}}
 @keyframes icoRing{from{opacity:.9;transform:scale(.85)}to{opacity:0;transform:scale(1.4)}}
@@ -280,6 +304,7 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 @media (max-width:900px){
   .grid{grid-template-columns:1fr 1fr}
   .links{grid-template-columns:1fr 1fr}
+  .links .send{grid-column:1/-1}
 }
 @media (max-width:768px){
   .nav ul{display:none}
@@ -305,6 +330,8 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   .q-ic svg{width:18px;height:18px}
 }
 @media (max-width:640px){
+  .links label.glass{padding:22px 14px}
+  .links input:not([type=checkbox]){font-size:16px} /* 16px: phones don't zoom in on focus */
   .photo{height:clamp(260px,92vw,420px)}
   .photo img{object-position:70% 50%}
 }
@@ -339,13 +366,13 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
     <li><a href="#voucher">바우처</a></li>
     <li><a href="#news">소식</a></li>
   </ul>
-  <a class="btn primary" href="#contact">상담 문의</a>
+  <a class="btn primary" href="#contact">상담 신청</a>
 </header>
 
 <nav class="quick" aria-label="바로가기">
   <a class="q-top" href="#top"><i aria-hidden="true">▲</i><span class="q-t">TOP</span></a>
   <a href="https://blog.naver.com/wooriduri1004" target="_blank" rel="noopener"><span class="q-ic q-blog" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6 5h4.2l3.8 6V5H18v14h-4.2L10 13v6H6z"/></svg></span><span class="q-t">블로그</span></a>
-  <a href="#contact" data-soon="카카오톡 채널은 준비 중이에요. 아래 문의 채널로 연락해 주세요."><span class="q-ic q-kakao" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#3A1D1D" d="M12 4.2c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7s-4-7.1-9-7.1z"/></svg></span><span class="q-t">카카오톡</span></a>
+  <a href="#contact" data-soon="카카오톡 채널은 준비 중이에요. 아래에서 상담을 신청해 주세요."><span class="q-ic q-kakao" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#3A1D1D" d="M12 4.2c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7s-4-7.1-9-7.1z"/></svg></span><span class="q-t">카카오톡</span></a>
   <a href="https://www.instagram.com/wooriduri.center" target="_blank" rel="noopener"><span class="q-ic q-insta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.1" cy="6.9" r="1.1" fill="#fff" stroke="none"/></svg></span><span class="q-t">인스타</span></a>
 </nav>
 
@@ -468,15 +495,22 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
       <path pathLength="1" style="--dc:var(--green)" d="M24 48 C25 56 29 60 37 61 C29 62 25 66 24 74 C23 66 19 62 11 61 C19 60 23 56 24 48 Z"/>
     </svg>
     <div class="wrap">
-      <p class="eyebrow reveal">문의</p>
+      <p class="eyebrow reveal">상담 신청</p>
       <h2 class="reveal">아이의 이야기를<br><span class="grad">들려주세요</span></h2>
-      <p class="body reveal">프로그램 일정과 신청은 아래 채널로 편하게 물어봐 주세요.</p>
-      <div class="links">
-        <a class="glass reveal" href="tel:0318525567"><i class="ico" style="--i:6;--g:var(--sky)" aria-hidden="true"></i><small>전화</small><b>031-852-5567</b></a>
-        <a class="glass reveal" href="mailto:happydrawing2@naver.com"><i class="ico" style="--i:7;--g:var(--coral)" aria-hidden="true"></i><small>이메일</small><b>happydrawing2<br>@naver.com</b></a>
-        <a class="glass reveal" href="https://www.instagram.com/wooriduri.center" target="_blank" rel="noopener"><i class="ico" style="--i:8;--g:var(--lav)" aria-hidden="true"></i><small>인스타그램</small><b>@wooriduri.center</b></a>
-        <a class="glass reveal" href="https://blog.naver.com/wooriduri1004" target="_blank" rel="noopener"><i class="ico" style="--i:9;--g:var(--green)" aria-hidden="true"></i><small>네이버 블로그</small><b>우리두리 소식</b></a>
-      </div>
+      <p class="body reveal">이름과 전화번호를 남겨 주시면 확인 후 상담 일정을 연락드려요.</p>
+      <!-- no script: posts straight to the 우리두리 Google Form inbox, so names and numbers never land in a URL -->
+      <form class="links" id="apply" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSfDXnIgINoU25D516QRV0FgcZYbhMSY6_cTq7aMBgsG3kHNhg/formResponse">
+        <label class="glass reveal"><i class="ico" style="--i:3;--g:var(--green)" aria-hidden="true"></i><small>이름</small><input id="ap-name" name="entry.1161688276" autocomplete="name" maxlength="30" placeholder="홍길동" required></label>
+        <label class="glass reveal"><i class="ico" style="--i:6;--g:var(--sky)" aria-hidden="true"></i><small>전화번호</small><input id="ap-phone" name="entry.1166924153" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" pattern="0\d{1,2}-?\d{3,4}-?\d{4}" required></label>
+        <button class="glass reveal send" type="submit"><i class="ico" style="--i:5;--g:var(--coral)" aria-hidden="true"></i><small>상담 예약</small><b>신청하기 <span aria-hidden="true">→</span></b></button>
+        <input class="hp" id="ap-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="agree reveal">
+          <label><input type="checkbox" id="ap-agree" required> 개인정보 수집·이용에 동의해요 <em>(필수)</em></label>
+          <p>수집 항목: 이름, 전화번호 · 목적: 상담 예약 확인과 연락 · 보관: 우리두리가 관리하는 Google 드라이브, 상담 종료 후 1년 뒤 파기 · 동의하지 않으면 온라인 신청은 할 수 없고 전화로 신청할 수 있어요.</p>
+        </div>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="alt reveal">전화로도 신청할 수 있어요 · <a href="tel:0318525567">031-852-5567</a></p>
     </div>
   </section>
 </main>
@@ -560,7 +594,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && s
 document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
 
 /* cards and contact tiles: a light spot follows the pointer; program cards tilt and tint the 3D blob */
-document.querySelectorAll('.card, .links a, .photo').forEach(el => el.addEventListener('pointermove', e => {
+document.querySelectorAll('.card, .links .glass, .photo').forEach(el => el.addEventListener('pointermove', e => {
   const r = el.getBoundingClientRect();
   el.style.setProperty('--mx', e.clientX - r.left + 'px'); el.style.setProperty('--my', e.clientY - r.top + 'px');
   if (fine && el.classList.contains('card')) el.style.transform = `rotateY(${((e.clientX - r.left) / r.width - .5) * 12}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 12}deg) translateZ(10px)`;
@@ -571,7 +605,7 @@ document.querySelectorAll('.card').forEach(c => {
 });
 
 /* magnetic buttons; the fill grows from where the pointer came in */
-if (fine) document.querySelectorAll('.btn, .links a').forEach(b => {
+if (fine) document.querySelectorAll('.btn, .links .send').forEach(b => {
   const k = b.classList.contains('btn') ? .3 : .1;
   const at = e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', e.clientX - r.left + 'px'); b.style.setProperty('--y', e.clientY - r.top + 'px'); return r; };
   b.addEventListener('pointerenter', e => { at(e); b.classList.add('ready'); });
@@ -736,6 +770,32 @@ document.querySelectorAll('[data-soon]').forEach(a => a.addEventListener('click'
   toast.textContent = a.dataset.soon; toast.classList.add('on');
   clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 3200);
 }));
+
+/* booking form: name + phone go quietly to the 우리두리 Google Form inbox (no-cors: the reply can't be read, staff get an email per request) */
+const apForm = document.getElementById('apply'), apName = apForm.querySelector('#ap-name'), apPhone = apForm.querySelector('#ap-phone'), apAgree = apForm.querySelector('#ap-agree'), apSend = apForm.querySelector('.send'), apMsg = apForm.querySelector('.form-msg');
+apForm.noValidate = true; // Korean messages below instead of the browser bubbles
+const apSay = (t, ok) => { apMsg.textContent = t; apMsg.className = 'form-msg ' + (ok ? 'ok' : 'err'); };
+apPhone.addEventListener('input', () => { // 01012345678 -> 010-1234-5678, 0212345678 -> 02-1234-5678
+  const d = apPhone.value.replace(/\D/g, '').slice(0, 11), a = d.startsWith('02') ? 2 : 3, m = d.length - a > 7 ? 4 : 3;
+  apPhone.value = d.length <= a ? d : d.length <= a + m ? d.slice(0, a) + '-' + d.slice(a) : d.slice(0, a) + '-' + d.slice(a, a + m) + '-' + d.slice(a + m);
+});
+apForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (apSend.disabled) return;
+  const n = apName.value.trim(), p = apPhone.value.trim();
+  [apName, apPhone, apAgree].forEach(el => el.removeAttribute('aria-invalid'));
+  const bad = !n ? [apName, '이름을 적어 주세요.'] : !/^(01[016789]|02|0[3-9]\d)-?\d{3,4}-?\d{4}$/.test(p) ? [apPhone, '전화번호를 확인해 주세요. 예) 010-1234-5678'] : !apAgree.checked ? [apAgree, '개인정보 수집·이용에 동의해 주세요.'] : null;
+  if (bad) { bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); return apSay(bad[1]); }
+  if (apForm.querySelector('#ap-hp').value) return apSay('신청이 접수됐어요.', true); // only bots fill the hidden field
+  apSend.disabled = true; apSay('보내는 중이에요…', true);
+  try {
+    await fetch(apForm.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [apName.name]: n, [apPhone.name]: p }), signal: AbortSignal.timeout?.(15000) });
+    apForm.reset();
+    apSay(`${n}님, 신청이 접수됐어요! 확인 후 연락드릴게요.`, true);
+    const r = apSend.getBoundingClientRect(); window.fxBurst?.(r.left + r.width / 2, r.top + r.height / 2, '#2FBF8F', 26, 1);
+  } catch (err) { apSay('전송하지 못했어요. 잠시 뒤 다시 시도하거나 031-852-5567로 전화 주세요.'); }
+  apSend.disabled = false;
+});
 
 /* hero photo: assembles from paint tiles after the intro, bursts apart and comes back when clicked */
 const ph = hero.querySelector('.photo'), pim = ph.querySelector('img'), pcv = ph.querySelector('.pcv'), pctx = pcv.getContext('2d');
@@ -915,7 +975,7 @@ function start() {
 
   // --- scroll choreography: each section has a blob spot and a palette ---
   const sections = [...document.querySelectorAll('[data-scene]')];
-  const clear = [...document.querySelectorAll('.hero h1, .hero .side, .eyebrow, h2, p.body')], tp = new THREE.Vector3(); // text the toys keep away from
+  const clear = [...document.querySelectorAll('.hero h1, .hero .side, .eyebrow, h2, p.body, .links')], tp = new THREE.Vector3(); // text the toys keep away from
   const heroText = clear.filter(el => el.closest('.hero')); // the blob keeps off this one
   const X = mobile ? [0, 0, 0, 0, 0, 0] : [-2.2, -2.2, 2.6, -2.3, 2.2, 0];
   const Y = mobile ? [0, 0, 0, 0, 0, -2.6] : [0, 0, -.4, 0, 0, -2.7];
