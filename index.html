@@ -87,29 +87,35 @@ h2{font-size:clamp(34px,4.6vw,60px);line-height:1.12;letter-spacing:-.04em;font-
 p.body{font-size:18px;line-height:1.75;color:var(--sub)}
 .line{display:block;overflow:hidden;padding:0 .05em .22em;margin:0 -.05em -.22em}
 .line-in{display:inline-block;transform:translateY(110%) rotate(5deg);transform-origin:0 100%;transition:transform 1.1s var(--ease)}
-h2.in .line-in{transform:none}
+:is(h1,h2).in .line-in{transform:none}
 .squiggle{position:absolute;left:0;bottom:-.16em;width:100%;height:.32em;overflow:visible}
 .squiggle path{fill:none;stroke:url(#gg);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1) .75s}
-h2.in .squiggle path{stroke-dashoffset:0}
+:is(h1,h2).in .squiggle path{stroke-dashoffset:0}
 .sw{opacity:.2;transition:opacity .35s}
 .sw.lit{opacity:1}
 
-/* hero */
-.hero{padding-top:120px}
-#tfx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.title{font-size:clamp(84px,15vw,220px);line-height:.92;font-weight:900;letter-spacing:-.06em;margin:4px 0 26px}
-.title .w{display:inline-block;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.2s var(--ease) both,shine 8s linear infinite}
-.title .w:nth-child(2){animation-delay:.12s,0s}
-.title.pfx{opacity:0}
-.title.pfx .w{animation:none}
+/* hero: the blog's main photo, assembled from paint tiles */
+.hero{flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(20px,3vw,36px);padding:88px clamp(12px,2vw,28px) 40px}
+.hero .wrap{max-width:none;padding:0 clamp(6px,1.4vw,22px)}
+.photo{position:relative;height:clamp(280px,40vw,calc(100vh - 290px));border-radius:clamp(20px,2.4vw,36px);overflow:hidden;background:#F2E9DD;box-shadow:0 30px 80px -30px rgba(42,34,64,.35);isolation:isolate}
+.photo img{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;object-position:60% 50%;transition:transform .6s var(--ease)}
+.photo.px img{opacity:0;transition:none}
+.photo.px.done img{opacity:1;transition:opacity .8s,transform .6s var(--ease)}
+.pcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.photo.done .pcv{opacity:0;transition:opacity .8s .15s}
+.beam{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,252,236,.6) 45%,transparent 58%);mix-blend-mode:soft-light;transform:translateX(-120%);animation:beam 8s ease-in-out 3s infinite}
+@keyframes beam{40%,100%{transform:translateX(120%)}}
+.motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.motes i{position:absolute;top:100%;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fffbea,rgba(255,232,160,.7) 40%,transparent 70%);opacity:0;animation:mote var(--d) linear var(--dl) infinite}
+@keyframes mote{15%{opacity:.95}85%{opacity:.6}100%{opacity:0;transform:translate(var(--x),-62vh)}}
+.photo::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.3),transparent 50%);opacity:0;transition:opacity .35s;pointer-events:none}
+.photo:hover::after{opacity:1}
+.hero-text{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 40px;flex-wrap:wrap}
+.hero h1{font-size:clamp(30px,3.4vw,52px);line-height:1.15;letter-spacing:-.04em;font-weight:850}
+.hero .side{max-width:460px}
 @keyframes rise{from{transform:translateY(60%) rotate(4deg);opacity:0}to{transform:none;opacity:1}}
-@keyframes shine{to{background-position:-200% 0}}
-.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.7;color:var(--sub);margin-bottom:34px}
-.lead strong{color:var(--ink)}
+.lead{font-size:clamp(17px,1.4vw,20px);line-height:1.7;color:var(--sub);margin-bottom:20px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.scroll-hint{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:10px}
-.scroll-hint::after{content:"";width:2px;height:40px;border-radius:2px;background:linear-gradient(var(--green),transparent);animation:drip 1.8s ease-in-out infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* marquee: green band, moved by script with the scroll */
 .marquee{position:relative;z-index:1;overflow:hidden;padding:22px 0;background:linear-gradient(90deg,var(--deep),var(--green) 50%,var(--deep));color:#fff;transform:rotate(-2deg);margin:-20px -2vw 0;box-shadow:0 20px 50px -20px rgba(29,122,96,.55)}
@@ -126,7 +132,6 @@ h2.in .squiggle path{stroke-dashoffset:0}
 .doodle.in path{stroke-dashoffset:0}
 .doodle.in{animation:bob 7s ease-in-out 2s infinite}
 @keyframes bob{50%{transform:translateY(-10px) rotate(5deg)}}
-.d-spark{width:110px;left:calc(50% - 10px);top:calc(50% - 300px)}
 .d-heart{width:74px;left:calc(50% + 480px);top:calc(50% - 330px);--dc:var(--coral)}
 .d-swirl{width:96px;left:calc(50% - 250px);top:120px}
 .d-arrow{width:130px;left:calc(50% - 142px);top:calc(50% - 322px);--dc:var(--deep)}
@@ -214,7 +219,7 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 /* reveal */
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .reveal.in{opacity:1;transform:none}
-h2.reveal,.doodle.reveal{opacity:1;transform:none}
+:is(h1,h2).reveal,.doodle.reveal{opacity:1;transform:none}
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:20}
 
 @media (max-width:900px){
@@ -224,7 +229,8 @@ h2.reveal,.doodle.reveal{opacity:1;transform:none}
 @media (max-width:768px){
   .nav ul{display:none}
   section{padding:110px 22px 80px}
-  .hero{align-items:flex-end;padding-bottom:120px}
+  .hero{padding:84px 12px 44px}
+  .hero-text{flex-direction:column;align-items:flex-start}
   .right .col{margin-left:0}
   .grid{grid-template-columns:1fr}
   .card{min-height:0}
@@ -232,9 +238,12 @@ h2.reveal,.doodle.reveal{opacity:1;transform:none}
   .voucher-card,.news-card{padding:26px}
   .news-card{grid-template-columns:1fr}
   .d-heart,.d-arrow,.d-snow{display:none}
-  .d-spark{width:64px;left:auto;right:6%;top:46%}
   .d-swirl{width:60px;left:auto;right:6%;top:70px}
   .d-spark2{width:60px;left:auto;right:6%;top:70px}
+}
+@media (max-width:640px){
+  .photo{height:clamp(260px,92vw,420px)}
+  .photo img{object-position:70% 50%}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -271,22 +280,25 @@ h2.reveal,.doodle.reveal{opacity:1;transform:none}
 
 <main>
   <section class="hero" id="top" data-scene>
-    <canvas id="tfx" aria-hidden="true"></canvas>
-    <svg class="doodle d-spark reveal" viewBox="0 0 100 100" aria-hidden="true">
-      <path pathLength="1" d="M60 6 C61 19 67 25 80 26 C67 27 61 33 60 46 C59 33 53 27 40 26 C53 25 59 19 60 6 Z"/>
-      <path pathLength="1" style="--dc:var(--yellow)" d="M24 48 C25 56 29 60 37 61 C29 62 25 66 24 74 C23 66 19 62 11 61 C19 60 23 56 24 48 Z"/>
-      <path pathLength="1" style="--dc:var(--sky)" d="M78 64 C78.6 70 81 72.4 87 73 C81 73.6 78.6 76 78 82 C77.4 76 75 73.6 69 73 C75 72.4 77.4 70 78 64 Z"/>
-    </svg>
-    <div class="wrap">
-      <p class="eyebrow reveal">경기도 양주 · 아동·청소년 교육·심리·돌봄</p>
-      <h1 class="title" aria-label="우리두리"><span class="w">우리</span><span class="w">두리</span></h1>
-      <p class="lead reveal">아이들의 <strong>밝은 웃음</strong>과 <strong>건강한 성장</strong>을 함께합니다.<br>미술과 음악으로 마음을 잇는 우리두리사회적협동조합</p>
-      <div class="cta reveal">
-        <a class="btn primary" href="#programs">프로그램 보기</a>
-        <a class="btn ghost" href="#voucher">2027 바우처 신규 모집</a>
+    <div class="photo">
+      <img src="images/wooriduri-main.jpg" width="2356" height="586" fetchpriority="high" alt="우리두리사회적협동조합 로고와 '교육과 마음을 잇고, 함께 성장하는 우리두리' 문구, 할머니·할아버지와 아이들이 함께 누워 웃고 있는 사진">
+      <canvas class="pcv" aria-hidden="true"></canvas>
+      <i class="beam" aria-hidden="true"></i>
+      <div class="motes" aria-hidden="true"></div>
+    </div>
+    <div class="wrap hero-text">
+      <div>
+        <p class="eyebrow reveal">우리두리사회적협동조합 · 경기도 양주</p>
+        <h1>아이들의 <span class="grad">밝은 웃음</span>과<br>건강한 성장을 함께합니다</h1>
+      </div>
+      <div class="side">
+        <p class="lead reveal">미술과 음악으로 마음을 잇는 <span style="white-space:nowrap">아동·청소년</span> <span style="white-space:nowrap">교육·심리·돌봄</span> 기관입니다.</p>
+        <div class="cta reveal">
+          <a class="btn primary" href="#programs">프로그램 보기</a>
+          <a class="btn ghost" href="#voucher">2027 바우처 신규 모집</a>
+        </div>
       </div>
     </div>
-    <div class="scroll-hint">SCROLL</div>
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="track">
@@ -423,7 +435,7 @@ else { addEventListener('load', () => setTimeout(endIntro, Math.max(0, 1400 - pe
 
 /* headings: each line slides up out of a mask; gradient words get a hand-drawn underline */
 const SQ = '<svg class="squiggle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 14 C30 3 52 22 78 12 S128 4 152 13 S204 22 230 11 S280 6 297 12"/></svg>';
-document.querySelectorAll('h2').forEach(h => {
+document.querySelectorAll('h1, h2').forEach(h => {
   h.classList.add('reveal'); // every heading gets the line reveal, also the one inside the voucher card
   h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map((p, i) => `<span class="line"><span class="line-in" style="transition-delay:${i * 130}ms">${p.trim()}</span></span>`).join('');
   h.querySelectorAll('.grad').forEach(g => g.insertAdjacentHTML('beforeend', SQ));
@@ -445,7 +457,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   };
   if (window.introAt || !hero.contains(el)) show(); else addEventListener('introdone', show, { once: true });
 }), { threshold: .15 });
-document.querySelectorAll('.reveal').forEach((el, i) => { if (!el.matches('h2,.doodle')) el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+document.querySelectorAll('.reveal').forEach((el, i) => { if (!el.matches('h1,h2,.doodle')) el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
 
 /* scroll: progress bar + lit words */
 const bar = document.querySelector('.progress');
@@ -469,7 +481,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && s
 document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
 
 /* cards and contact tiles: a light spot follows the pointer; program cards tilt and tint the 3D blob */
-document.querySelectorAll('.card, .links a').forEach(el => el.addEventListener('pointermove', e => {
+document.querySelectorAll('.card, .links a, .photo').forEach(el => el.addEventListener('pointermove', e => {
   const r = el.getBoundingClientRect();
   el.style.setProperty('--mx', e.clientX - r.left + 'px'); el.style.setProperty('--my', e.clientY - r.top + 'px');
   if (fine && el.classList.contains('card')) el.style.transform = `rotateY(${((e.clientX - r.left) / r.width - .5) * 12}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 12}deg) translateZ(10px)`;
@@ -493,7 +505,7 @@ if (fine && !reduce) {
   const cur = document.querySelector('.cursor'), dot = cur.querySelector('.c-dot'), ring = cur.querySelector('.c-ring');
   let x = -100, y = -100, rx = -100, ry = -100, hot = false;
   root.classList.add('has-cursor');
-  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; hot = !!e.target.closest?.('a,button,.card'); }, { passive: true });
+  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; hot = !!e.target.closest?.('a,button,.card,.photo'); }, { passive: true });
   addEventListener('pointerdown', () => cur.classList.add('down'));
   addEventListener('pointerup', () => cur.classList.remove('down'));
   document.addEventListener('pointerout', e => { if (!e.relatedTarget) x = y = rx = ry = -100; });
@@ -558,7 +570,9 @@ function fxBurst(x, y, col, n = 22, p = 1) {
 }
 window.fxBurst = fxBurst;
 if (fine && !reduce) addEventListener('pointermove', e => { trail.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (trail.length > 32) trail.shift(); }, { passive: true });
+addEventListener('pointermove', e => { window.no3D = !!e.target.closest?.('.photo'); }, { passive: true });
 addEventListener('click', e => {
+  if (e.target.closest('.photo')) return fxBurst(e.clientX, e.clientY, null, 30, 1.1); // the photo has its own tile burst; no 3D picking behind it
   if (e.target.closest('a,button,.glass')) return fxBurst(e.clientX, e.clientY, '#2FBF8F', 14, .7); // links and cards: small splash, never pop a toy behind them
   const hit = window.pick3D ? window.pick3D(e.clientX, e.clientY) : null;
   if (hit && hit.type === 'toy') fxBurst(e.clientX, e.clientY, hit.color, 40, 1.4);
@@ -604,78 +618,48 @@ function fxLoop(t) {
 }
 requestAnimationFrame(fxLoop);
 
-/* hero title made of paint particles: they spray out of the blob, scatter from the pointer, burst on click */
+/* hero photo: assembles from paint tiles after the intro, bursts apart and comes back when clicked */
+const ph = hero.querySelector('.photo'), pim = ph.querySelector('img'), pcv = ph.querySelector('.pcv'), pctx = pcv.getContext('2d');
 if (reduce) return;
-const h1 = hero.querySelector('.title'), tcv = document.getElementById('tfx'), tc = tcv.getContext('2d');
-const NB = 16, cols = (() => {
-  const x = Object.assign(document.createElement('canvas'), { width: NB, height: 1 }).getContext('2d'), lg = x.createLinearGradient(0, 0, NB, 0);
-  [[0, '#2FBF8F'], [.25, '#5FD6B4'], [.45, '#9BE37A'], [.72, '#7DB8FF'], [1, '#A98BFF']].forEach(s => lg.addColorStop(...s));
-  x.fillStyle = lg; x.fillRect(0, 0, NB, 1);
-  const d = x.getImageData(0, 0, NB, 1).data;
-  return [...Array(NB)].map((_, i) => `rgb(${d[i * 4]},${d[i * 4 + 1]},${d[i * 4 + 2]})`);
-})();
-let P = [], tw = 0, th = 0, builtAt = 0, heroOn = true;
-const tm = { x: -1e4, y: -1e4 }, R = fine ? 110 : 70;
-async function buildTitle(first) {
-  try { await document.fonts.load('900 100px "Pretendard Variable"', '우리두리'); } catch (e) {}
-  h1.classList.add('pfx'); // hide the DOM text and stop its entrance animation so we measure final positions
-  const dpr = Math.min(devicePixelRatio, 2), hr = hero.getBoundingClientRect(), tr = h1.getBoundingClientRect(), cs = getComputedStyle(h1), fs = parseFloat(cs.fontSize);
-  tw = hr.width; th = hr.height; tcv.width = tw * dpr; tcv.height = th * dpr; tc.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const pad = Math.round(fs * .25), ow = Math.ceil(tr.width) + pad * 2, oh = Math.ceil(tr.height) + pad * 2;
-  const o = Object.assign(document.createElement('canvas'), { width: ow, height: oh }).getContext('2d', { willReadFrequently: true });
-  o.font = `900 ${fs}px "Pretendard Variable", Pretendard, sans-serif`;
-  if ('letterSpacing' in o) o.letterSpacing = cs.letterSpacing;
-  o.textBaseline = 'middle';
-  let x0 = Infinity, x1 = -Infinity;
-  h1.querySelectorAll('.w').forEach(w => { const r = w.getBoundingClientRect(); x0 = Math.min(x0, r.left); x1 = Math.max(x1, r.right); o.fillText(w.textContent, r.left - tr.left + pad, r.top - tr.top + pad + r.height / 2); });
-  const data = o.getImageData(0, 0, ow, oh).data, step = Math.max(2, Math.round(fs / 55));
-  const ox = tr.left - hr.left - pad, oy = tr.top - hr.top - pad, gx = x0 - tr.left + pad, gw = Math.max(1, x1 - x0);
-  const desk = innerWidth > 768, bx = desk ? tw * .72 : tw * .5, by = desk ? th * .5 : th * .27; // where the blob sits
-  P = [];
-  for (let y = 0; y < oh; y += step) for (let x = 0; x < ow; x += step) {
-    if (data[(y * ow + x) * 4 + 3] < 128) continue;
-    const hx = ox + x, hy = oy + y, u = Math.min(.999, Math.max(0, (x - gx) / gw)), a = Math.random() * 6.283, q = 30 + Math.random() * 140;
-    const sx = first ? bx + Math.cos(a) * q : hx, sy = first ? by + Math.sin(a) * q : hy;
-    P.push({ hx, hy, x: sx, y: sy, sx, sy, cx: (sx + hx) / 2 + (Math.random() - .5) * 320, cy: Math.min(sy, hy) - 60 - Math.random() * 220, vx: 0, vy: 0, b: u * NB | 0, d: first ? u * .6 + Math.random() * .35 : -1, r: step * (.55 + Math.random() * .25), g: Math.random() < .3 ? Math.random() * 6.283 : -1, gs: 1 + Math.random() * 2 });
-  }
-  builtAt = performance.now() / 1000;
-  if (!P.length) h1.classList.remove('pfx');
+ph.querySelector('.motes').innerHTML = Array.from({ length: 16 }, () => `<i style="left:${Math.random() * 100}%;--s:${4 + Math.random() * 8}px;--d:${7 + Math.random() * 7}s;--dl:${-Math.random() * 14}s;--x:${(Math.random() - .5) * 120}px"></i>`).join('');
+if (fine) addEventListener('pointermove', e => { if (!ph.classList.contains('px') || ph.classList.contains('done')) pim.style.transform = `translate(${(e.clientX / innerWidth - .5) * -18}px,${(e.clientY / innerHeight - .5) * -12}px)`; }, { passive: true });
+ph.classList.add('px'); // the photo stays hidden until the tiles take over; any error shows it plainly
+let T = [], tW = 0, tH = 0, st = 6, img, buf, run = false, t0 = 0;
+async function tiles() {
+  await pim.decode();
+  const fr = ph.getBoundingClientRect(), ir = pim.getBoundingClientRect(), nw = pim.naturalWidth, nh = pim.naturalHeight;
+  tW = Math.round(fr.width); tH = Math.round(fr.height); pcv.width = tW; pcv.height = tH;
+  const o = Object.assign(document.createElement('canvas'), { width: tW, height: tH }).getContext('2d', { willReadFrequently: true });
+  const s = Math.max(ir.width / nw, ir.height / nh), [ox, oy] = getComputedStyle(pim).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+  o.drawImage(pim, ir.left - fr.left + (ir.width - nw * s) * ox, ir.top - fr.top + (ir.height - nh * s) * oy, nw * s, nh * s);
+  const src = new Uint32Array(o.getImageData(0, 0, tW, tH).data.buffer);
+  st = Math.max(4, Math.round(tW / 240)); img = pctx.createImageData(tW, tH); buf = new Uint32Array(img.data.buffer); T = [];
+  for (let y = 0; y < tH; y += st) for (let x = 0; x < tW; x += st)
+    T.push({ hx: x, hy: y, x: x + (Math.random() - .5) * tW * .8, y: y + (Math.random() - .5) * tH * 1.2, vx: 0, vy: 0, c: src[y * tW + x] | 0xFF000000, d: x / tW * .7 + Math.random() * .35 });
 }
-addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); tm.x = e.clientX - r.left; tm.y = e.clientY - r.top; }, { passive: true });
-addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') tm.x = tm.y = -1e4; });
-hero.addEventListener('click', e => {
-  const r = hero.getBoundingClientRect(), tr = h1.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
-  if (e.clientY < tr.top - 80 || e.clientY > tr.bottom + 80) return;
-  for (const p of P) { if (p.d >= 0) continue; const dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy) || 1, f = 1800 / (d + 60) * (.6 + Math.random() * .8); p.vx += dx / d * f; p.vy += dy / d * f; }
+function tileLoop(now) {
+  const t = now / 1000 - t0; let moving = 0;
+  buf.fill(0);
+  for (const p of T) {
+    if (t < p.d) { moving++; continue; }
+    const dx = p.hx - p.x, dy = p.hy - p.y;
+    if (dx * dx + dy * dy > .25 || p.vx * p.vx + p.vy * p.vy > .01) { p.vx = (p.vx + dx * .07) * .8; p.vy = (p.vy + dy * .07) * .8; p.x += p.vx; p.y += p.vy; moving++; }
+    else { p.x = p.hx; p.y = p.hy; p.vx = p.vy = 0; }
+    const x0 = Math.max(0, p.x | 0), x1 = Math.min(tW, (p.x | 0) + st);
+    for (let y = Math.max(0, p.y | 0), y1 = Math.min(tH, (p.y | 0) + st); y < y1; y++) buf.fill(p.c, y * tW + x0, y * tW + x1);
+  }
+  pctx.putImageData(img, 0, 0);
+  if (moving) requestAnimationFrame(tileLoop); else { run = false; ph.classList.add('done'); }
+}
+function play() { if (run || !T.length) return; run = true; t0 = performance.now() / 1000; ph.classList.remove('done'); requestAnimationFrame(tileLoop); }
+tiles().then(() => { if (window.introAt) play(); else addEventListener('introdone', play, { once: true }); }).catch(() => ph.classList.remove('px'));
+ph.addEventListener('click', e => {
+  if (run || !T.length) return;
+  const r = ph.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
+  for (const p of T) { const dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy) || 1, f = 5200 / (d + 90) * (.5 + Math.random()); p.d = 0; p.vx += dx / d * f; p.vy += dy / d * f; }
+  play();
 });
-new IntersectionObserver(es => { heroOn = es[0].isIntersecting; }).observe(hero);
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => buildTitle(false), 200); });
-const ease = k => 1 - Math.pow(1 - k, 3);
-function titleLoop(now) {
-  requestAnimationFrame(titleLoop);
-  if (!P.length || !heroOn) return;
-  const t = now / 1000, k0 = window.introAt ? t - Math.max(window.introAt, builtAt) : -1, paths = cols.map(() => new Path2D()), glit = new Path2D();
-  for (const p of P) {
-    let rr = p.r;
-    if (p.d >= 0) {
-      const k = k0 < 0 ? 0 : Math.max(0, Math.min(1, (k0 - p.d) / 1.2)), e = ease(k), i = 1 - e;
-      p.x = i * i * p.sx + 2 * i * e * p.cx + e * e * p.hx; p.y = i * i * p.sy + 2 * i * e * p.cy + e * e * p.hy;
-      rr = p.r * Math.min(1, k * 3);
-      if (k >= 1) p.d = -1;
-      if (rr < .3) continue;
-    } else {
-      const dx = p.x - tm.x, dy = p.y - tm.y, d2 = dx * dx + dy * dy;
-      if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 4.5; p.vx += dx / d * f; p.vy += dy / d * f; }
-      p.vx = (p.vx + (p.hx - p.x) * .05) * .86; p.vy = (p.vy + (p.hy - p.y) * .05) * .86; p.x += p.vx; p.y += p.vy;
-    }
-    paths[p.b].moveTo(p.x + rr, p.y); paths[p.b].arc(p.x, p.y, rr, 0, 6.283);
-    if (p.g >= 0 && Math.sin(t * p.gs + p.g) > .985) { glit.moveTo(p.x + rr, p.y); glit.arc(p.x, p.y, rr, 0, 6.283); }
-  }
-  tc.clearRect(0, 0, tw, th);
-  paths.forEach((pa, i) => { tc.fillStyle = cols[i]; tc.fill(pa); });
-  tc.fillStyle = '#fff'; tc.fill(glit);
-}
-buildTitle(true).then(() => requestAnimationFrame(titleLoop));
+let prt; addEventListener('resize', () => { clearTimeout(prt); prt = setTimeout(() => { if (!run && T.length) tiles().then(() => T.forEach(p => { p.x = p.hx; p.y = p.hy; })); }, 250); });
 })();
 </script>
 <script type="importmap">
@@ -812,9 +796,9 @@ function start() {
 
   // --- scroll choreography: each section has a blob spot and a palette ---
   const sections = [...document.querySelectorAll('[data-scene]')];
-  const X = mobile ? [0, 0, 0, 0, 0, 0] : [2.4, -2.2, 2.6, -2.3, 2.2, 0];
-  const Y = mobile ? [1.6, 0, 0, 0, 0, -2.6] : [0, 0, -.4, 0, 0, -2.7];
-  const S = mobile ? [.8, .7, .6, .7, .7, .9] : [1, .95, .75, .95, .95, 1.3];
+  const X = mobile ? [0, 0, 0, 0, 0, 0] : [-2.2, -2.2, 2.6, -2.3, 2.2, 0];
+  const Y = mobile ? [0, 0, 0, 0, 0, -2.6] : [0, 0, -.4, 0, 0, -2.7];
+  const S = mobile ? [0, .7, .6, .7, .7, .9] : [0, .95, .75, .95, .95, 1.3]; // hidden behind the hero photo, grows in on scroll
   const P = [
     [0x2FBF8F, 0x9BE37A, 0x5FD6B4, 0x7DB8FF], // hero
     [0x2FBF8F, 0x5FD6B4, 0x9BE37A, 0xB8F2E0], // about
@@ -873,7 +857,7 @@ function start() {
     mx += (tx - mx) * dt * 2.5; my += (ty - my) * dt * 2.5;
 
     // hover (checked every frame, since things also move under a still pointer while scrolling)
-    const h = px == null ? null : cast(px, py);
+    const h = px == null || window.no3D ? null : cast(px, py); // nothing to pick behind the opaque hero photo
     hoverToy = h && h.toy || null; overBlob = !!(h && h.blob);
     if (overBlob) hitDir.lerp(h.blob, .35).normalize();
     root.classList.toggle('over3d', !!h);
