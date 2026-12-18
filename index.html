@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리두리사회적협동조합 | 아이들의 밝은 웃음과 건강한 성장</title>
+<meta name="description" content="경기도 양주의 아동·청소년 교육·심리·돌봄 전문기관. 미술심리상담, 미술재활, 문화예술교육, 디지털 드로잉, 바이올린, 지역사회 연계 프로그램.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FFF8F1; --ink:#2A2240; --sub:#5E5674; --line:rgba(42,34,64,.08);
+  --coral:#FF8FA3; --yellow:#FFC94D; --mint:#5FD6B4; --sky:#7DB8FF; --lav:#A98BFF;
+  --grad:linear-gradient(100deg,var(--coral),var(--yellow) 30%,var(--mint) 60%,var(--sky) 80%,var(--lav));
+  --glass:rgba(255,255,255,.58); --r:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg-blobs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.bg-blobs i:nth-child(1){width:46vw;height:46vw;background:#FFD9E1;left:-12vw;top:-10vw}
+.bg-blobs i:nth-child(2){width:40vw;height:40vw;background:#D8F5EC;right:-10vw;top:30vh}
+.bg-blobs i:nth-child(3){width:38vw;height:38vw;background:#E4DBFF;left:20vw;bottom:-14vw}
+main,header,footer{position:relative;z-index:1}
+
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:28px;padding:10px 12px 10px 22px;border-radius:999px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px -12px rgba(42,34,64,.18);width:min(960px,calc(100% - 24px));justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo b{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,var(--coral),var(--yellow),var(--mint),var(--sky),var(--lav),var(--coral));box-shadow:inset 0 -4px 8px rgba(0,0,0,.08)}
+.logo small{font-weight:600;font-size:12px;color:var(--sub)}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:15px;font-weight:600;color:var(--sub)}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--ink);color:#fff;box-shadow:0 12px 30px -10px rgba(42,34,64,.6)}
+.btn.ghost{background:rgba(255,255,255,.7);border:1px solid rgba(42,34,64,.12)}
+.nav .btn{padding:10px 18px;font-size:14px}
+
+/* layout */
+section{min-height:100vh;padding:140px 6vw 100px;display:flex;align-items:center}
+.wrap{width:100%;max-width:1200px;margin:0 auto}
+.col{max-width:560px}
+.right .col{margin-left:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--sub);letter-spacing:.02em;margin-bottom:22px}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--grad)}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.12;letter-spacing:-.04em;font-weight:850;margin-bottom:22px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.body{font-size:18px;line-height:1.75;color:var(--sub)}
+
+/* hero */
+.hero{padding-top:120px;position:relative}
+.title{font-size:clamp(84px,15vw,220px);line-height:.92;font-weight:900;letter-spacing:-.06em;margin:4px 0 26px}
+.title .w{display:inline-block;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.2s cubic-bezier(.2,.9,.2,1) both,shine 8s linear infinite}
+.title .w:nth-child(2){animation-delay:.12s,0s}
+@keyframes rise{from{transform:translateY(60%) rotate(4deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes shine{to{background-position:-200% 0}}
+.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.7;color:var(--sub);margin-bottom:34px}
+.lead strong{color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint::after{content:"";width:2px;height:40px;border-radius:2px;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.marquee{position:relative;z-index:1;overflow:hidden;padding:22px 0;background:var(--ink);color:#fff;transform:rotate(-2deg);margin:-20px -2vw 0;box-shadow:0 20px 50px -20px rgba(42,34,64,.5)}
+.marquee div{display:flex;gap:48px;width:max-content;animation:flow 28s linear infinite;font-size:clamp(20px,2.4vw,30px);font-weight:800;letter-spacing:-.02em}
+.marquee span{display:flex;align-items:center;gap:48px}
+.marquee span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--grad)}
+@keyframes flow{to{transform:translateX(-50%)}}
+
+/* glass cards */
+.glass{background:var(--glass);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.85);border-radius:var(--r);box-shadow:0 20px 60px -24px rgba(42,34,64,.25)}
+.values{display:grid;gap:14px;margin-top:34px}
+.value{display:flex;gap:18px;padding:22px 24px;align-items:flex-start}
+.value .dot{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:16px}
+.value h3{font-size:18px;margin-bottom:4px;letter-spacing:-.02em}
+.value p{font-size:15px;line-height:1.6;color:var(--sub)}
+.note{margin-top:18px;font-size:14px;color:var(--sub);line-height:1.6;padding-left:14px;border-left:3px solid var(--mint)}
+
+/* programs */
+.programs .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.programs .head p{max-width:380px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
+.card{padding:30px 28px 28px;min-height:250px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.9,.2,1),box-shadow .35s;transform-style:preserve-3d;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;top:-60px;background:var(--c);opacity:.28;filter:blur(10px);transition:transform .5s}
+.card:hover::before{transform:scale(1.5)}
+.card:hover{box-shadow:0 30px 70px -24px rgba(42,34,64,.35)}
+.card .num{font-size:14px;font-weight:800;color:var(--c2);margin-bottom:auto;letter-spacing:.06em}
+.card h3{font-size:24px;letter-spacing:-.03em;margin:40px 0 10px;transform:translateZ(30px)}
+.card p{font-size:15px;line-height:1.65;color:var(--sub);transform:translateZ(20px)}
+.fine{margin-top:22px;font-size:13px;color:var(--sub)}
+
+/* voucher */
+.voucher-card{padding:40px}
+.badge{display:inline-flex;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;margin-bottom:18px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0}
+.step{padding:18px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid var(--line)}
+.step small{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.step b{font-size:17px;letter-spacing:-.02em}
+.step.on{background:var(--ink);color:#fff}
+.step.on small{color:rgba(255,255,255,.7)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.chip{padding:9px 14px;border-radius:999px;font-size:14px;font-weight:700;background:#fff;border:1px solid var(--line)}
+.info{font-size:15px;line-height:1.8;color:var(--sub)}
+.info b{color:var(--ink)}
+.link{display:inline-flex;margin-top:20px;font-weight:700;border-bottom:2px solid var(--coral);padding-bottom:2px}
+
+/* news */
+.news-card{padding:34px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.cal{width:110px;height:120px;border-radius:24px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 30px -14px rgba(42,34,64,.3);overflow:hidden;position:relative}
+.cal::before{content:"";position:absolute;top:0;left:0;right:0;height:30px;background:var(--grad)}
+.cal small{position:relative;top:-4px;font-weight:800;color:#fff;font-size:13px}
+.cal b{font-size:46px;letter-spacing:-.04em;line-height:1;margin-top:14px}
+.cal em{font-style:normal;font-size:13px;color:var(--sub);font-weight:700}
+.news-card h3{font-size:24px;letter-spacing:-.03em;margin-bottom:8px}
+
+/* contact */
+.contact{text-align:center;justify-content:center}
+.contact .wrap{max-width:900px}
+.contact h2{font-size:clamp(40px,6vw,84px)}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.links a{padding:26px 18px;text-align:left;transition:transform .3s}
+.links a:hover{transform:translateY(-6px)}
+.links small{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:8px}
+.links b{font-size:17px;letter-spacing:-.02em;word-break:break-all}
+footer{padding:40px 6vw 50px;text-align:center;font-size:13px;color:var(--sub);line-height:1.8}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.9,.2,1),transform 1s cubic-bezier(.2,.9,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:20}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr 1fr}
+  .links{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav ul{display:none}
+  section{padding:110px 22px 80px}
+  .hero{align-items:flex-end;padding-bottom:120px}
+  .right .col{margin-left:0}
+  .grid{grid-template-columns:1fr}
+  .card{min-height:0}
+  .timeline{grid-template-columns:1fr}
+  .voucher-card,.news-card{padding:26px}
+  .news-card{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-blobs"><i></i><i></i><i></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="progress"></div>
+
+<header class="nav">
+  <a class="logo" href="#top"><b></b>우리두리 <small>사회적협동조합</small></a>
+  <ul>
+    <li><a href="#about">소개</a></li>
+    <li><a href="#programs">프로그램</a></li>
+    <li><a href="#voucher">바우처</a></li>
+    <li><a href="#news">소식</a></li>
+  </ul>
+  <a class="btn primary" href="#contact">상담 문의</a>
+</header>
+
+<main>
+  <section class="hero" id="top" data-scene>
+    <div class="wrap">
+      <p class="eyebrow reveal">경기도 양주 · 아동·청소년 교육·심리·돌봄</p>
+      <h1 class="title" aria-label="우리두리"><span class="w">우리</span><span class="w">두리</span></h1>
+      <p class="lead reveal">아이들의 <strong>밝은 웃음</strong>과 <strong>건강한 성장</strong>을 함께합니다.<br>미술과 음악으로 마음을 잇는 우리두리사회적협동조합</p>
+      <div class="cta reveal">
+        <a class="btn primary" href="#programs">프로그램 보기</a>
+        <a class="btn ghost" href="#voucher">2027 바우처 신규 모집</a>
+      </div>
+    </div>
+    <div class="scroll-hint">SCROLL</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div>
+    <span>미술심리상담</span><span>미술재활</span><span>문화예술교육</span><span>디지털 드로잉</span><span>스마트 아트</span><span>바이올린</span><span>공유학교</span><span>방학 프로그램</span>
+    <span>미술심리상담</span><span>미술재활</span><span>문화예술교육</span><span>디지털 드로잉</span><span>스마트 아트</span><span>바이올린</span><span>공유학교</span><span>방학 프로그램</span>
+  </div></div>
+
+  <section class="right" id="about" data-scene>
+    <div class="wrap"><div class="col">
+      <p class="eyebrow reveal">우리두리는</p>
+      <h2 class="reveal">각자의 속도로,<br><span class="grad">각자의 색으로.</span></h2>
+      <p class="body reveal">우리두리는 아동·청소년의 건강한 성장과 발달을 지원하는 교육·심리·돌봄 전문기관입니다. 경기도 양주에서 아이들과 가족을 만나며, 정서와 예술을 잇는 프로그램을 운영합니다.</p>
+      <div class="values">
+        <div class="value glass reveal"><span class="dot" style="background:var(--coral)">01</span><div><h3>각자의 속도를 존중해요</h3><p>아이마다 다른 속도와 표현 방식을 있는 그대로 바라봅니다.</p></div></div>
+        <div class="value glass reveal"><span class="dot" style="background:var(--mint)">02</span><div><h3>결과보다 과정을 봐요</h3><p>색을 고르고 선을 긋는 시간, 그 과정에서 나오는 생각과 표현을 살핍니다.</p></div></div>
+        <div class="value glass reveal"><span class="dot" style="background:var(--lav)">03</span><div><h3>지역과 함께 자라요</h3><p>지역사회 안에서 아이들과 가족이 편안하게 배우고 만날 수 있는 환경을 만듭니다.</p></div></div>
+      </div>
+      <p class="note reveal">사회적협동조합은 이익을 나누기보다 지역의 공익을 위해 운영되는 비영리 법인입니다.</p>
+    </div></div>
+  </section>
+
+  <section class="programs" id="programs" data-scene>
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow reveal">프로그램</p><h2 class="reveal">마음과 예술이<br><span class="grad">만나는 시간</span></h2></div>
+        <p class="body reveal">미술과 음악, 디지털 도구를 매개로 아이마다 맞는 방식으로 참여할 수 있도록 돕습니다.</p>
+      </div>
+      <div class="grid">
+        <article class="card glass reveal" style="--c:var(--coral);--c2:#E2566F"><span class="num">01</span><h3>미술심리상담</h3><p>그림과 색으로 마음을 표현하고, 아이의 정서를 함께 살펴요.</p></article>
+        <article class="card glass reveal" style="--c:var(--yellow);--c2:#C98E00"><span class="num">02</span><h3>미술재활</h3><p>미술 활동으로 아이에게 필요한 발달과 성장을 차근차근 도와요.</p></article>
+        <article class="card glass reveal" style="--c:var(--mint);--c2:#1FA383"><span class="num">03</span><h3>문화예술교육</h3><p>다양한 예술 경험으로 표현력과 자신감을 키워요.</p></article>
+        <article class="card glass reveal" style="--c:var(--sky);--c2:#3B82D6"><span class="num">04</span><h3>디지털 드로잉 · 스마트 아트</h3><p>AI 융합수업으로 새로운 도구를 만지며 상상을 그려봐요.</p></article>
+        <article class="card glass reveal" style="--c:var(--lav);--c2:#7A5AE0"><span class="num">05</span><h3>바이올린 음악</h3><p>소리를 듣고 연주를 익히며 집중과 성취를 경험해요.</p></article>
+        <article class="card glass reveal" style="--c:#FFB86B;--c2:#D97B12"><span class="num">06</span><h3>지역사회 연계</h3><p>바우처 사업, 공유학교, 방학 프로그램으로 지역과 함께해요.</p></article>
+      </div>
+      <p class="fine reveal">프로그램별 대상과 신청 방법, 모집 여부는 시기와 과정에 따라 달라질 수 있어요. 참여 전 문의해 주세요.</p>
+    </div>
+  </section>
+
+  <section class="right" id="voucher" data-scene>
+    <div class="wrap"><div class="col" style="max-width:620px">
+      <div class="voucher-card glass reveal">
+        <span class="badge">2027 상반기 신규 모집</span>
+        <h2 style="font-size:clamp(30px,3.6vw,46px)">양주시 <span class="grad">바우처</span><br>지금 신청하세요</h2>
+        <p class="info">지역사회서비스투자사업으로 아래 서비스를 이용할 수 있어요.</p>
+        <div class="chips"><span class="chip">우리아이심리지원서비스</span><span class="chip">아동정서발달지원서비스</span></div>
+        <div class="timeline">
+          <div class="step on"><small>신청</small><b>1.4 ~ 1.15</b></div>
+          <div class="step"><small>선정 검토</small><b>1.15 ~ 1.27</b></div>
+          <div class="step"><small>이용 기간</small><b>27.2.1 ~ 28.1.31</b></div>
+        </div>
+        <p class="info"><b>신청 방법</b> 신분증과 증빙서류를 챙겨 주소지 행정복지센터에 방문 신청<br><b>프로그램 문의</b> 031-852-5567<br><b>자격·서류 문의</b> 양주시청 사회복지과 031-8082-5706</p>
+        <a class="link" href="https://blog.naver.com/wooriduri1004/224521310686" target="_blank" rel="noopener">자세한 안내 보기 →</a>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="news" data-scene>
+    <div class="wrap"><div class="col" style="max-width:640px">
+      <p class="eyebrow reveal">우리두리 소식</p>
+      <h2 class="reveal">이번 겨울,<br><span class="grad">함께 그려요</span></h2>
+      <div class="news-card glass reveal">
+        <div class="cal"><small>2027 · 1월</small><b>5</b><em>화요일 시작</em></div>
+        <div>
+          <h3>초등학생 겨울방학 미술교실</h3>
+          <p class="info">2027년 1월 5일(화)부터 매주 화요일 오후 2시. 미술 활동으로 생각과 느낌을 표현하는 시간이에요. 세부 일정과 신청 방법은 확정 후 공식 채널에 안내합니다.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="contact" id="contact" data-scene>
+    <div class="wrap">
+      <p class="eyebrow reveal">문의</p>
+      <h2 class="reveal">아이의 이야기를<br><span class="grad">들려주세요</span></h2>
+      <p class="body reveal">프로그램 일정과 신청은 아래 채널로 편하게 물어봐 주세요.</p>
+      <div class="links">
+        <a class="glass reveal" href="tel:0318525567"><small>전화</small><b>031-852-5567</b></a>
+        <a class="glass reveal" href="mailto:happydrawing2@naver.com"><small>이메일</small><b>happydrawing2<br>@naver.com</b></a>
+        <a class="glass reveal" href="https://www.instagram.com/wooriduri.center" target="_blank" rel="noopener"><small>인스타그램</small><b>@wooriduri.center</b></a>
+        <a class="glass reveal" href="https://blog.naver.com/wooriduri1004" target="_blank" rel="noopener"><small>네이버 블로그</small><b>우리두리 소식</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>우리두리사회적협동조합</b> · 경기도 양주시<br>
+  아이들의 밝은 웃음과 건강한 성장을 함께하는 곳 · © 2026 Wooriduri
+</footer>
+
+<script>
+// page UI: separate from the 3D module so text still shows if the CDN fails
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+const bar = document.querySelector('.progress');
+addEventListener('scroll', () => bar.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`, { passive: true });
+if (matchMedia('(hover:hover)').matches) document.querySelectorAll('.card').forEach(c => {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(10px)`; });
+  c.addEventListener('pointerleave', () => c.style.transform = '');
+});
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+// ---------- 3D scene ----------
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const mobile = matchMedia('(max-width:768px)').matches;
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+catch (e) { renderer = null; } // no WebGL: the CSS background stays
+if (renderer) start();
+
+function start() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, .1, 100);
+  camera.position.z = mobile ? 11 : 9;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xffe0d4, .9));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(3, 5, 4); scene.add(sun);
+
+  // --- the paint-drop blob: noise-displaced sphere with its own shader ---
+  const noise = `
+  vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+  vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+  vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}
+  vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+  float snoise(vec3 v){
+    const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+    vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+    vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+    vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+    i=mod289(i);
+    vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+    float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;
+    vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+    vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);
+    vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+    vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));
+    vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+    vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+    vec4 nm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+    p0*=nm.x;p1*=nm.y;p2*=nm.z;p3*=nm.w;
+    vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+    return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+  }`;
+  const uniforms = { uTime: { value: 0 }, uAmp: { value: .28 }, uC1: { value: new THREE.Color() }, uC2: { value: new THREE.Color() }, uC3: { value: new THREE.Color() }, uC4: { value: new THREE.Color() } };
+  const blobMat = new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: noise + `
+    uniform float uTime,uAmp;
+    varying vec3 vN,vView,vPos;varying float vD;
+    float disp(vec3 p){return snoise(p*.85+uTime*.25)*uAmp+snoise(p*2.1-uTime*.18)*uAmp*.3;}
+    void main(){
+      vec3 n=normalize(normal);
+      vec3 t=normalize(abs(n.x)>abs(n.z)?vec3(-n.y,n.x,0.):vec3(0.,-n.z,n.y));vec3 b=cross(n,t);
+      float d=disp(position);vec3 p=position+n*d;
+      vec3 pt=position+t*.01;pt+=normalize(pt)*disp(pt);
+      vec3 pb=position+b*.01;pb+=normalize(pb)*disp(pb);
+      vec3 nn=normalize(cross(pt-p,pb-p));if(dot(nn,n)<0.)nn=-nn;
+      vD=d;vPos=p;vN=normalize(normalMatrix*nn);
+      vec4 mv=modelViewMatrix*vec4(p,1.);vView=normalize(-mv.xyz);
+      gl_Position=projectionMatrix*mv;
+    }`,
+    fragmentShader: `
+    uniform vec3 uC1,uC2,uC3,uC4;
+    varying vec3 vN,vView,vPos;varying float vD;
+    void main(){
+      vec3 n=normalize(vN),v=normalize(vView);
+      float t=vD*2.2+.5+vPos.y*.22;
+      vec3 c=mix(uC1,uC2,smoothstep(0.,.55,t));
+      c=mix(c,uC3,smoothstep(.45,1.,t));
+      c=mix(c,uC4,smoothstep(.1,.9,n.x*.5+.5)*.5);
+      vec3 L=normalize(vec3(.5,.8,.6));
+      float diff=max(dot(n,L),0.)*.45+.65;
+      float spec=pow(max(dot(n,normalize(L+v)),0.),70.)*.8;
+      float rim=pow(1.-max(dot(n,v),0.),2.4);
+      gl_FragColor=vec4(c*diff+spec+rim*.5,1.);
+      #include <colorspace_fragment>
+    }`
+  });
+  const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.55, mobile ? 40 : 64), blobMat);
+  scene.add(blob);
+
+  // --- floating toys: hearts, stars, crayons, rings, bubbles, blocks ---
+  const heart = new THREE.Shape();
+  heart.moveTo(25, 25); heart.bezierCurveTo(25, 25, 20, 0, 0, 0); heart.bezierCurveTo(-30, 0, -30, 35, -30, 35);
+  heart.bezierCurveTo(-30, 55, -10, 77, 25, 95); heart.bezierCurveTo(60, 77, 80, 55, 80, 35);
+  heart.bezierCurveTo(80, 35, 80, 0, 50, 0); heart.bezierCurveTo(35, 0, 25, 25, 25, 25);
+  const heartGeo = new THREE.ExtrudeGeometry(heart, { depth: 18, bevelEnabled: true, bevelSize: 8, bevelThickness: 8, bevelSegments: 6, curveSegments: 24 });
+  heartGeo.center(); heartGeo.rotateZ(Math.PI); heartGeo.scale(.0068, .0068, .0068); // rotate, not mirror: a negative scale flips the faces inside out
+  const star = new THREE.Shape();
+  for (let i = 0; i < 10; i++) { const r = i % 2 ? .19 : .42, a = i / 10 * Math.PI * 2 + Math.PI / 2; star[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); }
+  const starGeo = new THREE.ExtrudeGeometry(star, { depth: .1, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 5 });
+  starGeo.center();
+  const geos = [new THREE.SphereGeometry(.3, 48, 32), heartGeo, new THREE.TorusGeometry(.26, .1, 24, 64), starGeo, new THREE.CapsuleGeometry(.12, .44, 8, 24), new RoundedBoxGeometry(.44, .44, .44, 5, .1)];
+  const mats = [0xFF8FA3, 0xFFC94D, 0x5FD6B4, 0x7DB8FF, 0xA98BFF, 0xFFB86B, 0xFF9EC7].map(c => new THREE.MeshPhysicalMaterial({ color: c, roughness: .3, clearcoat: 1, clearcoatRoughness: .12, sheen: .5 }));
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // fixed layout every visit
+  const items = [];
+  for (let i = 0; i < (mobile ? 16 : 30); i++) {
+    const m = new THREE.Mesh(geos[i % geos.length], mats[(i * 3) % mats.length]);
+    const a = rnd() * Math.PI * 2, r = 2.9 + rnd() * 3.4;
+    m.userData = { x: Math.cos(a) * r * (mobile ? .55 : 1), y: (rnd() - .5) * 8, z: Math.sin(a) * r * .5 - 1.8, sp: .4 + rnd() * .6, ph: rnd() * 6, rs: .2 + rnd() * .5, k: .6 + rnd() * .8 };
+    m.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6);
+    m.scale.setScalar(.7 + rnd() * .6);
+    scene.add(m); items.push(m);
+  }
+
+  // --- scroll choreography: each section has a blob spot and a palette ---
+  const sections = [...document.querySelectorAll('[data-scene]')];
+  const X = mobile ? [0, 0, 0, 0, 0, 0] : [2.4, -2.2, 2.3, -2.3, 2.2, 0];
+  const Y = mobile ? [1.6, 0, 0, 0, 0, -2.6] : [0, 0, 0, 0, 0, -2.7];
+  const S = mobile ? [.8, .7, .6, .7, .7, .9] : [1, .95, .8, .95, .95, 1.3];
+  const P = [[0xFF8FA3, 0xFFC94D, 0x5FD6B4, 0x7DB8FF], [0xA98BFF, 0xFF9EC7, 0xFFC94D, 0x7DB8FF], [0x5FD6B4, 0x7DB8FF, 0xA98BFF, 0xFF8FA3], [0xFFB86B, 0xFF8FA3, 0xA98BFF, 0x5FD6B4], [0x7DB8FF, 0x5FD6B4, 0xFFC94D, 0xFF9EC7], [0xFF9EC7, 0xFFC94D, 0x7DB8FF, 0xA98BFF]].map(p => p.map(h => new THREE.Color(h)));
+  const U = [uniforms.uC1.value, uniforms.uC2.value, uniforms.uC3.value, uniforms.uC4.value];
+  const at = (arr, f) => { const i = Math.floor(f), j = Math.min(i + 1, arr.length - 1), t = f - i, s = t * t * (3 - 2 * t); return [arr[i], arr[j], s]; };
+  const lerp = (arr, f) => { const [a, b, s] = at(arr, f); return a + (b - a) * s; };
+  function sceneIndex() {
+    const mid = scrollY + innerHeight / 2, c = sections.map(s => s.offsetTop + s.offsetHeight / 2);
+    if (mid <= c[0]) return 0;
+    for (let i = 0; i < c.length - 1; i++) if (mid < c[i + 1]) return i + (mid - c[i]) / (c[i + 1] - c[i]);
+    return c.length - 1;
+  }
+
+  let f = sceneIndex(), mx = 0, my = 0, tx = 0, ty = 0, lastY = scrollY, vel = 0;
+  addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+  addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime * (reduce ? .25 : 1);
+    f += (sceneIndex() - f) * Math.min(dt * 3, 1);
+    vel += (scrollY - lastY - vel) * .1; lastY = scrollY;
+    mx += (tx - mx) * dt * 2.5; my += (ty - my) * dt * 2.5;
+
+    uniforms.uTime.value = t;
+    uniforms.uAmp.value = .26 + Math.min(Math.abs(vel) * .005, .32); // scroll fast = wobblier
+    const [pa, pb, s] = at(P, f); U.forEach((u, k) => u.lerpColors(pa[k], pb[k], s));
+    const intro = 1 - Math.pow(1 - Math.min(t / 1.8, 1), 3);
+    blob.position.set(lerp(X, f) + mx * .3, lerp(Y, f) + Math.sin(t * .8) * .12 - my * .2, 0);
+    blob.scale.setScalar(lerp(S, f) * intro);
+    blob.rotation.set(Math.sin(t * .3) * .3, t * .15, 0);
+
+    for (const m of items) {
+      const d = m.userData, span = 9;
+      const y = ((d.y + scrollY * .0016 * d.k + Math.sin(t * d.sp + d.ph) * .25) % span + span * 1.5) % span - span / 2;
+      m.position.set(d.x + Math.cos(t * d.sp * .7 + d.ph) * .15, y, d.z);
+      m.rotation.x += dt * d.rs; m.rotation.y += dt * d.rs * .8;
+    }
+    camera.position.x = mx * .6; camera.position.y = -my * .4; camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+  });
+}
+</script>
+</body>
+</html>
