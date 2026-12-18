@@ -142,7 +142,6 @@ p.body{font-size:18px;line-height:1.75;color:var(--sub)}
 .glass{background:var(--glass);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.85);border-radius:var(--r);box-shadow:0 20px 60px -24px rgba(42,34,64,.25)}
 .values{display:grid;gap:14px;margin-top:34px}
 .value{display:flex;gap:18px;padding:22px 24px;align-items:flex-start}
-.value .dot{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:16px}
 .value h3{font-size:18px;margin-bottom:4px;letter-spacing:-.02em}
 .value p{font-size:15px;line-height:1.6;color:var(--sub)}
 .note{margin-top:18px;font-size:14px;color:var(--sub);line-height:1.6;padding-left:14px;border-left:3px solid var(--green)}
@@ -151,17 +150,17 @@ p.body{font-size:18px;line-height:1.75;color:var(--sub)}
 .programs .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
 .programs .head p{max-width:380px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
-.card{padding:30px 28px 28px;min-height:250px;display:flex;flex-direction:column;transform-style:preserve-3d;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;top:-60px;background:var(--c);opacity:.28;filter:blur(10px);transition:transform .5s}
+.card{padding:12px 12px 26px;min-height:250px;display:flex;flex-direction:column;transform-style:preserve-3d;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;bottom:-70px;background:var(--c);opacity:.28;filter:blur(10px);transition:transform .5s}
 .card:hover::before{transform:scale(1.5)}
 .card::after,.links a::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.7),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
 .card:hover::after,.links a:hover::after{opacity:1}
 .card:hover{box-shadow:0 30px 70px -24px rgba(42,34,64,.35)}
 .card.reveal{transform:translateY(60px) rotateX(-24deg) scale(.96);transform-origin:50% 100%}
 .card.ready{transition:transform .35s var(--ease),box-shadow .35s}
-.card .num{font-size:14px;font-weight:800;color:var(--c2);margin-bottom:auto;letter-spacing:.06em}
-.card h3{font-size:24px;letter-spacing:-.03em;margin:40px 0 10px;transform:translateZ(30px)}
-.card p{font-size:15px;line-height:1.65;color:var(--sub);transform:translateZ(20px)}
+.card .num{position:absolute;left:12px;top:12px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.9);font-size:13px;font-weight:800;color:var(--c2);letter-spacing:.06em}
+.card h3{font-size:24px;letter-spacing:-.03em;margin:22px 14px 8px;transform:translateZ(30px)}
+.card p{font-size:15px;line-height:1.65;color:var(--sub);padding:0 14px;transform:translateZ(20px)}
 .fine{margin-top:22px;font-size:13px;color:var(--sub)}
 
 /* voucher */
@@ -222,6 +221,41 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 :is(h1,h2).reveal,.doodle.reveal{opacity:1;transform:none}
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:20}
 
+/* AI photos: a paint swipe uncovers them, hover makes them ripple like wet paint (script) with a shine */
+.pic{position:relative;z-index:1;overflow:hidden;aspect-ratio:16/10;border-radius:20px;background:linear-gradient(135deg,#F4ECE1,#E3F5EC);isolation:isolate}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:transform .9s var(--ease)}
+.in .pic img{opacity:1;animation:picIn 1.6s var(--ease) .5s backwards}
+@keyframes picIn{from{opacity:0;transform:scale(1.3)}}
+.pic::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,var(--c,var(--green)),var(--c2,var(--mint)));transform:scaleX(0);pointer-events:none}
+.in .pic::before{animation:wipe 1.15s cubic-bezier(.7,0,.25,1) .1s}
+@keyframes wipe{0%{transform:scaleX(0);transform-origin:0 50%}48%{transform:scaleX(1);transform-origin:0 50%}52%{transform:scaleX(1);transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
+.pic::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+:is(.card,.news-card,.coop):hover .pic::after{transform:translateX(110%);transition:transform 1s ease}
+:is(.card,.news-card,.coop):hover .pic img{transform:scale(1.07)}
+.news-card .pic{grid-column:1/-1;aspect-ratio:2/1;--c:var(--sky);--c2:#DDF3FF}
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.snow i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;opacity:.9;animation:fall var(--d) linear var(--dl) infinite}
+@keyframes fall{to{transform:translate(var(--x),560px)}}
+/* the cooperative photo sits like a taped polaroid */
+.coop{position:relative;margin:34px 0 0;padding:12px 12px 14px;background:#fff;border-radius:24px;box-shadow:0 26px 60px -28px rgba(42,34,64,.45);rotate:-2deg;transition:rotate .6s var(--ease),translate .6s var(--ease),box-shadow .6s,opacity 1s var(--ease),transform 1s var(--ease)}
+.coop:hover{rotate:0deg;translate:0 -6px;box-shadow:0 36px 70px -28px rgba(42,34,64,.5)}
+.coop::before{content:"";position:absolute;z-index:4;top:-13px;left:50%;width:104px;height:28px;margin-left:-52px;rotate:4deg;border-radius:3px;background:rgba(155,227,122,.6)}
+.coop .pic{border-radius:16px;--c2:var(--lime)}
+.coop figcaption{margin-top:12px;text-align:center;font-size:15px;font-weight:800;color:var(--deep);letter-spacing:-.02em}
+
+/* AI 3D icons: one sprite of 10; they pop in, float, and jump with a ring on hover */
+.ico{--s:58px;position:relative;flex:none;display:block;width:var(--s);height:var(--s);border-radius:32%;background:#fff;box-shadow:0 12px 24px -12px var(--g,var(--green)),inset 0 0 0 1px rgba(42,34,64,.06);isolation:isolate}
+.ico::before{content:"";position:absolute;inset:5%;background:url(images/icons.webp) calc(var(--i) * 100% / 9) 0/1000% 100% no-repeat;mix-blend-mode:multiply;transform:scale(0) rotate(-40deg);transition:transform .9s cubic-bezier(.3,1.7,.5,1)}
+.ico.pop::before{transform:none;animation:icoFloat 4.6s ease-in-out 1.2s infinite}
+.ico::after{content:"";position:absolute;inset:-5px;border-radius:36%;border:2px solid var(--g,var(--green));opacity:0;pointer-events:none}
+:is(.value,.step,.links a):hover .ico::before{animation:icoJump .75s cubic-bezier(.3,1.6,.5,1)}
+:is(.value,.step,.links a):hover .ico::after{animation:icoRing .8s ease-out}
+@keyframes icoFloat{50%{transform:translateY(-4px) rotate(-5deg)}}
+@keyframes icoJump{30%{transform:translateY(-9px) scale(1.18) rotate(-10deg)}60%{transform:scale(.94) rotate(6deg)}}
+@keyframes icoRing{from{opacity:.9;transform:scale(.85)}to{opacity:0;transform:scale(1.4)}}
+.step .ico{--s:40px;margin-bottom:10px}
+.links .ico{--s:48px;margin-bottom:14px}
+
 @media (max-width:900px){
   .grid{grid-template-columns:1fr 1fr}
   .links{grid-template-columns:1fr 1fr}
@@ -237,6 +271,8 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   .timeline{grid-template-columns:1fr}
   .voucher-card,.news-card{padding:26px}
   .news-card{grid-template-columns:1fr}
+  .news-card .pic{aspect-ratio:16/10}
+  .coop{rotate:-1deg}
   .d-heart,.d-arrow,.d-snow{display:none}
   .d-swirl{width:60px;left:auto;right:6%;top:70px}
   .d-spark2{width:60px;left:auto;right:6%;top:70px}
@@ -252,14 +288,15 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   .doodle path,.squiggle path{stroke-dashoffset:0}
 }
 </style>
-<noscript><style>#intro{display:none}.reveal,.line-in,.step,.cal{opacity:1;transform:none}.doodle path,.squiggle path{stroke-dashoffset:0}</style></noscript>
+<noscript><style>#intro{display:none}.pic img{opacity:1}.ico::before{transform:none}.reveal,.line-in,.step,.cal{opacity:1;transform:none}.doodle path,.squiggle path{stroke-dashoffset:0}</style></noscript>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div>
   <div class="intro-dots"><i></i><i></i><i></i><i></i><i></i></div>
   <p class="intro-word"><span>우</span><span>리</span><span>두</span><span>리</span></p>
 </div></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2FBF8F"/><stop offset=".55" stop-color="#9BE37A"/><stop offset="1" stop-color="#7DB8FF"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2FBF8F"/><stop offset=".55" stop-color="#9BE37A"/><stop offset="1" stop-color="#7DB8FF"/></linearGradient>
+<filter id="wave" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .018" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div class="bg-blobs"><i></i><i></i><i></i></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -315,10 +352,14 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
       <p class="eyebrow reveal">우리두리는</p>
       <h2 class="reveal">각자의 속도로,<br><span class="grad">각자의 색으로.</span></h2>
       <p class="body scrub">우리두리는 아동·청소년의 건강한 성장과 발달을 지원하는 교육·심리·돌봄 전문기관입니다. 경기도 양주에서 아이들과 가족을 만나며, 정서와 예술을 잇는 프로그램을 운영합니다.</p>
+      <figure class="coop reveal">
+        <div class="pic"><img src="images/about-coop.webp" width="1024" height="640" loading="lazy" decoding="async" alt="선생님과 부모님, 할머니, 아이들이 그림 도구가 놓인 책상 가운데에 손을 모으고 웃는 모습"></div>
+        <figcaption>함께 만들고 함께 나누는 사회적협동조합</figcaption>
+      </figure>
       <div class="values">
-        <div class="value glass reveal"><span class="dot" style="background:var(--green)">01</span><div><h3>각자의 속도를 존중해요</h3><p>아이마다 다른 속도와 표현 방식을 있는 그대로 바라봅니다.</p></div></div>
-        <div class="value glass reveal"><span class="dot" style="background:var(--sky)">02</span><div><h3>결과보다 과정을 봐요</h3><p>색을 고르고 선을 긋는 시간, 그 과정에서 나오는 생각과 표현을 살핍니다.</p></div></div>
-        <div class="value glass reveal"><span class="dot" style="background:var(--lav)">03</span><div><h3>지역과 함께 자라요</h3><p>지역사회 안에서 아이들과 가족이 편안하게 배우고 만날 수 있는 환경을 만듭니다.</p></div></div>
+        <div class="value glass reveal"><i class="ico" style="--i:0;--g:var(--green)" aria-hidden="true"></i><div><h3>각자의 속도를 존중해요</h3><p>아이마다 다른 속도와 표현 방식을 있는 그대로 바라봅니다.</p></div></div>
+        <div class="value glass reveal"><i class="ico" style="--i:1;--g:var(--sky)" aria-hidden="true"></i><div><h3>결과보다 과정을 봐요</h3><p>색을 고르고 선을 긋는 시간, 그 과정에서 나오는 생각과 표현을 살핍니다.</p></div></div>
+        <div class="value glass reveal"><i class="ico" style="--i:2;--g:var(--coral)" aria-hidden="true"></i><div><h3>지역과 함께 자라요</h3><p>지역사회 안에서 아이들과 가족이 편안하게 배우고 만날 수 있는 환경을 만듭니다.</p></div></div>
       </div>
       <p class="note reveal">사회적협동조합은 이익을 나누기보다 지역의 공익을 위해 운영되는 비영리 법인입니다.</p>
     </div></div>
@@ -334,12 +375,12 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
         <p class="body reveal">미술과 음악, 디지털 도구를 매개로 아이마다 맞는 방식으로 참여할 수 있도록 돕습니다.</p>
       </div>
       <div class="grid">
-        <article class="card glass reveal" style="--c:#FF8FA3;--c2:#E2566F"><span class="num">01</span><h3>미술심리상담</h3><p>그림과 색으로 마음을 표현하고, 아이의 정서를 함께 살펴요.</p></article>
-        <article class="card glass reveal" style="--c:#FFC94D;--c2:#C98E00"><span class="num">02</span><h3>미술재활</h3><p>미술 활동으로 아이에게 필요한 발달과 성장을 차근차근 도와요.</p></article>
-        <article class="card glass reveal" style="--c:#5FD6B4;--c2:#1FA383"><span class="num">03</span><h3>문화예술교육</h3><p>다양한 예술 경험으로 표현력과 자신감을 키워요.</p></article>
-        <article class="card glass reveal" style="--c:#7DB8FF;--c2:#3B82D6"><span class="num">04</span><h3>디지털 드로잉 · 스마트 아트</h3><p>AI 융합수업으로 새로운 도구를 만지며 상상을 그려봐요.</p></article>
-        <article class="card glass reveal" style="--c:#A98BFF;--c2:#7A5AE0"><span class="num">05</span><h3>바이올린 음악</h3><p>소리를 듣고 연주를 익히며 집중과 성취를 경험해요.</p></article>
-        <article class="card glass reveal" style="--c:#9BE37A;--c2:#4C9A2A"><span class="num">06</span><h3>지역사회 연계</h3><p>바우처 사업, 공유학교, 방학 프로그램으로 지역과 함께해요.</p></article>
+        <article class="card glass reveal" style="--c:#FF8FA3;--c2:#E2566F"><div class="pic"><img src="images/prog-01.webp" width="800" height="500" loading="lazy" decoding="async" alt="선생님 곁에서 아이가 크레파스로 집과 가족을 그리는 모습"><span class="num">01</span></div><h3>미술심리상담</h3><p>그림과 색으로 마음을 표현하고, 아이의 정서를 함께 살펴요.</p></article>
+        <article class="card glass reveal" style="--c:#FFC94D;--c2:#C98E00"><div class="pic"><img src="images/prog-02.webp" width="800" height="500" loading="lazy" decoding="async" alt="선생님이 지켜보는 가운데 아이가 손으로 점토 그릇을 빚는 모습"><span class="num">02</span></div><h3>미술재활</h3><p>미술 활동으로 아이에게 필요한 발달과 성장을 차근차근 도와요.</p></article>
+        <article class="card glass reveal" style="--c:#5FD6B4;--c2:#1FA383"><div class="pic"><img src="images/prog-03.webp" width="800" height="500" loading="lazy" decoding="async" alt="앞치마를 두른 아이들이 이젤과 책상에서 즐겁게 그림을 그리는 미술 수업"><span class="num">03</span></div><h3>문화예술교육</h3><p>다양한 예술 경험으로 표현력과 자신감을 키워요.</p></article>
+        <article class="card glass reveal" style="--c:#7DB8FF;--c2:#3B82D6"><div class="pic"><img src="images/prog-04.webp" width="800" height="500" loading="lazy" decoding="async" alt="아이가 태블릿에 펜으로 공룡 그림을 그리는 디지털 드로잉 수업"><span class="num">04</span></div><h3>디지털 드로잉 · 스마트 아트</h3><p>AI 융합수업으로 새로운 도구를 만지며 상상을 그려봐요.</p></article>
+        <article class="card glass reveal" style="--c:#A98BFF;--c2:#7A5AE0"><div class="pic"><img src="images/prog-05.webp" width="800" height="500" loading="lazy" decoding="async" alt="선생님이 활 잡는 손을 잡아 주며 아이에게 바이올린을 가르치는 모습"><span class="num">05</span></div><h3>바이올린 음악</h3><p>소리를 듣고 연주를 익히며 집중과 성취를 경험해요.</p></article>
+        <article class="card glass reveal" style="--c:#9BE37A;--c2:#4C9A2A"><div class="pic"><img src="images/prog-06.webp" width="800" height="500" loading="lazy" decoding="async" alt="지역 축제의 협동조합 부스에서 가족과 아이들이 접시에 그림을 그리는 모습"><span class="num">06</span></div><h3>지역사회 연계</h3><p>바우처 사업, 공유학교, 방학 프로그램으로 지역과 함께해요.</p></article>
       </div>
       <p class="fine reveal">프로그램별 대상과 신청 방법, 모집 여부는 시기와 과정에 따라 달라질 수 있어요. 참여 전 문의해 주세요.</p>
     </div>
@@ -356,9 +397,9 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
         <h2 style="font-size:clamp(30px,3.6vw,46px)">양주시 <span class="grad">바우처</span><br>지금 신청하세요</h2>
         <div class="count"><small>신청 시작</small><b>1월 4일</b><span></span></div>
         <div class="timeline">
-          <div class="step on"><small>신청</small><b>1.4 ~ 1.15</b></div>
-          <div class="step"><small>선정 검토</small><b>1.15 ~ 1.27</b></div>
-          <div class="step"><small>이용 기간</small><b>27.2.1 ~ 28.1.31</b></div>
+          <div class="step on"><i class="ico" style="--i:3;--g:var(--green)" aria-hidden="true"></i><small>신청</small><b>1.4 ~ 1.15</b></div>
+          <div class="step"><i class="ico" style="--i:4;--g:var(--sky)" aria-hidden="true"></i><small>선정 검토</small><b>1.15 ~ 1.27</b></div>
+          <div class="step"><i class="ico" style="--i:5;--g:var(--coral)" aria-hidden="true"></i><small>이용 기간</small><b>27.2.1 ~ 28.1.31</b></div>
         </div>
         <p class="info">지역사회서비스투자사업으로 아래 서비스를 이용할 수 있어요.</p>
         <div class="chips"><span class="chip">우리아이심리지원서비스</span><span class="chip">아동정서발달지원서비스</span></div>
@@ -377,6 +418,7 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
       <p class="eyebrow reveal">우리두리 소식</p>
       <h2 class="reveal">이번 겨울,<br><span class="grad">함께 그려요</span></h2>
       <div class="news-card glass reveal">
+        <div class="pic"><img src="images/news-winter.webp" width="1024" height="512" loading="lazy" decoding="async" alt="눈 내리는 창가 교실에서 아이들이 눈사람 그림을 그리는 겨울 미술 수업"><div class="snow" aria-hidden="true"></div></div>
         <div class="cal"><small>2027 · 1월</small><b>5</b><em>화요일 시작</em></div>
         <div>
           <h3>초등학생 겨울방학 미술교실</h3>
@@ -396,10 +438,10 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
       <h2 class="reveal">아이의 이야기를<br><span class="grad">들려주세요</span></h2>
       <p class="body reveal">프로그램 일정과 신청은 아래 채널로 편하게 물어봐 주세요.</p>
       <div class="links">
-        <a class="glass reveal" href="tel:0318525567"><small>전화</small><b>031-852-5567</b></a>
-        <a class="glass reveal" href="mailto:happydrawing2@naver.com"><small>이메일</small><b>happydrawing2<br>@naver.com</b></a>
-        <a class="glass reveal" href="https://www.instagram.com/wooriduri.center" target="_blank" rel="noopener"><small>인스타그램</small><b>@wooriduri.center</b></a>
-        <a class="glass reveal" href="https://blog.naver.com/wooriduri1004" target="_blank" rel="noopener"><small>네이버 블로그</small><b>우리두리 소식</b></a>
+        <a class="glass reveal" href="tel:0318525567"><i class="ico" style="--i:6;--g:var(--sky)" aria-hidden="true"></i><small>전화</small><b>031-852-5567</b></a>
+        <a class="glass reveal" href="mailto:happydrawing2@naver.com"><i class="ico" style="--i:7;--g:var(--coral)" aria-hidden="true"></i><small>이메일</small><b>happydrawing2<br>@naver.com</b></a>
+        <a class="glass reveal" href="https://www.instagram.com/wooriduri.center" target="_blank" rel="noopener"><i class="ico" style="--i:8;--g:var(--lav)" aria-hidden="true"></i><small>인스타그램</small><b>@wooriduri.center</b></a>
+        <a class="glass reveal" href="https://blog.naver.com/wooriduri1004" target="_blank" rel="noopener"><i class="ico" style="--i:9;--g:var(--green)" aria-hidden="true"></i><small>네이버 블로그</small><b>우리두리 소식</b></a>
       </div>
     </div>
   </section>
@@ -407,7 +449,8 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 
 <footer>
   <b>우리두리사회적협동조합</b> · 경기도 양주시<br>
-  아이들의 밝은 웃음과 건강한 성장을 함께하는 곳 · © 2026 Wooriduri
+  아이들의 밝은 웃음과 건강한 성장을 함께하는 곳 · © 2026 Wooriduri<br>
+  일부 이미지는 AI로 만든 이미지입니다.
   <div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 110" preserveAspectRatio="none">
     <path class="w2" d="M0 50 Q180 20 360 50 T720 50 T1080 50 T1440 50 T1800 50 T2160 50 T2520 50 T2880 50 V110 H0 Z"/>
     <path class="w1" d="M0 66 Q180 40 360 66 T720 66 T1080 66 T1440 66 T1800 66 T2160 66 T2520 66 T2880 66 V110 H0 Z"/>
@@ -617,6 +660,38 @@ function fxLoop(t) {
   g.globalAlpha = 1;
 }
 requestAnimationFrame(fxLoop);
+
+/* AI photos ripple like wet paint on hover (tap on touch); the winter photo snows */
+const disp = document.querySelector('#wave feDisplacementMap'), turb = document.querySelector('#wave feTurbulence');
+let wImg = null, wT0 = 0;
+function waveLoop(now) {
+  const k = (now - wT0) / 1100;
+  if (k >= 1) { wImg.style.filter = ''; wImg = null; return; }
+  disp.setAttribute('scale', (Math.sin(k * Math.PI) * 18).toFixed(1));
+  turb.setAttribute('baseFrequency', `${(.011 + k * .008).toFixed(4)} ${(.017 + k * .012).toFixed(4)}`);
+  requestAnimationFrame(waveLoop);
+}
+const wobble = img => {
+  if (reduce || !disp) return;
+  if (wImg && wImg !== img) wImg.style.filter = '';
+  if (!wImg) requestAnimationFrame(waveLoop); // one loop at a time; a new hover only restarts the clock
+  wImg = img; wT0 = performance.now(); img.style.filter = 'url(#wave)';
+};
+document.querySelectorAll('.pic').forEach(p => {
+  const img = p.querySelector('img'), host = p.closest('.card, .news-card, .coop') || p;
+  host.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') wobble(img); });
+  host.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') wobble(img); });
+});
+if (!reduce) document.querySelectorAll('.snow').forEach(s => { s.innerHTML = Array.from({ length: 26 }, () => `<i style="left:${Math.random() * 100}%;--s:${3 + Math.random() * 5}px;--d:${5 + Math.random() * 6}s;--dl:${-Math.random() * 11}s;--x:${(Math.random() - .5) * 70}px"></i>`).join(''); });
+
+/* AI icons pop in one after another with a small paint burst */
+const icoIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  icoIO.unobserve(e.target);
+  const el = e.target, n = [...el.closest('.values, .timeline, .links').querySelectorAll('.ico')].indexOf(el);
+  setTimeout(() => { el.classList.add('pop'); const r = el.getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top + r.height / 2, getComputedStyle(el).getPropertyValue('--g').trim(), 12, .6); }, 350 + n * 160);
+}), { threshold: .8 });
+document.querySelectorAll('.ico').forEach(el => icoIO.observe(el));
 
 /* hero photo: assembles from paint tiles after the intro, bursts apart and comes back when clicked */
 const ph = hero.querySelector('.photo'), pim = ph.querySelector('img'), pcv = ph.querySelector('.pcv'), pctx = pcv.getContext('2d');
