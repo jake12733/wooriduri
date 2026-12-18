@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>우리두리사회적협동조합 | 아이들의 밝은 웃음과 건강한 성장</title>
 <meta name="description" content="경기도 양주의 아동·청소년 교육·심리·돌봄 전문기관. 미술심리상담, 미술재활, 문화예술교육, 디지털 드로잉, 바이올린, 지역사회 연계 프로그램.">
+<link rel="icon" type="image/png" href="images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -60,8 +61,8 @@ main,header,footer{position:relative;z-index:1}
 /* nav */
 .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:20px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px -12px rgba(42,34,64,.18);width:min(960px,calc(100% - 24px));justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
-.logo b{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,var(--green),var(--lime),var(--yellow),var(--sky),var(--lav),var(--green));box-shadow:inset 0 -4px 8px rgba(0,0,0,.08);animation:spin 8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.logo img{width:32px;height:32px}
+.logo:hover img{animation:icoJump .75s cubic-bezier(.3,1.6,.5,1)}
 .logo small{font-weight:600;font-size:12px;color:var(--sub)}
 .nav ul{position:relative;display:flex;gap:4px;list-style:none;font-size:15px;font-weight:600;color:var(--sub)}
 .nav ul a{position:relative;z-index:1;display:block;padding:9px 15px;border-radius:999px;transition:color .3s}
@@ -256,6 +257,26 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 .step .ico{--s:40px;margin-bottom:10px}
 .links .ico{--s:48px;margin-bottom:14px}
 
+/* quick menu on the right: top, blog, kakao, instagram */
+.quick{position:fixed;right:14px;top:50%;z-index:15;width:70px;display:flex;flex-direction:column;border-radius:36px;background:#fff;box-shadow:0 16px 40px -14px rgba(42,34,64,.35);overflow:hidden;translate:0 -50%;animation:quickIn .9s cubic-bezier(.3,1.5,.5,1) 1.6s backwards}
+@keyframes quickIn{from{transform:translateX(150%)}}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 0 11px;font-size:12px;font-weight:700;letter-spacing:-.02em}
+.quick a+a{border-top:1px solid var(--line)}
+.quick .q-top{flex-direction:row;justify-content:center;gap:4px;padding:13px 0;background:var(--deep);color:#fff;font-weight:800;letter-spacing:.04em}
+.q-top i{font-style:normal;font-size:9px;transition:transform .3s var(--ease)}
+.q-top:hover i{transform:translateY(-3px)}
+.q-ic{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.q-ic svg{width:22px;height:22px}
+.q-ic::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--q);opacity:0}
+.quick a:hover .q-ic{transform:translateY(-3px) scale(1.12) rotate(-8deg)}
+.quick a:hover .q-ic::after{animation:icoRing .8s ease-out}
+.q-blog{--q:#03C75A;background:#03C75A}
+.q-kakao{--q:#F2CC00;background:#FEE500}
+.q-insta{--q:#D6249F;background:radial-gradient(circle at 30% 107%,#FDF497 0,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:30;max-width:calc(100% - 40px);padding:13px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-align:center;translate:-50% 20px;opacity:0;pointer-events:none;transition:opacity .3s,translate .4s var(--ease)}
+.toast.on{opacity:1;translate:-50% 0}
+.f-logo{display:block;width:200px;height:auto;margin:0 auto 14px}
+
 @media (max-width:900px){
   .grid{grid-template-columns:1fr 1fr}
   .links{grid-template-columns:1fr 1fr}
@@ -276,6 +297,13 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   .d-heart,.d-arrow,.d-snow{display:none}
   .d-swirl{width:60px;left:auto;right:6%;top:70px}
   .d-spark2{width:60px;left:auto;right:6%;top:70px}
+  .quick{top:auto;bottom:14px;right:10px;width:46px;translate:none}
+  .quick a{padding:6px 0;gap:0}
+  .quick .q-top{padding:8px 0}
+  .q-top i{font-size:11px}
+  .q-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* icons only on phones; the names stay for screen readers */
+  .q-ic{width:34px;height:34px}
+  .q-ic svg{width:18px;height:18px}
 }
 @media (max-width:640px){
   .photo{height:clamp(260px,92vw,420px)}
@@ -304,7 +332,7 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 <div class="progress"></div>
 
 <header class="nav">
-  <a class="logo" href="#top"><b></b>우리두리 <small>사회적협동조합</small></a>
+  <a class="logo" href="#top"><img src="images/logo-mark.png" width="32" height="32" alt="">우리두리 <small>사회적협동조합</small></a>
   <ul>
     <li class="pill" aria-hidden="true"></li>
     <li><a href="#about">소개</a></li>
@@ -314,6 +342,13 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   </ul>
   <a class="btn primary" href="#contact">상담 문의</a>
 </header>
+
+<nav class="quick" aria-label="바로가기">
+  <a class="q-top" href="#top"><i aria-hidden="true">▲</i><span class="q-t">TOP</span></a>
+  <a href="https://blog.naver.com/wooriduri1004" target="_blank" rel="noopener"><span class="q-ic q-blog" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6 5h4.2l3.8 6V5H18v14h-4.2L10 13v6H6z"/></svg></span><span class="q-t">블로그</span></a>
+  <a href="#contact" data-soon="카카오톡 채널은 준비 중이에요. 아래 문의 채널로 연락해 주세요."><span class="q-ic q-kakao" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#3A1D1D" d="M12 4.2c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7s-4-7.1-9-7.1z"/></svg></span><span class="q-t">카카오톡</span></a>
+  <a href="https://www.instagram.com/wooriduri.center" target="_blank" rel="noopener"><span class="q-ic q-insta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.1" cy="6.9" r="1.1" fill="#fff" stroke="none"/></svg></span><span class="q-t">인스타</span></a>
+</nav>
 
 <main>
   <section class="hero" id="top" data-scene>
@@ -448,6 +483,7 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 </main>
 
 <footer>
+  <img class="f-logo" src="images/logo.png" width="480" height="295" loading="lazy" alt="우리두리 사회적협동조합 로고">
   <b>우리두리사회적협동조합</b> · 경기도 양주시<br>
   아이들의 밝은 웃음과 건강한 성장을 함께하는 곳 · © 2026 Wooriduri<br>
   일부 이미지는 AI로 만든 이미지입니다.
@@ -456,6 +492,7 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
     <path class="w1" d="M0 66 Q180 40 360 66 T720 66 T1080 66 T1440 66 T1800 66 T2160 66 T2520 66 T2880 66 V110 H0 Z"/>
   </svg></div>
 </footer>
+<p class="toast" role="status" aria-live="polite"></p>
 
 <script>
 // Page effects that need no WebGL. Kept apart from the 3D module so the page still works if the CDN fails.
@@ -692,6 +729,14 @@ const icoIO = new IntersectionObserver(es => es.forEach(e => {
   setTimeout(() => { el.classList.add('pop'); const r = el.getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top + r.height / 2, getComputedStyle(el).getPropertyValue('--g').trim(), 12, .6); }, 350 + n * 160);
 }), { threshold: .8 });
 document.querySelectorAll('.ico').forEach(el => icoIO.observe(el));
+
+/* quick menu: a link without an address yet says so instead of going nowhere */
+const toast = document.querySelector('.toast');
+let toastT = 0;
+document.querySelectorAll('[data-soon]').forEach(a => a.addEventListener('click', () => {
+  toast.textContent = a.dataset.soon; toast.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 3200);
+}));
 
 /* hero photo: assembles from paint tiles after the intro, bursts apart and comes back when clicked */
 const ph = hero.querySelector('.photo'), pim = ph.querySelector('img'), pcv = ph.querySelector('.pcv'), pctx = pcv.getContext('2d');
