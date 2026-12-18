@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>우리두리사회적협동조합 | 아이들의 밝은 웃음과 건강한 성장</title>
+<meta name="description" content="경기도 양주의 아동·청소년 교육·심리·돌봄 전문기관. 미술심리상담, 미술재활, 문화예술교육, 디지털 드로잉, 바이올린, 지역사회 연계 프로그램.">
+<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#EFF6E8;--band:#E5F0DB;--cream:#FFFDF6;--sage:#A9C99B;--sage-l:#D9E8CF;--deep:#3F6B4A;--deep2:#335A3D;--ink:#24392B;--muted:#5C6F60;--apricot:#EE9B5E;--line:rgba(63,107,74,.16);--sh:0 30px 60px -34px rgba(40,74,50,.42),0 2px 8px rgba(40,74,50,.05);--sh-s:0 14px 30px -20px rgba(40,74,50,.42);--ease:cubic-bezier(.2,.8,.2,1);--head:'Gowun Dodum','Pretendard Variable',Pretendard,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.skip{position:absolute;left:16px;top:-64px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--deep);color:#fff;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s,background-color .3s}
+.hd.scrolled{background:#F4F9EF;border-bottom-color:var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:24px;height:76px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo img{width:34px;height:34px}
+.logo small{font-size:13px;font-weight:600;color:var(--muted)}
+.menu{display:flex;gap:4px;margin:0 0 0 auto;padding:0;list-style:none}
+.menu a{display:block;padding:9px 16px;border-radius:999px;font-size:15.5px;font-weight:600;color:var(--muted);text-decoration:none;transition:background-color .2s,color .2s}
+.menu a:hover{color:var(--deep);background:rgba(169,201,155,.24)}
+.menu a[aria-current]{color:var(--deep);background:var(--sage-l)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:1.5px solid transparent;border-radius:999px;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.btn.primary{background:var(--deep);color:#fff;box-shadow:0 12px 24px -14px rgba(51,90,61,.85)}
+.btn.primary:hover{background:var(--deep2)}
+.btn.primary:active{background:#2A4A32;box-shadow:none}
+.btn.soft{background:var(--cream);color:var(--ink);border-color:var(--apricot)}
+.btn.soft:hover{background:#FFF2E4}
+.btn.soft:active{background:#FBE5D0}
+.hd .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{min-height:clamp(640px,calc(100svh - 76px),880px);display:flex;flex-direction:column;justify-content:center;padding:24px 0 48px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;font-size:14px;font-weight:700;letter-spacing:.05em;color:var(--deep)}
+.eyebrow::before{content:"";width:24px;height:2px;border-radius:2px;background:var(--apricot)}
+h1,h2{margin:0;font-family:var(--head);font-weight:400;letter-spacing:-.025em}
+h1{margin-bottom:26px;font-size:clamp(32px,4.4vw,62px);line-height:1.28}
+h1 .ln{display:inline-block}
+h1 em,h2 em{font-style:normal;color:var(--deep)}
+.lead,.body{text-wrap:pretty}
+.lead{max-width:30em;margin-bottom:34px;font-size:19px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.calm{display:flex;align-items:center;gap:14px;max-width:32em;margin-top:38px;padding-top:24px;border-top:1px solid var(--line);font-size:15.5px;color:var(--muted)}
+.calm svg{flex:none;width:30px;height:30px;color:var(--deep)}
+.breath-col{display:flex;flex-direction:column;align-items:center}
+.breath{position:relative;width:min(100%,540px);aspect-ratio:1;display:grid;place-items:center}
+.disc{position:absolute;inset:13%;border-radius:50%;background:#F6FAEF}
+.wreath{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none}
+.orb{position:relative;width:54%;aspect-ratio:1;border-radius:50%;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;box-shadow:0 34px 60px -34px rgba(40,74,50,.55),inset 0 0 0 12px rgba(169,201,155,.22)}
+.orb .lab{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--deep)}
+.phase{display:grid;place-items:center;min-height:2.9em;font-family:var(--head);font-size:clamp(17px,1.6vw,21px);line-height:1.45}
+.b-dots{display:flex;gap:8px}
+.b-dots i{width:8px;height:8px;border-radius:50%;background:rgba(63,107,74,.2);transition:background-color .4s}
+.b-dots i.on{background:var(--deep)}
+.b-start{min-height:44px;padding:0 20px;font-size:15px}
+.breath-cap{margin-top:4px;font-size:14.5px;color:var(--muted);text-align:center}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:44px 0 0;padding:0;list-style:none}
+.facts li{display:flex;align-items:center;gap:14px;padding:18px 22px;border:1px solid rgba(63,107,74,.07);border-radius:20px;background:var(--cream);box-shadow:var(--sh-s)}
+.ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sage-l);color:var(--deep)}
+.ic svg{width:22px;height:22px}
+.facts div b{display:block;font-size:16px;line-height:1.4}
+.facts div span{display:block;font-size:14px;line-height:1.5;color:var(--muted)}
+
+/* sections */
+.sec{padding:120px 0}
+.band{background:var(--band)}
+.sec h2{margin-bottom:20px;font-size:clamp(30px,3.3vw,46px);line-height:1.32}
+.body{max-width:34em;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.note{display:flex;align-items:flex-start;gap:14px;margin-top:32px;padding:20px 24px;border-left:4px solid var(--sage);border-radius:20px;background:var(--cream);font-size:16px;box-shadow:var(--sh-s)}
+.note svg{flex:none;width:26px;height:26px;margin-top:1px;color:var(--deep)}
+.arch-fig{position:relative;width:min(100%,470px);margin:0;justify-self:center}
+.arch{overflow:hidden;aspect-ratio:1/1.08;border-radius:50% 50% 28px 28px/46.3% 46.3% 28px 28px;background:var(--sage-l);box-shadow:var(--sh)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch-fig figcaption{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);padding:11px 22px;border-radius:999px;background:var(--cream);font-size:14.5px;font-weight:600;color:var(--deep);white-space:nowrap;box-shadow:var(--sh-s)}
+.values{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;margin-top:110px;padding:56px 64px;border-radius:32px;background:var(--cream);box-shadow:var(--sh)}
+.cairn{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:320px}
+.stone{position:relative;display:grid;place-items:center;font-family:var(--head);font-size:19px;color:var(--ink);box-shadow:inset -8px -10px 18px rgba(36,57,43,.08),0 10px 16px -12px rgba(36,57,43,.35)}
+.st1{z-index:3;width:128px;height:70px;margin-bottom:-8px;border-radius:56% 44% 50% 50%/62% 60% 40% 38%;background:radial-gradient(120% 100% at 32% 24%,rgba(255,255,255,.6),transparent 55%),#F1DCC9}
+.st2{z-index:2;width:186px;height:88px;margin-bottom:-10px;border-radius:48% 52% 46% 54%/58% 56% 44% 42%;background:radial-gradient(120% 100% at 30% 24%,rgba(255,255,255,.55),transparent 55%),#E1EAD2}
+.st3{z-index:1;width:252px;height:112px;border-radius:52% 48% 50% 50%/56% 58% 42% 44%;background:radial-gradient(120% 100% at 30% 22%,rgba(255,255,255,.5),transparent 55%),#C6DAB9}
+.ground{width:300px;height:24px;margin-top:-14px;border-radius:50%;background:rgba(46,82,56,.16);filter:blur(7px)}
+.vlist{display:grid;gap:24px;margin:0;padding:0;list-style:none}
+.vlist li{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.vlist li:last-child{padding-bottom:0;border-bottom:0}
+.vlist .no{grid-row:span 2;padding-top:2px;font-family:var(--head);font-size:20px;color:var(--deep)}
+.vlist h3{margin:0;font-size:20px;font-weight:700;line-height:1.45}
+.vlist p{font-size:16.5px;color:var(--muted)}
+
+/* programs: horizontal accordion */
+.p-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:48px}
+.p-head .body{justify-self:end}
+.acc{display:flex;gap:12px;height:540px;margin:0;padding:0;list-style:none}
+.pnl{position:relative;isolation:isolate;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;overflow:hidden;border-radius:24px;background:#2E4A36;color:#fff;transition:flex-grow .75s var(--ease)}
+.pnl.on{flex-grow:4.4}
+.pnl img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.pnl::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(22,40,28,.2) 0%,rgba(22,40,28,.06) 36%,rgba(22,40,28,.82) 100%)}
+.pnl::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(22,40,28,.4);transition:opacity .6s}
+.pnl.on::after{opacity:0}
+.pnum{position:absolute;top:24px;left:26px;font-family:var(--head);font-size:18px;letter-spacing:.04em}
+.pt-v{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--head);font-size:22px;letter-spacing:.06em;white-space:nowrap;writing-mode:vertical-rl;transition:opacity .35s}
+.pnl.on .pt-v{opacity:0}
+.ptext{width:min(440px,max(300px,34vw));opacity:0;transition:opacity .25s}
+.pnl.on .ptext{opacity:1;transition:opacity .5s .3s}
+.ph{margin:0 0 8px;font-family:var(--head);font-size:28px;font-weight:400;line-height:1.3}
+.pbtn{all:unset;cursor:pointer}
+.pbtn::before{content:"";position:absolute;inset:0;z-index:1}
+.pbtn:focus-visible::before{outline:3px solid #fff;outline-offset:-7px;border-radius:20px}
+.pbody{visibility:hidden;font-size:16.5px;line-height:1.7;color:rgba(255,255,255,.92);pointer-events:none}
+.pnl.on .pbody{visibility:visible}
+.fine{margin-top:26px;font-size:14.5px;color:var(--muted)}
+
+/* voucher */
+.v-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:60px 64px;border-radius:32px;background:var(--cream);box-shadow:var(--sh)}
+.badge{display:inline-block;margin-bottom:22px;padding:8px 16px;border-radius:999px;background:#FDEBDC;color:#8A4A1E;font-size:14px;font-weight:700}
+.dday{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:28px 0 26px;padding:24px 28px;border-radius:24px;background:var(--bg)}
+.d-lab{font-size:15px;font-weight:700;color:var(--muted)}
+.d-big{font-family:var(--head);font-size:clamp(46px,5vw,66px);font-weight:400;line-height:1;letter-spacing:-.02em;color:var(--deep)}
+.d-sub{font-size:14.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:8px 14px;border-radius:999px;background:var(--sage-l);font-size:14.5px;font-weight:600;color:var(--deep2)}
+.steps{position:relative;margin:0 0 28px;padding:0;list-style:none}
+.steps::before{content:"";position:absolute;top:30px;bottom:30px;left:19px;width:2px;background:repeating-linear-gradient(var(--sage) 0 6px,transparent 6px 12px)}
+.steps li{position:relative;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:center;padding:12px 0}
+.node{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--sage);border-radius:50%;background:var(--cream)}
+.node::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage)}
+.node svg{display:none;width:20px;height:20px}
+.steps .now .node{border-color:var(--deep);background:var(--deep);color:#fff}
+.steps .now .node::after{display:none}
+.steps .now .node svg{display:block}
+.steps small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.steps b{font-size:19px}
+.tag{margin-left:10px;padding:3px 10px;border-radius:999px;background:#FDEBDC;font-size:12.5px;font-weight:700;color:#8A4A1E;vertical-align:2px}
+.v-info{display:grid;gap:10px;margin:0;font-size:15.5px}
+.v-info div{display:grid;grid-template-columns:7.2em 1fr;gap:12px}
+.v-info dt{font-weight:700}
+.v-info dd{margin:0;color:var(--muted)}
+.v-info a{color:var(--deep);font-weight:600}
+.v-link{display:inline-block;margin-top:26px;font-weight:700;color:var(--deep);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.v-link:hover{color:var(--deep2);text-decoration-color:var(--apricot)}
+
+/* news */
+.news-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;align-items:center}
+.news-fig{position:relative;width:min(100%,450px);margin:0;justify-self:center}
+.news-fig .arch{aspect-ratio:1/1.12;border-radius:50% 50% 28px 28px/44.6% 44.6% 28px 28px}
+.cal{position:absolute;bottom:36px;left:-20px;display:grid;width:112px;padding:14px 0 12px;border-radius:22px;background:var(--cream);text-align:center;box-shadow:var(--sh)}
+.cal small{font-size:12.5px;font-weight:700;color:var(--muted)}
+.cal b{font-family:var(--head);font-size:44px;font-weight:400;line-height:1.1;color:var(--deep)}
+.cal em{font-size:13px;font-style:normal;font-weight:600}
+.n-card{margin-top:32px;padding:32px 36px;border-radius:24px;background:var(--cream);box-shadow:var(--sh-s)}
+.n-card h3{margin:0 0 10px;font-size:22px;line-height:1.45}
+.n-meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.n-meta li{padding:6px 14px;border-radius:999px;background:var(--sage-l);font-size:14px;font-weight:600;color:var(--deep2)}
+
+/* contact */
+.contact-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;padding:60px 64px;border-radius:32px;background:var(--cream);box-shadow:var(--sh)}
+.c-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.c-top .eyebrow{margin:0}
+.mini{position:relative;flex:none;width:56px;height:56px}
+.m-orb{position:absolute;inset:0;border-radius:50%;background:var(--sage-l);box-shadow:inset 0 0 0 6px rgba(63,107,74,.12)}
+.mini svg{position:absolute;inset:0;width:24px;height:24px;margin:auto;color:var(--deep);transition:opacity .5s,transform .5s}
+.mini .ck{opacity:0;transform:scale(.6)}
+.mini.done .lf{opacity:0}
+.mini.done .ck{opacity:1;transform:none;transition-delay:1.3s}
+.alt{margin-top:24px;font-size:15.5px;color:var(--muted)}
+.alt a{font-weight:700;color:var(--deep)}
+#apply{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.field{display:grid;gap:8px;font-size:15px;font-weight:700}
+.field input{width:100%;min-height:56px;padding:0 18px;border:1.5px solid rgba(63,107,74,.24);border-radius:16px;background:#fff;font:inherit;font-size:17px;font-weight:500;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field input::placeholder{color:#8B998E}
+.field input:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 4px rgba(63,107,74,.18)}
+.field input[aria-invalid="true"]{border-color:#B3361F;background:#FFF8F6;box-shadow:0 0 0 4px rgba(179,54,31,.12)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.agree{grid-column:1/-1;padding:18px 20px;border-radius:16px;background:var(--bg)}
+.agree label{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:700;cursor:pointer}
+.agree input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--deep)}
+.agree input[aria-invalid="true"]{outline:3px solid #B3361F;outline-offset:2px}
+.agree em{font-style:normal;color:var(--deep)}
+.agree p{margin-top:8px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.send{grid-column:1/-1;min-height:58px;font-size:17px}
+.send:disabled{opacity:.7;cursor:progress}
+.form-msg{grid-column:1/-1;min-height:1.6em;font-size:15.5px;font-weight:700;text-align:center}
+.form-msg.ok{color:var(--deep)}
+.form-msg.err{color:#B3361F}
+
+/* footer */
+footer{padding:64px 0 52px;background:#DCEAD0}
+.f-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px}
+.f-brand{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.f-logo{width:132px;mix-blend-mode:multiply}
+.f-info{font-size:14.5px;line-height:1.85;color:var(--muted)}
+.f-info b{color:var(--ink)}
+.f-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.f-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--cream);font-size:15px;font-weight:700;color:var(--deep);text-decoration:none;box-shadow:var(--sh-s);transition:background-color .2s}
+.f-links a:hover{background:#fff}
+.f-links span{padding:0 6px;font-size:14px;color:var(--muted)}
+
+/* motion: only the breathing circle, the cairn and the success exhale move */
+@media (prefers-reduced-motion:no-preference){
+  .wreath{animation:wreathIn 1.8s var(--ease) both}
+  .orb.intro{animation:oneBreath 3.2s cubic-bezier(.45,0,.55,1) .25s both}
+  .js .stone{transition:transform 1.1s cubic-bezier(.22,.9,.32,1),opacity .7s ease}
+  .js .cairn:not(.in) .stone{opacity:0;transform:translateY(-56px)}
+  .js .cairn .st2{transition-delay:.45s}
+  .js .cairn .st1{transition-delay:.9s}
+  .mini.done .m-orb{animation:exhale 4.2s cubic-bezier(.45,0,.55,1)}
+}
+@keyframes wreathIn{from{opacity:0}}
+@keyframes oneBreath{0%{transform:scale(.97)}42%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes exhale{0%{transform:scale(1)}30%{transform:scale(1.34)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+@media (max-width:1100px){
+  .values,.v-card,.contact-card{padding:48px}
+  .about-grid{gap:48px}
+  .news-grid{gap:56px}
+}
+@media (max-width:960px){
+  .hero{min-height:0;padding:28px 0 64px}
+  .hero-grid,.about-grid,.news-grid,.v-card,.contact-card,.values,.p-head{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:28px}
+  .breath{width:min(100%,460px)}
+  .p-head{gap:0}
+  .p-head .body{justify-self:start}
+  .about-grid{gap:64px}
+  .values{gap:36px}
+  .news-fig{justify-self:start}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{width:min(1180px,calc(100% - 40px))}
+  .hd .wrap{height:64px;justify-content:space-between}
+  .menu{display:none}
+  .logo{font-size:17px}
+  .logo small{display:none}
+  .sec{padding:76px 0}
+  h1{font-size:clamp(30px,9.2vw,40px)}
+  .lead{font-size:17px}
+  .cta .btn{flex:1 1 auto}
+  .orb{width:62%;gap:6px;padding:14px}
+  .orb .lab{line-height:1.2}
+  .phase{font-size:16px;line-height:1.4}
+  .facts{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px}
+  .facts li{padding:14px 18px}
+  .values,.v-card,.contact-card{padding:32px 22px;border-radius:26px}
+  .values{margin-top:84px}
+  .cairn{min-height:250px;transform:scale(.82);margin:-24px 0 -18px}
+  .acc{flex-direction:column;height:auto;gap:10px}
+  .pnl{flex:none;height:96px;padding:20px 22px;transition:height .6s var(--ease)}
+  .pnl.on{height:340px}
+  .pt-v{display:none}
+  .pnum{top:16px;left:22px;font-size:15px}
+  .ptext{width:auto;opacity:1}
+  .ph{margin:0;font-size:22px}
+  .pnl.on .ph{margin-bottom:8px}
+  .pnl:not(.on) .pbody{display:none}
+  .dday{padding:20px 22px}
+  .v-info div{grid-template-columns:minmax(0,1fr);gap:0}
+  .cal{left:-8px;width:100px}
+  .cal b{font-size:38px}
+  .n-card{padding:24px 22px}
+  #apply{grid-template-columns:minmax(0,1fr)}
+  .f-logo{width:112px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="images/logo-mark.png" width="34" height="34" alt="">우리두리 <small>사회적협동조합</small></a>
+    <ul class="menu">
+      <li><a href="#about">소개</a></li>
+      <li><a href="#programs">프로그램</a></li>
+      <li><a href="#voucher">바우처</a></li>
+      <li><a href="#news">소식</a></li>
+    </ul>
+    <a class="btn primary" href="#contact">상담 신청</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">우리두리사회적협동조합 · 경기도 양주</p>
+          <h1><span class="ln">아이들의 <em>밝은 웃음</em>과</span> <span class="ln">건강한 성장을</span> <span class="ln">함께합니다</span></h1>
+          <p class="lead">미술과 음악으로 마음을 잇는 <span style="white-space:nowrap">아동·청소년</span> <span style="white-space:nowrap">교육·심리·돌봄</span> 기관입니다.</p>
+          <div class="cta">
+            <a class="btn primary" href="#programs">프로그램 보기</a>
+            <a class="btn soft" href="#voucher">2027 바우처 신규 모집</a>
+          </div>
+          <p class="calm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-6.5 9-8"/></svg>잠깐 쉬어 가도 괜찮아요. 아이의 속도에 맞춰 천천히, 함께 걸어요.</p>
+        </div>
+        <div class="breath-col">
+          <div class="breath">
+            <span class="disc" aria-hidden="true"></span>
+            <img class="wreath" src="images/breath-wreath.webp" width="1024" height="1024" alt="" aria-hidden="true" decoding="async">
+            <div class="orb intro">
+              <span class="lab">숨 고르기</span>
+              <p class="phase" aria-live="polite">숨을 고르며<br>마음을 쉬어 가요</p>
+              <span class="b-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <button class="btn primary b-start" type="button">같이 숨 고르기</button>
+            </div>
+          </div>
+          <p class="breath-cap">1분 숨 고르기 · 아이와 함께 해 보세요</p>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><b>교육 · 심리 · 돌봄</b><span>아동·청소년 전문기관</span></div></li>
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><div><b>경기도 양주</b><span>지역 아이들과 가족 곁에</span></div></li>
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M13.6 15.3a4.5 4.5 0 0 1 6.9 3.7"/></svg></span><div><b>사회적협동조합</b><span>지역의 공익을 위한 비영리 법인</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">우리두리는</p>
+          <h2>각자의 속도로,<br><em>각자의 색으로.</em></h2>
+          <p class="body">우리두리는 아동·청소년의 건강한 성장과 발달을 지원하는 교육·심리·돌봄 전문기관입니다. 경기도 양주에서 아이들과 가족을 만나며, 정서와 예술을 잇는 프로그램을 운영합니다.</p>
+          <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-6.5 9-8"/></svg><span>사회적협동조합은 이익을 나누기보다 지역의 공익을 위해 운영되는 비영리 법인입니다.</span></p>
+        </div>
+        <figure class="arch-fig">
+          <div class="arch"><img src="images/about-coop.webp" width="1024" height="640" loading="lazy" decoding="async" alt="선생님과 부모님, 할머니, 아이들이 그림 도구가 놓인 책상 가운데에 손을 모으고 웃는 모습"></div>
+          <figcaption>함께 만들고 함께 나누는 사회적협동조합</figcaption>
+        </figure>
+      </div>
+      <div class="values">
+        <div class="cairn" aria-hidden="true">
+          <span class="stone st1">속도</span>
+          <span class="stone st2">과정</span>
+          <span class="stone st3">함께</span>
+          <span class="ground"></span>
+        </div>
+        <ol class="vlist">
+          <li><span class="no" aria-hidden="true">01</span><h3>각자의 속도를 존중해요</h3><p>아이마다 다른 속도와 표현 방식을 있는 그대로 바라봅니다.</p></li>
+          <li><span class="no" aria-hidden="true">02</span><h3>결과보다 과정을 봐요</h3><p>색을 고르고 선을 긋는 시간, 그 과정에서 나오는 생각과 표현을 살핍니다.</p></li>
+          <li><span class="no" aria-hidden="true">03</span><h3>지역과 함께 자라요</h3><p>지역사회 안에서 아이들과 가족이 편안하게 배우고 만날 수 있는 환경을 만듭니다.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band" id="programs">
+    <div class="wrap">
+      <div class="p-head">
+        <div><p class="eyebrow">프로그램</p><h2>마음과 예술이<br><em>만나는 시간</em></h2></div>
+        <p class="body">미술과 음악, 디지털 도구를 매개로 아이마다 맞는 방식으로 참여할 수 있도록 돕습니다.</p>
+      </div>
+      <ul class="acc">
+        <li class="pnl on"><img src="images/prog-01.webp" width="800" height="500" loading="lazy" decoding="async" alt="선생님 곁에서 아이가 크레파스로 집과 가족을 그리는 모습"><span class="pnum" aria-hidden="true">01</span><span class="pt-v" aria-hidden="true">미술심리상담</span><div class="ptext"><h3 class="ph"><button class="pbtn" type="button" id="pb1" aria-expanded="true" aria-controls="pd1">미술심리상담</button></h3><div class="pbody" id="pd1" role="region" aria-labelledby="pb1"><p>그림과 색으로 마음을 표현하고, 아이의 정서를 함께 살펴요.</p></div></div></li>
+        <li class="pnl"><img src="images/prog-02.webp" width="800" height="500" loading="lazy" decoding="async" alt="선생님이 지켜보는 가운데 아이가 손으로 점토 그릇을 빚는 모습"><span class="pnum" aria-hidden="true">02</span><span class="pt-v" aria-hidden="true">미술재활</span><div class="ptext"><h3 class="ph"><button class="pbtn" type="button" id="pb2" aria-expanded="false" aria-controls="pd2">미술재활</button></h3><div class="pbody" id="pd2" role="region" aria-labelledby="pb2"><p>미술 활동으로 아이에게 필요한 발달과 성장을 차근차근 도와요.</p></div></div></li>
+        <li class="pnl"><img src="images/prog-03.webp" width="800" height="500" loading="lazy" decoding="async" alt="앞치마를 두른 아이들이 이젤과 책상에서 즐겁게 그림을 그리는 미술 수업"><span class="pnum" aria-hidden="true">03</span><span class="pt-v" aria-hidden="true">문화예술교육</span><div class="ptext"><h3 class="ph"><button class="pbtn" type="button" id="pb3" aria-expanded="false" aria-controls="pd3">문화예술교육</button></h3><div class="pbody" id="pd3" role="region" aria-labelledby="pb3"><p>다양한 예술 경험으로 표현력과 자신감을 키워요.</p></div></div></li>
+        <li class="pnl"><img src="images/prog-04.webp" width="800" height="500" loading="lazy" decoding="async" alt="아이가 태블릿에 펜으로 공룡 그림을 그리는 디지털 드로잉 수업"><span class="pnum" aria-hidden="true">04</span><span class="pt-v" aria-hidden="true">디지털 드로잉 · 스마트 아트</span><div class="ptext"><h3 class="ph"><button class="pbtn" type="button" id="pb4" aria-expanded="false" aria-controls="pd4">디지털 드로잉 · 스마트 아트</button></h3><div class="pbody" id="pd4" role="region" aria-labelledby="pb4"><p>AI 융합수업으로 새로운 도구를 만지며 상상을 그려봐요.</p></div></div></li>
+        <li class="pnl"><img src="images/prog-05.webp" width="800" height="500" loading="lazy" decoding="async" alt="선생님이 활 잡는 손을 잡아 주며 아이에게 바이올린을 가르치는 모습"><span class="pnum" aria-hidden="true">05</span><span class="pt-v" aria-hidden="true">바이올린 음악</span><div class="ptext"><h3 class="ph"><button class="pbtn" type="button" id="pb5" aria-expanded="false" aria-controls="pd5">바이올린 음악</button></h3><div class="pbody" id="pd5" role="region" aria-labelledby="pb5"><p>소리를 듣고 연주를 익히며 집중과 성취를 경험해요.</p></div></div></li>
+        <li class="pnl"><img src="images/prog-06.webp" width="800" height="500" loading="lazy" decoding="async" alt="지역 축제의 협동조합 부스에서 가족과 아이들이 접시에 그림을 그리는 모습"><span class="pnum" aria-hidden="true">06</span><span class="pt-v" aria-hidden="true">지역사회 연계</span><div class="ptext"><h3 class="ph"><button class="pbtn" type="button" id="pb6" aria-expanded="false" aria-controls="pd6">지역사회 연계</button></h3><div class="pbody" id="pd6" role="region" aria-labelledby="pb6"><p>바우처 사업, 공유학교, 방학 프로그램으로 지역과 함께해요.</p></div></div></li>
+      </ul>
+      <p class="fine">프로그램별 대상과 신청 방법, 모집 여부는 시기와 과정에 따라 달라질 수 있어요. 참여 전 문의해 주세요.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="voucher">
+    <div class="wrap">
+      <div class="v-card">
+        <div>
+          <span class="badge">2027 상반기 신규 모집</span>
+          <h2>양주시 <em>바우처</em><br>지금 신청하세요</h2>
+          <div class="dday"><small class="d-lab">신청 시작</small><b class="d-big">1월 4일</b><span class="d-sub">신청 1.4 ~ 1.15</span></div>
+          <p class="body">지역사회서비스투자사업으로 아래 서비스를 이용할 수 있어요.</p>
+          <div class="chips"><span class="chip">우리아이심리지원서비스</span><span class="chip">아동정서발달지원서비스</span></div>
+        </div>
+        <div>
+          <ol class="steps">
+            <li><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-6.5 9-8"/></svg></span><div><small>신청</small><b>1.4 ~ 1.15</b></div></li>
+            <li><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-6.5 9-8"/></svg></span><div><small>선정 검토</small><b>1.15 ~ 1.27</b></div></li>
+            <li><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-6.5 9-8"/></svg></span><div><small>이용 기간</small><b>27.2.1 ~ 28.1.31</b></div></li>
+          </ol>
+          <dl class="v-info">
+            <div><dt>신청 방법</dt><dd>신분증과 증빙서류를 챙겨 주소지 행정복지센터에 방문 신청</dd></div>
+            <div><dt>프로그램 문의</dt><dd><a href="tel:0318525567">031-852-5567</a></dd></div>
+            <div><dt>자격·서류 문의</dt><dd>양주시청 사회복지과 <a href="tel:03180825706">031-8082-5706</a></dd></div>
+          </dl>
+          <a class="v-link" href="https://blog.naver.com/wooriduri1004/224521310686" target="_blank" rel="noopener">자세한 안내 보기 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band" id="news">
+    <div class="wrap news-grid">
+      <figure class="news-fig">
+        <div class="arch"><img src="images/news-winter.webp" width="1024" height="512" loading="lazy" decoding="async" alt="눈 내리는 창가 교실에서 아이들이 눈사람 그림을 그리는 겨울 미술 수업"></div>
+        <div class="cal"><small>2027 · 1월</small><b>5</b><em>화요일 시작</em></div>
+      </figure>
+      <div class="news-text">
+        <p class="eyebrow">우리두리 소식</p>
+        <h2>이번 겨울,<br><em>함께 그려요</em></h2>
+        <div class="n-card">
+          <h3>초등학생 겨울방학 미술교실</h3>
+          <p class="body">2027년 1월 5일(화)부터 매주 화요일 오후 2시. 미술 활동으로 생각과 느낌을 표현하는 시간이에요. 세부 일정과 신청 방법은 확정 후 공식 채널에 안내합니다.</p>
+          <ul class="n-meta" aria-label="요약"><li>초등학생</li><li>매주 화요일 오후 2시</li><li>1월 5일 시작</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <div class="c-top">
+            <span class="mini" aria-hidden="true"><span class="m-orb"></span><svg class="lf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-6.5 9-8"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <p class="eyebrow">상담 신청</p>
+          </div>
+          <h2>아이의 이야기를<br><em>들려주세요</em></h2>
+          <p class="body">이름과 전화번호를 남겨 주시면 확인 후 상담 일정을 연락드려요.</p>
+          <p class="alt">전화로도 신청할 수 있어요 · <a href="tel:0318525567">031-852-5567</a></p>
+        </div>
+        <!-- posts straight to the 우리두리 Google Form inbox, so names and numbers never land in a URL -->
+        <form id="apply" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSfDXnIgINoU25D516QRV0FgcZYbhMSY6_cTq7aMBgsG3kHNhg/formResponse">
+          <label class="field">이름 <input id="ap-name" name="entry.1161688276" autocomplete="name" maxlength="30" placeholder="홍길동" required></label>
+          <label class="field">전화번호 <input id="ap-phone" name="entry.1166924153" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" pattern="0\d{1,2}-?\d{3,4}-?\d{4}" required></label>
+          <input class="hp" id="ap-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="agree">
+            <label><input type="checkbox" id="ap-agree" required> <span>개인정보 수집·이용에 동의해요 <em>(필수)</em></span></label>
+            <p>수집 항목: 이름, 전화번호 · 목적: 상담 예약 확인과 연락 · 보관: 우리두리가 관리하는 Google 드라이브, 상담 종료 후 1년 뒤 파기 · 동의하지 않으면 온라인 신청은 할 수 없고 전화로 신청할 수 있어요.</p>
+          </div>
+          <button class="btn primary send" type="submit">신청하기</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap f-grid">
+    <div class="f-brand">
+      <img class="f-logo" src="images/logo.png" width="480" height="295" loading="lazy" alt="우리두리 사회적협동조합 로고">
+      <p class="f-info"><b>우리두리사회적협동조합</b> · 경기도 양주시<br>아이들의 밝은 웃음과 건강한 성장을 함께하는 곳 · © 2026 Wooriduri<br>일부 이미지는 AI로 만든 이미지입니다.</p>
+    </div>
+    <div class="f-links">
+      <a href="https://blog.naver.com/wooriduri1004" target="_blank" rel="noopener">블로그</a>
+      <a href="https://www.instagram.com/wooriduri.center" target="_blank" rel="noopener">인스타그램</a>
+      <span>카카오톡 채널 준비 중</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(() => {
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* header: a hairline once the page moves */
+  const hd = $('.hd'), onScroll = () => hd.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* nav: the section in view gets a static highlight (no sliding indicator) */
+  const links = $$('.menu a');
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('main section[id]').forEach(s => spy.observe(s));
+
+  /* breathing guide: 4 rounds of in 4s, hold 2s, out 6s */
+  const orb = $('.orb'), wreath = $('.wreath'), phase = $('.phase'), bBtn = $('.b-start'), dots = $$('.b-dots i');
+  const IDLE = phase.innerHTML;
+  let run = 0, on = false;
+  orb.addEventListener('animationend', () => orb.classList.remove('intro'), { once: true });
+  const pose = (s, deg, ms) => {
+    if (reduce) return;
+    const t = `transform ${ms}ms cubic-bezier(.45,0,.55,1)`;
+    orb.style.transition = t; orb.style.transform = `scale(${s})`;
+    wreath.style.transition = t; wreath.style.transform = `rotate(${deg}deg)`;
+  };
+  const wait = (ms, id) => new Promise(r => setTimeout(() => r(id === run), ms));
+  const rest = html => { on = false; pose(1, 0, 1200); phase.innerHTML = html; bBtn.textContent = '같이 숨 고르기'; };
+  async function breathe() {
+    const id = ++run; on = true;
+    orb.classList.remove('intro');
+    bBtn.textContent = '그만하기';
+    dots.forEach(d => d.classList.remove('on'));
+    for (let c = 0; c < 4; c++) {
+      dots[c].classList.add('on');
+      pose(1.18, 4, 4000); phase.textContent = '천천히 들이쉬어요';
+      if (!await wait(4000, id)) return;
+      phase.textContent = '잠깐 멈추고';
+      if (!await wait(2000, id)) return;
+      pose(1, 0, 6000); phase.textContent = '길게 내쉬어요';
+      if (!await wait(6000, id)) return;
+    }
+    run++; rest('잘했어요.<br>마음이 조금<br>편안해졌나요?');
+  }
+  bBtn.addEventListener('click', () => { if (on) { run++; dots.forEach(d => d.classList.remove('on')); rest(IDLE); } else breathe(); });
+
+  /* values: the three stones settle into a cairn, bottom first */
+  const cairn = $('.cairn');
+  if (reduce || !('IntersectionObserver' in window)) cairn.classList.add('in');
+  else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { cairn.classList.add('in'); o.disconnect(); } }), { threshold: .45 }).observe(cairn);
+
+  /* programs: one panel open at a time; hover or focus opens on desktop, tap toggles on phones */
+  const pnls = $$('.pnl'), small = matchMedia('(max-width: 760px)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const openP = (p, toggle) => {
+    const next = toggle && small.matches && p.classList.contains('on') ? null : p;
+    pnls.forEach(q => { q.classList.toggle('on', q === next); q.querySelector('.pbtn').setAttribute('aria-expanded', q === next); });
+  };
+  let hoverT = 0;
+  pnls.forEach(p => {
+    const b = p.querySelector('.pbtn');
+    b.addEventListener('click', () => openP(p, true));
+    b.addEventListener('focus', () => { if (!small.matches) openP(p); });
+    p.addEventListener('mouseenter', () => { if (fine.matches && !small.matches) { clearTimeout(hoverT); hoverT = setTimeout(() => openP(p), 90); } });
+    p.addEventListener('mouseleave', () => clearTimeout(hoverT));
+  });
+  small.addEventListener('change', () => { if (!small.matches && !pnls.some(p => p.classList.contains('on'))) openP(pnls[0]); });
+
+  /* voucher: D-day in Korea time (static, no ticking) and the current step by date */
+  const DAY = 864e5, kday = t => Math.floor((t + 9 * 36e5) / DAY), k = d => Date.parse(d + 'T00:00:00+09:00');
+  const start = k('2027-01-04'), end = k('2027-01-16'), now = Date.now();
+  const dLab = $('.d-lab'), dBig = $('.d-big');
+  if (now >= end) { dLab.textContent = '2027 상반기 신청'; dBig.textContent = '마감'; }
+  else { const open = now >= start, dd = kday(open ? end - 1 : start) - kday(now); dLab.textContent = open ? '신청 마감까지' : '신청 시작까지'; dBig.textContent = dd > 0 ? 'D-' + dd : 'D-DAY'; }
+  const step = now < end ? 0 : now < k('2027-01-28') ? 1 : 2;
+  const tag = now < start || (step === 2 && now < k('2027-02-01')) ? '곧 시작' : now >= k('2028-02-01') ? '종료' : '진행 중';
+  const cur = $$('.steps li')[step];
+  cur.classList.add('now');
+  cur.querySelector('b').insertAdjacentHTML('afterend', `<span class="tag">${tag}</span><span class="sr">현재 단계</span>`);
+
+  /* booking form: name + phone go quietly to the 우리두리 Google Form inbox (no-cors: the reply can't be read, staff get an email per request) */
+  const mini = $('.mini');
+  const apForm = document.getElementById('apply'), apName = apForm.querySelector('#ap-name'), apPhone = apForm.querySelector('#ap-phone'), apAgree = apForm.querySelector('#ap-agree'), apSend = apForm.querySelector('.send'), apMsg = apForm.querySelector('.form-msg');
+  apForm.noValidate = true;
+  const apSay = (t, ok) => { apMsg.textContent = t; apMsg.className = 'form-msg ' + (ok ? 'ok' : 'err'); };
+  apPhone.addEventListener('input', () => {
+    const d = apPhone.value.replace(/\D/g, '').slice(0, 11), a = d.startsWith('02') ? 2 : 3, m = d.length - a > 7 ? 4 : 3;
+    apPhone.value = d.length <= a ? d : d.length <= a + m ? d.slice(0, a) + '-' + d.slice(a) : d.slice(0, a) + '-' + d.slice(a, a + m) + '-' + d.slice(a + m);
+  });
+  apForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (apSend.disabled) return;
+    const n = apName.value.trim(), p = apPhone.value.trim();
+    [apName, apPhone, apAgree].forEach(el => el.removeAttribute('aria-invalid'));
+    const bad = !n ? [apName, '이름을 적어 주세요.'] : !/^(01[016789]|02|0[3-9]\d)-?\d{3,4}-?\d{4}$/.test(p) ? [apPhone, '전화번호를 확인해 주세요. 예) 010-1234-5678'] : !apAgree.checked ? [apAgree, '개인정보 수집·이용에 동의해 주세요.'] : null;
+    if (bad) { bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); return apSay(bad[1]); }
+    if (apForm.querySelector('#ap-hp').value) return apSay('신청이 접수됐어요.', true);
+    apSend.disabled = true; apSay('보내는 중이에요…', true);
+    try {
+      await fetch(apForm.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [apName.name]: n, [apPhone.name]: p }), signal: AbortSignal.timeout?.(15000) });
+      apForm.reset();
+      apSay(`${n}님, 신청이 접수됐어요! 확인 후 연락드릴게요.`, true);
+      mini.classList.remove('done'); void mini.offsetWidth; mini.classList.add('done'); // one long exhale, then a check
+    } catch (err) { apSay('전송하지 못했어요. 잠시 뒤 다시 시도하거나 031-852-5567로 전화 주세요.'); }
+    apSend.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
