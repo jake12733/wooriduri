@@ -1067,7 +1067,7 @@ function start() {
     const bx = (bp.x + 1) / 2 * innerWidth, by = (1 - bp.y) / 2 * innerHeight, br = 1.55 * s0 / (camera.position.distanceTo(blob.position) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * innerHeight / 2;
     const onHero = s0 > .001 && heroText.some(el => { const r = el.getBoundingClientRect(); return Math.hypot(bx - Math.max(r.left, Math.min(bx, r.right)), by - Math.max(r.top, Math.min(by, r.bottom))) < br + 16; });
     bv += ((onHero ? 0 : 1) - bv) * Math.min(dt * 6, 1);
-    blob.scale.setScalar(Math.max(s0 * bv, .0001));
+    blob.scale.setScalar(.0001);   // 12-21 대표 요청으로 초록 덩어리 숨김 (작게 두면 누르기·반짝이도 같이 꺼짐)
     blob.rotation.set(Math.sin(t * .3) * .3, t * .15, 0);
 
     const rects = clear.map(el => el.getBoundingClientRect()).filter(r => r.bottom > -60 && r.top < innerHeight + 60);
