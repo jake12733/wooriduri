@@ -35,6 +35,7 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(4
 textarea{resize:vertical;min-height:96px;line-height:1.6}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row input{flex:1;min-width:200px}
+.row input.pin{flex:0 0 190px;min-width:0;text-align:center;font-size:28px;letter-spacing:.5em;padding:12px 10px 12px 22px;font-weight:800}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;transition:background .25s,transform .2s,opacity .2s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
 .btn.primary{background:linear-gradient(135deg,var(--ink),#43356e);color:#fff;box-shadow:0 12px 28px -12px rgba(42,34,64,.6)}
@@ -82,10 +83,10 @@ details[open] summary{margin-bottom:16px}
 
   <section id="loginView">
     <h1>한 줄로 <span class="grad">사이트 수정</span></h1>
-    <p class="lead">관리자 비밀번호를 입력하면 AI에게 홈페이지 수정을 맡길 수 있어요.</p>
+    <p class="lead">비밀번호 4자리를 입력하면 AI에게 홈페이지 수정을 맡길 수 있어요.</p>
     <form class="card glass" id="loginForm">
-      <label for="pw">관리자 비밀번호</label>
-      <div class="row"><input id="pw" type="password" autocomplete="current-password" required><button class="btn primary" type="submit">들어가기</button></div>
+      <label for="pw">비밀번호 (숫자 4자리)</label>
+      <div class="row"><input id="pw" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" placeholder="••••" required autofocus><button class="btn primary" type="submit">들어가기</button></div>
       <p class="msg" id="loginMsg"></p>
     </form>
   </section>
@@ -129,8 +130,8 @@ details[open] summary{margin-bottom:16px}
       <div class="card glass">
         <details>
           <summary>⚙ 설정</summary>
-          <label for="newPw">관리자 비밀번호 바꾸기</label>
-          <form class="row" id="pwForm"><input id="newPw" type="password" minlength="6" placeholder="새 비밀번호 (6자 이상)" required><button class="btn ghost" type="submit">변경</button></form>
+          <label for="newPw">비밀번호 4자리 바꾸기</label>
+          <form class="row" id="pwForm"><input id="newPw" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="새 숫자 4자리" required><button class="btn ghost" type="submit">변경</button></form>
           <p class="msg" id="pwMsg"></p>
           <label for="apiKey2" style="margin-top:18px">Claude API 키 교체</label>
           <form class="row" id="keyForm2"><input id="apiKey2" type="password" placeholder="sk-ant-..." autocomplete="off" required><button class="btn ghost" type="submit">교체</button></form>
@@ -199,9 +200,10 @@ async function restore(sha, btn, q) {
   loadHist();
 }
 
+$('pw').addEventListener('input', () => { $('pw').value = $('pw').value.replace(/\D/g, ''); if ($('pw').value.length === 4) $('loginForm').requestSubmit(); });
 $('loginForm').onsubmit = async e => {
   e.preventDefault(); PW = $('pw').value; say($('loginMsg'), '확인 중…', 'wait');
-  const err = await enter(); say($('loginMsg'), err || '', err ? 'err' : '');
+  const err = await enter(); say($('loginMsg'), err || '', err ? 'err' : ''); if (err) { $('pw').value = ''; $('pw').focus(); }
 };
 $('logout').onclick = () => { sessionStorage.removeItem('wd_admin_pw'); location.reload(); };
 
