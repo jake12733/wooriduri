@@ -955,43 +955,7 @@ const ph = hero.querySelector('.photo'), pim = ph.querySelector('img'), pcv = ph
 if (reduce) return;
 ph.querySelector('.motes').innerHTML = Array.from({ length: 16 }, () => `<i style="left:${Math.random() * 100}%;--s:${4 + Math.random() * 8}px;--d:${7 + Math.random() * 7}s;--dl:${-Math.random() * 14}s;--x:${(Math.random() - .5) * 120}px"></i>`).join('');
 if (fine) addEventListener('pointermove', e => { if (!ph.classList.contains('px') || ph.classList.contains('done')) pim.style.transform = `translate(${(e.clientX / innerWidth - .5) * -18}px,${(e.clientY / innerHeight - .5) * -12}px)`; }, { passive: true });
-ph.classList.add('px'); // the photo stays hidden until the tiles take over; any error shows it plainly
-let T = [], tW = 0, tH = 0, st = 6, img, buf, run = false, t0 = 0;
-async function tiles() {
-  await pim.decode();
-  const fr = ph.getBoundingClientRect(), ir = pim.getBoundingClientRect(), nw = pim.naturalWidth, nh = pim.naturalHeight;
-  tW = Math.round(fr.width); tH = Math.round(fr.height); pcv.width = tW; pcv.height = tH;
-  const o = Object.assign(document.createElement('canvas'), { width: tW, height: tH }).getContext('2d', { willReadFrequently: true });
-  const s = Math.max(ir.width / nw, ir.height / nh), [ox, oy] = getComputedStyle(pim).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-  o.drawImage(pim, ir.left - fr.left + (ir.width - nw * s) * ox, ir.top - fr.top + (ir.height - nh * s) * oy, nw * s, nh * s);
-  const src = new Uint32Array(o.getImageData(0, 0, tW, tH).data.buffer);
-  st = Math.max(4, Math.round(tW / 240)); img = pctx.createImageData(tW, tH); buf = new Uint32Array(img.data.buffer); T = [];
-  for (let y = 0; y < tH; y += st) for (let x = 0; x < tW; x += st)
-    T.push({ hx: x, hy: y, x: x + (Math.random() - .5) * tW * .8, y: y + (Math.random() - .5) * tH * 1.2, vx: 0, vy: 0, c: src[y * tW + x] | 0xFF000000, d: x / tW * .7 + Math.random() * .35 });
-}
-function tileLoop(now) {
-  const t = now / 1000 - t0; let moving = 0;
-  buf.fill(0);
-  for (const p of T) {
-    if (t < p.d) { moving++; continue; }
-    const dx = p.hx - p.x, dy = p.hy - p.y;
-    if (dx * dx + dy * dy > .25 || p.vx * p.vx + p.vy * p.vy > .01) { p.vx = (p.vx + dx * .07) * .8; p.vy = (p.vy + dy * .07) * .8; p.x += p.vx; p.y += p.vy; moving++; }
-    else { p.x = p.hx; p.y = p.hy; p.vx = p.vy = 0; }
-    const x0 = Math.max(0, p.x | 0), x1 = Math.min(tW, (p.x | 0) + st);
-    for (let y = Math.max(0, p.y | 0), y1 = Math.min(tH, (p.y | 0) + st); y < y1; y++) buf.fill(p.c, y * tW + x0, y * tW + x1);
-  }
-  pctx.putImageData(img, 0, 0);
-  if (moving) requestAnimationFrame(tileLoop); else { run = false; ph.classList.add('done'); }
-}
-function play() { if (run || !T.length) return; run = true; t0 = performance.now() / 1000; ph.classList.remove('done'); requestAnimationFrame(tileLoop); }
-tiles().then(() => { if (window.introAt) play(); else addEventListener('introdone', play, { once: true }); }).catch(() => ph.classList.remove('px'));
-ph.addEventListener('click', e => {
-  if (run || !T.length) return;
-  const r = ph.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
-  for (const p of T) { const dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy) || 1, f = 5200 / (d + 90) * (.5 + Math.random()); p.d = 0; p.vx += dx / d * f; p.vy += dy / d * f; }
-  play();
-});
-let prt; addEventListener('resize', () => { clearTimeout(prt); prt = setTimeout(() => { if (!run && T.length) tiles().then(() => T.forEach(p => { p.x = p.hx; p.y = p.hy; })); }, 250); });
+// 메인 사진 흐트러짐(타일) 효과는 꺼 둠 (2026-12-22 요청). 사진은 처음부터 그대로 보임
 })();
 </script>
 <script type="importmap">
