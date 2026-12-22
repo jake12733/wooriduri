@@ -214,6 +214,8 @@ p.body{font-size:18px;line-height:1.75;color:var(--sub)}
 .cform{position:relative;padding:34px;display:grid;gap:16px}
 .cform>label{display:block;font-size:14px;font-weight:700;color:var(--sub)}
 .cform b{color:#D9485F}
+.cform textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1px solid rgba(42,34,64,.12);border-radius:16px;background:rgba(255,255,255,.8);font:inherit;font-size:16px;font-weight:500;line-height:1.6;color:var(--ink);outline:0;resize:vertical;min-height:110px;transition:border-color .25s,box-shadow .25s}
+.cform textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(47,191,143,.18)}
 .cform input:not([type=checkbox]){display:block;width:100%;margin-top:8px;padding:14px 16px;border:1px solid rgba(42,34,64,.12);border-radius:16px;background:rgba(255,255,255,.8);font:inherit;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink);outline:0;transition:border-color .25s,box-shadow .25s}
 .cform input:not([type=checkbox]):focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(47,191,143,.18)}
 .cform input::placeholder{color:rgba(94,86,116,.45)}
@@ -570,10 +572,11 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
         <form class="cform glass reveal" id="apply" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSfDXnIgINoU25D516QRV0FgcZYbhMSY6_cTq7aMBgsG3kHNhg/formResponse">
           <label>이름 <b>*</b><input id="ap-name" name="entry.1161688276" autocomplete="name" maxlength="30" placeholder="홍길동" required></label>
           <label>연락처 <b>*</b><input id="ap-phone" name="entry.1166924153" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" pattern="0\d{1,2}-?\d{3,4}-?\d{4}" required></label>
+          <label>문의 내용<textarea id="ap-msg" name="message" rows="4" maxlength="1000" placeholder="아이 나이, 궁금한 프로그램, 연락 가능한 시간 등을 적어 주세요."></textarea></label>
           <div class="privacy">
             <div class="privacy-box">
               <p><strong>개인정보 수집·이용 동의</strong></p>
-              <p>1. 수집 항목: 이름, 연락처<br>2. 수집 목적: 상담 예약 확인과 연락<br>3. 보유 기간: 우리두리가 관리하는 Google 드라이브에 보관, 상담 종료 후 1년 뒤 파기<br>4. 동의를 거부할 수 있으며, 거부 시 온라인 신청은 어렵고 전화로 신청할 수 있습니다.</p>
+              <p>1. 수집 항목: 이름, 연락처, 문의 내용<br>2. 수집 목적: 상담 예약 확인과 연락<br>3. 보유 기간: 우리두리가 관리하는 Google 드라이브에 보관, 상담 종료 후 1년 뒤 파기<br>4. 동의를 거부할 수 있으며, 거부 시 온라인 신청은 어렵고 전화로 신청할 수 있습니다.</p>
             </div>
             <label class="check"><input type="checkbox" id="ap-agree" required> 개인정보 수집·이용에 동의합니다. <b>*</b></label>
           </div>
@@ -849,8 +852,9 @@ const navEl = document.querySelector('.nav'), menuBtn = navEl.querySelector('.me
 menuBtn.addEventListener('click', () => { const o = navEl.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
 navEl.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => { navEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
 
+const NOTIFY_URL = 'https://script.google.com/macros/s/AKfycbx_GMcgFAi5lb9OBX__NeOfv-HGg9ws2JpjuM5reH5rOJVaxW6Dl1LVu0R63KX5D2Ye/exec';
 /* booking form: name + phone go quietly to the 우리두리 Google Form inbox (no-cors: the reply can't be read, staff get an email per request) */
-const apForm = document.getElementById('apply'), apName = apForm.querySelector('#ap-name'), apPhone = apForm.querySelector('#ap-phone'), apAgree = apForm.querySelector('#ap-agree'), apSend = apForm.querySelector('.send'), apMsg = apForm.querySelector('.form-msg');
+const apForm = document.getElementById('apply'), apName = apForm.querySelector('#ap-name'), apPhone = apForm.querySelector('#ap-phone'), apAgree = apForm.querySelector('#ap-agree'), apMsgBox = apForm.querySelector('#ap-msg'), apSend = apForm.querySelector('.send'), apMsg = apForm.querySelector('.form-msg');
 apForm.noValidate = true; // Korean messages below instead of the browser bubbles
 const apSay = (t, ok) => { apMsg.textContent = t; apMsg.className = 'form-msg ' + (ok ? 'ok' : 'err'); };
 apPhone.addEventListener('input', () => { // 01012345678 -> 010-1234-5678, 0212345678 -> 02-1234-5678
@@ -860,16 +864,21 @@ apPhone.addEventListener('input', () => { // 01012345678 -> 010-1234-5678, 02123
 apForm.addEventListener('submit', async e => {
   e.preventDefault();
   if (apSend.disabled) return;
-  const n = apName.value.trim(), p = apPhone.value.trim();
+  const n = apName.value.trim(), p = apPhone.value.trim(), m = apMsgBox.value.trim();
   [apName, apPhone, apAgree].forEach(el => el.removeAttribute('aria-invalid'));
   const bad = !n ? [apName, '이름을 적어 주세요.'] : !/^(01[016789]|02|0[3-9]\d)-?\d{3,4}-?\d{4}$/.test(p) ? [apPhone, '전화번호를 확인해 주세요. 예) 010-1234-5678'] : !apAgree.checked ? [apAgree, '개인정보 수집·이용에 동의해 주세요.'] : null;
   if (bad) { bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); return apSay(bad[1]); }
-  if (apForm.querySelector('#ap-hp').value) return apSay('신청이 접수됐어요.', true); // only bots fill the hidden field
+  if (apForm.querySelector('#ap-hp').value) return apSay('문의가 완료되었습니다. 확인 후 연락드리겠습니다.', true); // only bots fill the hidden field
   apSend.disabled = true; apSay('보내는 중이에요…', true);
   try {
-    await fetch(apForm.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [apName.name]: n, [apPhone.name]: p }), signal: AbortSignal.timeout?.(15000) });
+    // 1) 기존 Google Form 접수함  2) 이모 카카오톡 알림 (Apps Script)
+    const to = () => AbortSignal.timeout?.(15000);
+    await Promise.all([
+      fetch(apForm.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [apName.name]: n, [apPhone.name]: p }), signal: to() }),
+      fetch(NOTIFY_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ name: n, phone: p, message: m }), signal: to() }).catch(() => {})
+    ]);
     apForm.reset();
-    apSay(`${n}님, 신청이 접수됐어요! 확인 후 연락드릴게요.`, true);
+    apSay('문의가 완료되었습니다. 확인 후 연락드리겠습니다.', true);
     const r = apSend.getBoundingClientRect(); window.fxBurst?.(r.left + r.width / 2, r.top + r.height / 2, '#2FBF8F', 26, 1);
   } catch (err) { apSay('전송하지 못했어요. 잠시 뒤 다시 시도하거나 031-866-1566으로 전화 주세요.'); }
   apSend.disabled = false;
