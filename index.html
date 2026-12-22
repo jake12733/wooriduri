@@ -334,9 +334,9 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 .snow i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;opacity:.9;animation:fall var(--d) linear var(--dl) infinite}
 @keyframes fall{to{transform:translate(var(--x),560px)}}
 /* the cooperative photo sits like a taped polaroid */
-.coop{position:relative;margin:34px 0 0;padding:12px 12px 14px;background:#fff;border-radius:24px;box-shadow:0 26px 60px -28px rgba(42,34,64,.45);rotate:-2deg;transition:rotate .6s var(--ease),translate .6s var(--ease),box-shadow .6s,opacity 1s var(--ease),transform 1s var(--ease)}
-.coop:hover{rotate:0deg;translate:0 -6px;box-shadow:0 36px 70px -28px rgba(42,34,64,.5)}
-.coop::before{content:"";position:absolute;z-index:4;top:-13px;left:50%;width:104px;height:28px;margin-left:-52px;rotate:4deg;border-radius:3px;background:rgba(155,227,122,.6)}
+.coop{position:relative;margin:34px 0 0;padding:12px 12px 14px;background:#fff;border-radius:24px;box-shadow:0 26px 60px -28px rgba(42,34,64,.45);transition:rotate .6s var(--ease),translate .6s var(--ease),box-shadow .6s,opacity 1s var(--ease),transform 1s var(--ease)}
+.coop:hover{translate:0 -6px;box-shadow:0 36px 70px -28px rgba(42,34,64,.5)}
+.coop::before{content:"";position:absolute;z-index:4;top:-13px;left:50%;width:104px;height:28px;margin-left:-52px;border-radius:3px;background:rgba(155,227,122,.6)}
 .coop .pic{border-radius:16px;--c2:var(--lime)}
 .coop figcaption{margin-top:12px;text-align:center;font-size:15px;font-weight:800;color:var(--deep);letter-spacing:-.02em}
 
@@ -408,7 +408,6 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   .voucher-card,.news-card{padding:26px}
   .news-card{grid-template-columns:1fr}
   .news-card .pic{aspect-ratio:16/10}
-  .coop{rotate:-1deg}
   .d-heart,.d-arrow,.d-snow{display:none}
   .d-swirl{width:60px;left:auto;right:6%;top:70px}
   .d-spark2{width:60px;left:auto;right:6%;top:70px}
