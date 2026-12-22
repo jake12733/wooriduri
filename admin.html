@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI 관리자 | 우리두리 사회적협동조합</title>
+<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#FFF8F1;--ink:#2A2240;--sub:#5E5674;--line:rgba(42,34,64,.1);--green:#2FBF8F;--deep:#1D7A60;--mint:#5FD6B4;--lime:#9BE37A;--sky:#7DB8FF;--lav:#A98BFF;--coral:#FF8FA3;--grad:linear-gradient(100deg,var(--green),var(--mint) 25%,var(--lime) 45%,var(--sky) 72%,var(--lav));--ease:cubic-bezier(.2,.9,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blobs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.65}
+.blobs i:nth-child(1){width:46vw;height:46vw;background:#D3F4E6;left:-12vw;top:-10vw}
+.blobs i:nth-child(2){width:40vw;height:40vw;background:#E6F8D6;right:-10vw;top:30vh}
+.blobs i:nth-child(3){width:38vw;height:38vw;background:#FFE4EA;left:20vw;bottom:-14vw}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:999px;background:rgba(255,255,255,.65);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 40px -12px rgba(42,34,64,.18);margin-bottom:34px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none}
+.logo img{width:30px;height:30px}
+.logo small{font-weight:700;font-size:12px;color:#fff;background:var(--ink);padding:4px 9px;border-radius:999px}
+.glass{background:rgba(255,255,255,.62);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.9);border-radius:26px;box-shadow:0 20px 60px -24px rgba(42,34,64,.25)}
+h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.04em;line-height:1.15;font-weight:850;margin-bottom:10px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--sub);font-size:16px;line-height:1.7;margin-bottom:26px}
+.card{padding:28px;margin-bottom:18px}
+.card h2{font-size:19px;letter-spacing:-.03em;margin-bottom:6px}
+.card p.d{font-size:14px;color:var(--sub);line-height:1.6;margin-bottom:16px}
+label{display:block;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:8px}
+input,textarea{width:100%;padding:14px 16px;border:1px solid rgba(42,34,64,.14);border-radius:16px;background:rgba(255,255,255,.85);font:inherit;font-size:16px;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(47,191,143,.18)}
+textarea{resize:vertical;min-height:96px;line-height:1.6}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row input{flex:1;min-width:200px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;transition:background .25s,transform .2s,opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--ink),#43356e);color:#fff;box-shadow:0 12px 28px -12px rgba(42,34,64,.6)}
+.btn.primary:hover{background:linear-gradient(135deg,var(--deep),var(--green))}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{background:#E9FAF3}
+.btn.sm{padding:9px 14px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:progress}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.chip{padding:8px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--sub);cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--green);color:var(--deep)}
+.msg{margin-top:14px;font-size:15px;font-weight:700;line-height:1.6;white-space:pre-wrap}
+.msg.ok{color:var(--deep)} .msg.err{color:#D9485F} .msg.wait{color:var(--sub)}
+.result{display:none;margin-top:16px;padding:18px 20px;border-radius:18px;background:linear-gradient(100deg,rgba(47,191,143,.12),rgba(125,184,255,.12));border:1px solid rgba(47,191,143,.25)}
+.result.on{display:block}
+.result b{display:block;margin-bottom:6px;color:var(--deep)}
+.result p{font-size:15px;line-height:1.7}
+.result .row{margin-top:14px}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(47,191,143,.25);border-top-color:var(--green);animation:sp 1s linear infinite;display:inline-block;vertical-align:-4px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hist{list-style:none;display:grid;gap:8px}
+.hist li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.hist .t{flex:1;min-width:0}
+.hist .t b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist .t small{font-size:12px;color:var(--sub)}
+.hist .ai{font-size:11px;font-weight:800;color:#fff;background:var(--green);padding:3px 8px;border-radius:999px;margin-right:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px}
+.pill.on{background:#E2F7EE;color:var(--deep)} .pill.off{background:#FFE9ED;color:#C9445C}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.preview{width:100%;height:520px;border:0;border-radius:18px;background:#fff}
+.hide{display:none!important}
+details summary{cursor:pointer;font-weight:800;font-size:15px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.card{padding:22px}.preview{height:420px}}
+</style>
+</head>
+<body>
+<div class="blobs"><i></i><i></i><i></i></div>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./"><img src="images/logo-mark.png" alt="">우리두리 <small>AI 관리자</small></a>
+    <div class="row"><a class="btn ghost sm" href="./" target="_blank" rel="noopener">사이트 보기</a><button class="btn ghost sm hide" id="logout">로그아웃</button></div>
+  </header>
+
+  <section id="loginView">
+    <h1>한 줄로 <span class="grad">사이트 수정</span></h1>
+    <p class="lead">관리자 비밀번호를 입력하면 AI에게 홈페이지 수정을 맡길 수 있어요.</p>
+    <form class="card glass" id="loginForm">
+      <label for="pw">관리자 비밀번호</label>
+      <div class="row"><input id="pw" type="password" autocomplete="current-password" required><button class="btn primary" type="submit">들어가기</button></div>
+      <p class="msg" id="loginMsg"></p>
+    </form>
+  </section>
+
+  <section id="appView" class="hide">
+    <h1>무엇을 <span class="grad">바꿔 드릴까요?</span></h1>
+    <p class="lead">한 줄로 적으면 Claude가 사이트를 고쳐서 바로 올려요. 반영까지 1~2분 걸리고, 마음에 안 들면 언제든 되돌릴 수 있어요.</p>
+
+    <div class="card glass hide" id="keyCard">
+      <h2>Claude API 키 연결 <span class="pill off">미연결</span></h2>
+      <p class="d">처음 한 번만 하면 돼요. <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>에서 만든 키(sk-ant-…)를 넣어 주세요. 키는 서버에만 저장되고 이 화면이나 사이트에는 다시 보이지 않아요.</p>
+      <form class="row" id="keyForm"><input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off" required><button class="btn primary" type="submit">연결하기</button></form>
+      <p class="msg" id="keyMsg"></p>
+    </div>
+
+    <form class="card glass" id="editForm">
+      <h2>수정 요청 <span class="pill" id="modelPill"></span></h2>
+      <p class="d">무엇을, 어디를, 어떻게 바꿀지 적을수록 정확해요.</p>
+      <textarea id="prompt" maxlength="2000" placeholder="예) 지역소식 맨 앞에 '1월 겨울방학 미술교실 모집' 소식을 1월 5일 날짜로 추가해줘" required></textarea>
+      <div class="chips">
+        <button type="button" class="chip">지역소식 맨 앞에 새 소식 추가해줘: </button>
+        <button type="button" class="chip">교육 프로그램 카드 설명을 더 따뜻한 말투로 바꿔줘</button>
+        <button type="button" class="chip">문의 섹션 제목을 '상담을 기다립니다'로 바꿔줘</button>
+        <button type="button" class="chip">하단 연락처 전화번호를 바꿔줘: </button>
+      </div>
+      <button class="btn primary" id="runBtn" type="submit">AI로 수정하기 →</button>
+      <p class="msg" id="editMsg"></p>
+      <div class="result" id="result">
+        <b>수정 완료</b>
+        <p id="resultText"></p>
+        <div class="row"><a class="btn ghost sm" href="./" target="_blank" rel="noopener">사이트에서 확인</a><button type="button" class="btn ghost sm" id="undoBtn">방금 수정 되돌리기</button></div>
+      </div>
+    </form>
+
+    <div class="grid2">
+      <div class="card glass">
+        <h2>수정 기록</h2>
+        <p class="d">원하는 시점의 사이트로 되돌릴 수 있어요.</p>
+        <ul class="hist" id="hist"></ul>
+      </div>
+      <div class="card glass">
+        <details>
+          <summary>⚙ 설정</summary>
+          <label for="newPw">관리자 비밀번호 바꾸기</label>
+          <form class="row" id="pwForm"><input id="newPw" type="password" minlength="6" placeholder="새 비밀번호 (6자 이상)" required><button class="btn ghost" type="submit">변경</button></form>
+          <p class="msg" id="pwMsg"></p>
+          <label for="apiKey2" style="margin-top:18px">Claude API 키 교체</label>
+          <form class="row" id="keyForm2"><input id="apiKey2" type="password" placeholder="sk-ant-..." autocomplete="off" required><button class="btn ghost" type="submit">교체</button></form>
+          <p class="msg" id="keyMsg2"></p>
+        </details>
+      </div>
+    </div>
+
+    <div class="card glass">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>사이트 미리보기</h2><button class="btn ghost sm" id="reloadPrev" type="button">새로고침</button></div>
+      <iframe class="preview" id="prev" title="사이트 미리보기" loading="lazy"></iframe>
+    </div>
+  </section>
+</div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbzi3dmcA3MKR1quTU4a_XwwTD3zVJJArgV3KQO6WY1KVxNaf40F8LD1Y96tbe5aFNhunw/exec';
+const $ = id => document.getElementById(id);
+let PW = sessionStorage.getItem('wd_admin_pw') || '';
+let lastCommit = null;
+
+async function call(body) {
+  const r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ pw: PW }, body)) });
+  return r.json();
+}
+function say(el, text, kind) { el.textContent = text || ''; el.className = 'msg ' + (kind || ''); }
+function fmt(d) { const t = new Date(d); return t.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+
+async function enter() {
+  const s = await call({ action: 'status' });
+  if (!s.ok) { sessionStorage.removeItem('wd_admin_pw'); PW = ''; $('loginView').classList.remove('hide'); $('appView').classList.add('hide'); return s.error; }
+  sessionStorage.setItem('wd_admin_pw', PW);
+  $('loginView').classList.add('hide'); $('appView').classList.remove('hide'); $('logout').classList.remove('hide');
+  $('keyCard').classList.toggle('hide', s.hasKey);
+  $('modelPill').className = 'pill ' + (s.hasKey ? 'on' : 'off');
+  $('modelPill').textContent = s.hasKey ? 'Claude 연결됨' : 'API 키 필요';
+  $('runBtn').disabled = !s.hasKey;
+  $('prev').src = './?v=' + Date.now();
+  loadHist();
+  return null;
+}
+
+async function loadHist() {
+  const h = await call({ action: 'history' });
+  const ul = $('hist'); ul.innerHTML = '';
+  if (!h.ok) { ul.innerHTML = '<li>기록을 불러오지 못했어요.</li>'; return; }
+  h.items.forEach((c, i) => {
+    const li = document.createElement('li');
+    const ai = /^AI 수정/.test(c.msg);
+    li.innerHTML = '<div class="t"><b>' + (ai ? '<span class="ai">AI</span>' : '') + c.msg.replace(/^AI 수정: /, '').replace(/[<>&]/g, '') + '</b><small>' + fmt(c.date) + (i === 0 ? ' · 현재 버전' : '') + '</small></div>';
+    if (i > 0) {
+      const b = document.createElement('button'); b.className = 'btn ghost sm'; b.textContent = '이 버전으로';
+      b.onclick = () => restore(c.sha, b, '「' + c.msg.slice(0, 30) + '」 시점의 사이트로 되돌릴까요?');
+      li.appendChild(b);
+    }
+    ul.appendChild(li);
+  });
+}
+
+async function restore(sha, btn, q) {
+  if (!confirm(q)) return;
+  btn.disabled = true;
+  const r = await call({ action: 'restore', sha });
+  btn.disabled = false;
+  alert(r.ok ? (r.summary + (r.changed ? '\n1~2분 뒤 사이트에 반영돼요.' : '')) : r.error);
+  loadHist();
+}
+
+$('loginForm').onsubmit = async e => {
+  e.preventDefault(); PW = $('pw').value; say($('loginMsg'), '확인 중…', 'wait');
+  const err = await enter(); say($('loginMsg'), err || '', err ? 'err' : '');
+};
+$('logout').onclick = () => { sessionStorage.removeItem('wd_admin_pw'); location.reload(); };
+
+async function saveKey(input, msgEl) {
+  say(msgEl, '키 확인 중…', 'wait');
+  const r = await call({ action: 'setKey', key: input.value.trim() });
+  if (r.ok) { input.value = ''; say(msgEl, '연결됐어요 (' + r.model + ')', 'ok'); enter(); } else say(msgEl, r.error, 'err');
+}
+$('keyForm').onsubmit = e => { e.preventDefault(); saveKey($('apiKey'), $('keyMsg')); };
+$('keyForm2').onsubmit = e => { e.preventDefault(); saveKey($('apiKey2'), $('keyMsg2')); };
+$('pwForm').onsubmit = async e => {
+  e.preventDefault();
+  const r = await call({ action: 'setPw', newPw: $('newPw').value });
+  if (r.ok) { PW = $('newPw').value; sessionStorage.setItem('wd_admin_pw', PW); $('newPw').value = ''; say($('pwMsg'), '비밀번호를 바꿨어요.', 'ok'); } else say($('pwMsg'), r.error, 'err');
+};
+
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => { $('prompt').value = c.textContent; $('prompt').focus(); });
+
+$('editForm').onsubmit = async e => {
+  e.preventDefault();
+  const p = $('prompt').value.trim(); if (!p) return;
+  $('runBtn').disabled = true; $('result').classList.remove('on');
+  $('editMsg').innerHTML = '<span class="spin"></span>AI가 사이트를 고치는 중이에요… (보통 20초~1분)'; $('editMsg').className = 'msg wait';
+  let r;
+  try { r = await call({ action: 'edit', prompt: p }); } catch (x) { r = { ok: false, error: '서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.' }; }
+  $('runBtn').disabled = false;
+  if (!r.ok) { say($('editMsg'), r.error + (r.summary ? '\n(AI 설명: ' + r.summary + ')' : ''), 'err'); return; }
+  if (!r.changed) { say($('editMsg'), r.summary, 'wait'); return; }
+  say($('editMsg'), '');
+  lastCommit = r.commit;
+  $('resultText').textContent = r.summary + '\n\n사이트 반영까지 1~2분 걸려요.';
+  $('result').classList.add('on'); $('prompt').value = '';
+  loadHist();
+  setTimeout(() => { $('prev').src = './?v=' + Date.now(); }, 75000);
+};
+$('undoBtn').onclick = async () => {
+  const h = await call({ action: 'history' });
+  if (!h.ok || h.items.length < 2) return;
+  restore(h.items[1].sha, $('undoBtn'), '방금 AI가 한 수정을 되돌릴까요?');
+};
+$('reloadPrev').onclick = () => { $('prev').src = './?v=' + Date.now(); };
+
+if (PW) enter();
+</script>
+</body>
+</html>
