@@ -434,6 +434,16 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   .reveal,.line-in,.card.reveal,.step,.cal{opacity:1;transform:none}
   .doodle path,.squiggle path{stroke-dashoffset:0}
 }
+
+/* 글꼴 다듬기: 큰 제목이 뭉쳐 보이지 않게 자간·굵기·줄간격 정리 */
+body{letter-spacing:-.008em;text-rendering:optimizeLegibility}
+h2{font-weight:800;letter-spacing:-.026em;line-height:1.2}
+.hero h1{font-weight:800;letter-spacing:-.026em;line-height:1.22}
+.contact h2{font-size:clamp(36px,5vw,64px)}
+.card h3,.news-card h3,.ncard h3{letter-spacing:-.02em;font-weight:750}
+.value h3{font-weight:750}
+p.body,.lead,.card p,.ncard p,.rs p,.value p{letter-spacing:-.005em}
+.nav ul a.nav-ai{padding:9px 16px;font-weight:700}
 </style>
 <noscript><style>#intro{display:none}.pic img{opacity:1}.ico::before{transform:none}.reveal,.line-in,.step,.cal{opacity:1;transform:none}.doodle path,.squiggle path{stroke-dashoffset:0}</style></noscript>
 </head>
