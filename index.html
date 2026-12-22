@@ -235,6 +235,24 @@ p.body{font-size:18px;line-height:1.75;color:var(--sub)}
 .form-msg.err{color:#D9485F}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
+
+/* hero: text left, quick tiles right */
+.hero-text{display:grid!important;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.hero-main{display:flex;flex-direction:column;gap:18px}
+.hero-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;gap:4px;padding:22px 22px 20px;transition:translate .4s var(--ease),box-shadow .4s}
+.tile:hover{translate:0 -5px;box-shadow:0 30px 70px -24px rgba(42,34,64,.35)}
+.tile .ico{--s:50px;margin-bottom:12px}
+.tile b{font-size:18px;letter-spacing:-.03em}
+.tile span{font-size:14px;color:var(--sub);font-weight:600}
+.tile em{position:absolute;right:20px;top:20px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--line);font-style:normal;font-weight:800;color:var(--deep);transition:transform .4s var(--ease),background .3s,color .3s}
+.tile:hover em{transform:rotate(-45deg);background:var(--green);color:#fff}
+
+/* about: text + values left, polaroid photo right */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.about-r .coop{margin:0}
+.about .values{margin-top:28px}
+
 /* mobile menu button */
 .menu-btn{display:none;flex:none;width:42px;height:42px;border:0;border-radius:50%;background:var(--ink);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .3s var(--ease),opacity .3s}
@@ -322,8 +340,8 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 .ico::before{content:"";position:absolute;inset:5%;background:url(images/icons.webp) calc(var(--i) * 100% / 9) 0/1000% 100% no-repeat;mix-blend-mode:multiply;transform:scale(0) rotate(-40deg);transition:transform .9s cubic-bezier(.3,1.7,.5,1)}
 .ico.pop::before{transform:none;animation:icoFloat 4.6s ease-in-out 1.2s infinite}
 .ico::after{content:"";position:absolute;inset:-5px;border-radius:36%;border:2px solid var(--g,var(--green));opacity:0;pointer-events:none}
-:is(.value,.step,.card,.rs,.info-card):hover .ico::before{animation:icoJump .75s cubic-bezier(.3,1.6,.5,1)}
-:is(.value,.step,.card,.rs,.info-card):hover .ico::after{animation:icoRing .8s ease-out}
+:is(.value,.step,.card,.rs,.info-card,.tile):hover .ico::before{animation:icoJump .75s cubic-bezier(.3,1.6,.5,1)}
+:is(.value,.step,.card,.rs,.info-card,.tile):hover .ico::after{animation:icoRing .8s ease-out}
 @keyframes icoFloat{50%{transform:translateY(-4px) rotate(-5deg)}}
 @keyframes icoJump{30%{transform:translateY(-9px) scale(1.18) rotate(-10deg)}60%{transform:scale(.94) rotate(6deg)}}
 @keyframes icoRing{from{opacity:.9;transform:scale(.85)}to{opacity:0;transform:scale(1.4)}}
@@ -355,6 +373,8 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   .rs:nth-child(3)::before{display:none}
 }
 @media (max-width:900px){
+  .hero-text{grid-template-columns:1fr!important}
+  .about-grid{grid-template-columns:1fr}
   .grid,.grid.g4{grid-template-columns:1fr 1fr}
   .news-grid{grid-template-columns:1fr}
   .ncard{flex-direction:row;align-items:center}
@@ -396,6 +416,9 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   .q-ic svg{width:18px;height:18px}
 }
 @media (max-width:640px){
+  .tile{padding:18px 16px}
+  .tile em{display:none}
+  .tile b{font-size:16px}
   .info-card dl{grid-template-columns:1fr;gap:4px}
   .info-card dd{margin-bottom:10px}
   .photo{height:clamp(260px,92vw,420px)}
@@ -453,6 +476,7 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
       <div class="motes" aria-hidden="true"></div>
     </div>
     <div class="wrap hero-text">
+      <div class="hero-main">
       <div>
         <p class="eyebrow reveal">우리두리 사회적협동조합</p>
         <h1>아이와 마을이<br><span class="grad">같이 자라는 곳</span></h1>
@@ -465,27 +489,36 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
           <a class="btn ghost round" href="#about" aria-label="아래로"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
+      </div>
+      <nav class="hero-tiles" aria-label="주요 메뉴">
+        <a class="tile glass reveal" href="#program"><i class="ico" style="--i:1;--g:var(--yellow)" aria-hidden="true"></i><b>교육 프로그램</b><span>미술 · 음악 · 놀이 · 언어</span><em aria-hidden="true">→</em></a>
+        <a class="tile glass reveal" href="#rehab"><i class="ico" style="--i:4;--g:var(--sky)" aria-hidden="true"></i><b>발달재활</b><span>바우처 이용 가능</span><em aria-hidden="true">→</em></a>
+        <a class="tile glass reveal" href="#news"><i class="ico" style="--i:5;--g:var(--coral)" aria-hidden="true"></i><b>지역소식</b><span>우리두리 새 소식</span><em aria-hidden="true">→</em></a>
+        <a class="tile glass reveal" href="#contact"><i class="ico" style="--i:6;--g:var(--green)" aria-hidden="true"></i><b>상담 문의</b><span>031-866-1566</span><em aria-hidden="true">→</em></a>
+      </nav>
     </div>
   </section>
 
-  <section class="right" id="about" data-scene>
+  <section class="about" id="about" data-scene>
     <svg class="doodle d-heart reveal" viewBox="0 0 100 90" aria-hidden="true">
       <path pathLength="1" d="M50 82 C18 62 6 40 18 22 C28 8 46 12 50 28 C54 12 72 8 82 22 C94 40 82 62 50 82 Z"/>
       <path pathLength="1" style="--dc:var(--yellow)" d="M88 10 L97 3 M91 20 L100 18"/>
     </svg>
-    <div class="wrap"><div class="col">
+    <div class="wrap about-grid"><div class="about-l">
       <p class="eyebrow reveal">조합 소개</p>
       <h2 class="reveal">부모와 선생님이<br><span class="grad">함께 만든 조합</span></h2>
       <p class="body scrub">우리두리는 동네 부모들과 선생님들이 함께 만든 사회적협동조합입니다. 아이 한 명 한 명의 속도에 맞춰 배우고 놀 수 있는 자리를 지역 안에 만들고 있습니다.</p>
-      <figure class="coop reveal">
-        <div class="pic"><img src="images/about-coop.webp" width="1024" height="640" loading="lazy" decoding="async" alt="선생님과 부모님, 할머니, 아이들이 그림 도구가 놓인 책상 가운데에 손을 모으고 웃는 모습"></div>
-        <figcaption>함께 만들고 함께 나누는 사회적협동조합</figcaption>
-      </figure>
       <div class="values">
         <div class="value glass reveal"><i class="ico" style="--i:7;--g:var(--coral)" aria-hidden="true"></i><div><h3>함께 키웁니다</h3><p>부모, 교사, 이웃이 조합원으로 같이 운영합니다.</p></div></div>
         <div class="value glass reveal"><i class="ico" style="--i:0;--g:var(--green)" aria-hidden="true"></i><div><h3>아이 속도에 맞춥니다</h3><p>비교하지 않고 아이마다 다른 성장 과정을 존중합니다.</p></div></div>
         <div class="value glass reveal"><i class="ico" style="--i:2;--g:var(--sky)" aria-hidden="true"></i><div><h3>마을 안에 있습니다</h3><p>가까운 곳에서 꾸준히 다닐 수 있는 지역 기관입니다.</p></div></div>
       </div>
+    </div>
+    <div class="about-r">
+      <figure class="coop reveal">
+        <div class="pic"><img src="images/about-coop.webp" width="1024" height="640" loading="lazy" decoding="async" alt="선생님과 부모님, 할머니, 아이들이 그림 도구가 놓인 책상 가운데에 손을 모으고 웃는 모습"></div>
+        <figcaption>함께 만들고 함께 나누는 사회적협동조합</figcaption>
+      </figure>
     </div></div>
   </section>
 
