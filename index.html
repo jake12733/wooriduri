@@ -887,6 +887,38 @@ menuBtn.addEventListener('click', () => { const o = navEl.classList.toggle('open
 navEl.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => { navEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
 
 const NOTIFY_URL = 'https://script.google.com/macros/s/AKfycbx_GMcgFAi5lb9OBX__NeOfv-HGg9ws2JpjuM5reH5rOJVaxW6Dl1LVu0R63KX5D2Ye/exec';
+/* 문의 접수 경로 기록: 어디서 들어왔는지, 어떤 기기인지, 어떤 버튼으로 문의 칸에 왔는지 (관리자 신청 내역에 표시) */
+const visit = (() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('wd_visit') || 'null');
+    if (saved) return saved;
+    const q = new URLSearchParams(location.search), ref = document.referrer;
+    let host = ''; try { host = ref ? new URL(ref).hostname : ''; } catch (x) {}
+    const src = q.get('utm_source') ? q.get('utm_source') + ' 링크'
+      : !host || host === location.hostname ? '직접 방문 (주소 입력·즐겨찾기)'
+      : /blog\.naver/.test(host) ? '네이버 블로그' : /cafe\.naver/.test(host) ? '네이버 카페' : /naver/.test(host) ? '네이버 검색'
+      : /google/.test(host) ? '구글 검색' : /daum/.test(host) ? '다음 검색' : /instagram/.test(host) ? '인스타그램'
+      : /kakao/.test(host) ? '카카오톡' : /band/.test(host) ? '밴드' : /facebook/.test(host) ? '페이스북' : host;
+    const v = { src, t: Date.now() };
+    sessionStorage.setItem('wd_visit', JSON.stringify(v));
+    return v;
+  } catch (x) { return { src: '', t: Date.now() }; }
+})();
+let contactVia = '';
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[href="#contact"]');
+  if (!a) return;
+  contactVia = a.closest('.nav ul') ? '메뉴의 「문의」' : a.closest('.nav') ? '상단 「상담 신청」 버튼' : a.closest('.tile') ? '첫 화면 「상담 문의」 바로가기' : '「' + a.textContent.trim().replace(/\s+/g, ' ').slice(0, 20) + '」 버튼';
+});
+const deviceInfo = () => {
+  const u = navigator.userAgent;
+  const kind = /iPad|Tablet/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? '태블릿' : /Mobi|Android|iPhone/i.test(u) ? '휴대폰' : 'PC';
+  const os = /iPhone|iPad/.test(u) ? 'iPhone' : /Android/.test(u) ? '안드로이드' : /Windows/.test(u) ? '윈도우' : /Mac/.test(u) ? '맥' : '';
+  const br = /KAKAOTALK/i.test(u) ? '카카오톡 앱' : /NAVER\(/.test(u) ? '네이버 앱' : /Instagram/.test(u) ? '인스타그램 앱' : /SamsungBrowser/.test(u) ? '삼성 인터넷' : /Edg\//.test(u) ? '엣지' : /Whale/.test(u) ? '웨일' : /Chrome\//.test(u) ? '크롬' : /Safari/.test(u) ? '사파리' : '';
+  return kind + (os || br ? ' (' + [os, br].filter(Boolean).join(' · ') + ')' : '');
+};
+const stayText = () => { const s = Math.round((Date.now() - visit.t) / 1000); return s < 60 ? s + '초' : Math.floor(s / 60) + '분 ' + (s % 60) + '초'; };
+
 /* booking form: name + phone go quietly to the 우리두리 Google Form inbox (no-cors: the reply can't be read, staff get an email per request) */
 const apForm = document.getElementById('apply'), apName = apForm.querySelector('#ap-name'), apPhone = apForm.querySelector('#ap-phone'), apAgree = apForm.querySelector('#ap-agree'), apMsgBox = apForm.querySelector('#ap-msg'), apSend = apForm.querySelector('.send'), apMsg = apForm.querySelector('.form-msg');
 apForm.noValidate = true; // Korean messages below instead of the browser bubbles
@@ -909,7 +941,7 @@ apForm.addEventListener('submit', async e => {
     const to = () => AbortSignal.timeout?.(15000);
     await Promise.all([
       fetch(apForm.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [apName.name]: n, [apPhone.name]: p }), signal: to() }),
-      fetch(NOTIFY_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ name: n, phone: p, message: m }), signal: to() }).catch(() => {})
+      fetch(NOTIFY_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ name: n, phone: p, message: m, channel: '홈페이지 문의 폼', device: deviceInfo(), source: visit.src, via: contactVia || '화면을 내려서 문의 칸으로', stay: stayText() }), signal: to() }).catch(() => {})
     ]);
     apForm.reset();
     apSay('문의가 완료되었습니다. 확인 후 연락드리겠습니다.', true);
