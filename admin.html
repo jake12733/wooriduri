@@ -91,6 +91,23 @@ details[open] summary{margin-bottom:16px}
 .inq .act .btn.on{background:var(--green);color:#fff;border-color:var(--green)}
 .tgl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--sub);margin:0;cursor:pointer}
 .tgl input{width:16px;height:16px;accent-color:var(--green)}
+.logwrap{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.75)}
+.log{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.log th{position:sticky;top:0;background:#F3FBF7;text-align:left;font-size:12px;font-weight:800;color:var(--sub);padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.log td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+.log tr:last-child td{border-bottom:0}
+.log td.t{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--sub);font-size:13px}
+.log td.t b{display:block;color:var(--ink);font-size:14px}
+.log td.n{font-weight:800;white-space:nowrap}
+.log td.p a{color:var(--deep);font-weight:700;text-decoration:none;white-space:nowrap}
+.log td.h ul{list-style:none;display:grid;gap:3px;font-size:13px}
+.log td.h li span{display:inline-block;min-width:74px;color:var(--sub);font-weight:700}
+.log td.h .na{color:var(--sub);font-size:13px}
+.log td.m{max-width:260px;white-space:pre-wrap;word-break:break-word}
+.log td.empty{text-align:center;color:var(--sub);padding:26px}
+.log tr.done td{opacity:.55}
+.inq .how{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.inq .how span{font-size:12px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);padding:4px 9px;border-radius:999px}
 @media (max-width:760px){.sec{font-size:19px}.grid2{grid-template-columns:1fr}.card{padding:22px}.preview{height:420px}}
 </style>
 </head>
@@ -179,8 +196,12 @@ details[open] summary{margin-bottom:16px}
     </div>
 
     <div class="card glass">
-      <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>사이트 미리보기</h2><button class="btn ghost sm" id="reloadPrev" type="button">새로고침</button></div>
-      <iframe class="preview" id="prev" title="사이트 미리보기" loading="lazy"></iframe>
+      <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2>문의 접수 기록</h2><button class="btn ghost sm" id="logReload" type="button">새로고침</button></div>
+      <p class="d">누가, 언제, 어떻게 문의를 남겼는지 시간순으로 보여 드려요. 접수 경로는 2026년 12월 22일 오후 1시 30분 이후 문의부터 기록돼요.</p>
+      <div class="logwrap"><table class="log" id="logTbl">
+        <thead><tr><th>접수 일시</th><th>이름</th><th>연락처</th><th>어떻게 남겼나요</th><th>문의 내용</th></tr></thead>
+        <tbody><tr><td colspan="5" class="empty">불러오는 중…</td></tr></tbody>
+      </table></div>
     </div>
   </section>
 </div>
@@ -214,7 +235,6 @@ async function enter() {
   $('modelPill').textContent = s.hasKey ? modelName(s.model) + ' 연결됨' : 'API 키 필요';
   if (s.hasKey) loadModels();
   $('runBtn').disabled = !s.hasKey;
-  $('prev').src = './?v=' + Date.now();
   loadHist();
   loadInq();
   return null;
@@ -222,10 +242,31 @@ async function enter() {
 
 let INQ = [];
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
+function howRows(x) {
+  return [['접수 방법', x.channel], ['기기', x.device], ['유입 경로', x.source], ['문의 칸까지', x.via], ['머문 시간', x.stay]].filter(r => r[1]);
+}
+function howTags(x) {
+  const r = howRows(x); if (!r.length) return '';
+  return '<div class="how">' + r.map(v => '<span>' + esc(v[0]) + ': ' + esc(v[1]) + '</span>').join('') + '</div>';
+}
+function drawLog() {
+  const tb = $('logTbl').tBodies[0];
+  if (!INQ.length) { tb.innerHTML = '<tr><td colspan="5" class="empty">아직 들어온 문의가 없어요.</td></tr>'; return; }
+  tb.innerHTML = INQ.map(x => {
+    const d = String(x.at).split(' '), r = howRows(x);
+    return '<tr class="' + (x.done ? 'done' : '') + '">' +
+      '<td class="t"><b>' + esc(d[0] || '') + ' ' + esc(d[1] || '') + '</b>' + esc(d.slice(2).join(' ')) + '</td>' +
+      '<td class="n">' + esc(x.name) + '</td>' +
+      '<td class="p"><a href="tel:' + esc(x.phone.replace(/[^0-9+]/g, '')) + '">' + esc(x.phone) + '</a></td>' +
+      '<td class="h">' + (r.length ? '<ul>' + r.map(v => '<li><span>' + esc(v[0]) + '</span>' + esc(v[1]) + '</li>').join('') + '</ul>' : '<span class="na">홈페이지 문의 폼 (경로 기록 전 접수)</span>') +
+      (x.kakao === 'ok' ? '<ul><li><span>카톡 알림</span>전송됨</li></ul>' : x.kakao === 'fail' ? '<ul><li><span>카톡 알림</span>실패</li></ul>' : '') + '</td>' +
+      '<td class="m">' + (x.msg ? esc(x.msg) : '<span class="na">내용 없음</span>') + '</td></tr>';
+  }).join('');
+}
 async function loadInq() {
   const r = await call({ action: 'inquiries' });
   if (!r.ok) { $('inqList').innerHTML = '<li class="empty">신청 내역을 불러오지 못했어요.</li>'; return; }
-  INQ = r.items; drawInq();
+  INQ = r.items; drawInq(); drawLog();
 }
 function drawInq() {
   const hide = $('hideDone').checked, ul = $('inqList');
@@ -237,13 +278,14 @@ function drawInq() {
     '<div class="who"><b>' + esc(x.name) + '</b><a href="tel:' + esc(x.phone.replace(/[^0-9+]/g, '')) + '">' + esc(x.phone) + '</a><span class="when">' + esc(x.at) + '</span>' +
     (x.kakao === 'ok' ? '<span class="tag">카톡 알림 전송</span>' : x.kakao === 'fail' ? '<span class="tag fail">카톡 알림 실패</span>' : '') + '</div>' +
     '<div class="act"><button type="button" class="btn ghost sm' + (x.done ? ' on' : '') + '">' + (x.done ? '✓ 연락 완료' : '연락 완료') + '</button></div>' +
+    howTags(x) +
     '<div class="m' + (x.msg ? '' : ' none') + '">' + (x.msg ? esc(x.msg) : '문의 내용 없음') + '</div></li>').join('');
   ul.querySelectorAll('.act .btn').forEach(b => b.onclick = async () => {
     const row = Number(b.closest('li').dataset.row), it = INQ.find(x => x.row === row);
     b.disabled = true;
     const r = await call({ action: 'markDone', row, done: !it.done });
     b.disabled = false;
-    if (r.ok) { it.done = !it.done; drawInq(); } else alert(r.error);
+    if (r.ok) { it.done = !it.done; drawInq(); drawLog(); } else alert(r.error);
   });
 }
 
@@ -315,7 +357,6 @@ $('editForm').onsubmit = async e => {
   $('resultText').textContent = r.summary + '\n\n사이트 반영까지 1~2분 걸려요.';
   $('result').classList.add('on'); $('prompt').value = '';
   loadHist();
-  setTimeout(() => { $('prev').src = './?v=' + Date.now(); }, 75000);
 };
 $('undoBtn').onclick = async () => {
   const h = await call({ action: 'history' });
@@ -324,7 +365,7 @@ $('undoBtn').onclick = async () => {
 };
 $('inqReload').onclick = loadInq;
 $('hideDone').onchange = drawInq;
-$('reloadPrev').onclick = () => { $('prev').src = './?v=' + Date.now(); };
+$('logReload').onclick = loadInq;
 
 if (PW) enter();
 </script>
