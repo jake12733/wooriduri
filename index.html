@@ -861,11 +861,7 @@ const wobble = img => {
   if (!wImg) requestAnimationFrame(waveLoop); // one loop at a time; a new hover only restarts the clock
   wImg = img; wT0 = performance.now(); img.style.filter = 'url(#wave)';
 };
-document.querySelectorAll('.pic').forEach(p => {
-  const img = p.querySelector('img'), host = p.closest('.card, .news-card, .coop') || p;
-  host.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') wobble(img); });
-  host.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') wobble(img); });
-});
+// 사진 물결(일렁임) 효과는 꺼 둠 (2026-12-22 요청)
 if (!reduce) document.querySelectorAll('.snow').forEach(s => { s.innerHTML = Array.from({ length: 26 }, () => `<i style="left:${Math.random() * 100}%;--s:${3 + Math.random() * 5}px;--d:${5 + Math.random() * 6}s;--dl:${-Math.random() * 11}s;--x:${(Math.random() - .5) * 70}px"></i>`).join(''); });
 
 /* AI icons pop in one after another with a small paint burst */
