@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>우리두리사회적협동조합 | 아이들의 밝은 웃음과 건강한 성장</title>
-<meta name="description" content="경기도 양주의 아동·청소년 교육·심리·돌봄 전문기관. 미술심리상담, 미술재활, 문화예술교육, 디지털 드로잉, 바이올린, 지역사회 연계 프로그램.">
+<title>우리두리 사회적협동조합 | 아이와 마을이 같이 자라는 곳</title>
+<meta name="description" content="아이와 마을이 함께 자라는 곳, 우리두리 사회적협동조합. 교육 프로그램, 발달재활, 지역소식, 상담 문의.">
 <link rel="icon" type="image/png" href="images/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -148,14 +148,14 @@ p.body{font-size:18px;line-height:1.75;color:var(--sub)}
 .note{margin-top:18px;font-size:14px;color:var(--sub);line-height:1.6;padding-left:14px;border-left:3px solid var(--green)}
 
 /* programs */
-.programs .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
-.programs .head p{max-width:380px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.head p.body,.head .side-r{max-width:420px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
 .card{padding:12px 12px 26px;min-height:250px;display:flex;flex-direction:column;transform-style:preserve-3d;position:relative;overflow:hidden}
 .card::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;bottom:-70px;background:var(--c);opacity:.28;filter:blur(10px);transition:transform .5s}
 .card:hover::before{transform:scale(1.5)}
-.card::after,.links .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.7),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
-.card:hover::after,.links .glass:hover::after{opacity:1}
+.card::after,.rs::after,.ncard::after,.info-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.7),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::after,.rs:hover::after,.ncard:hover::after,.info-card:hover::after{opacity:1}
 .card:hover{box-shadow:0 30px 70px -24px rgba(42,34,64,.35)}
 .card.reveal{transform:translateY(60px) rotateX(-24deg) scale(.96);transform-origin:50% 100%}
 .card.ready{transition:transform .35s var(--ease),box-shadow .35s}
@@ -201,35 +201,82 @@ p.body{font-size:18px;line-height:1.75;color:var(--sub)}
 .contact{text-align:center;justify-content:center}
 .contact .wrap{max-width:900px}
 .contact h2{font-size:clamp(40px,6vw,84px)}
-/* booking form: same glass tiles as before, two of them take input, the third sends */
-.links{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:40px}
-.links .glass{position:relative;overflow:hidden;display:block;width:100%;padding:26px 18px;text-align:left;font:inherit;color:inherit}
-.links .glass.ready{transition:opacity 1s var(--ease),transform 1s var(--ease),translate .4s var(--ease)}
-.links small{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:8px}
-.links b{font-size:19px;letter-spacing:-.02em}
-.links label.glass{cursor:text}
-.links label.glass:focus-within{box-shadow:0 0 0 3px rgba(47,191,143,.4),0 20px 60px -24px rgba(42,34,64,.25)}
-.links input:not([type=checkbox]){display:block;width:100%;padding:2px 0 6px;border:0;border-bottom:2px dashed rgba(42,34,64,.2);border-radius:0;background:none;font:inherit;font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--ink);outline:0}
-.links input:not([type=checkbox]):focus{border-bottom:2px solid var(--green)}
-.links input::placeholder{color:rgba(94,86,116,.45);font-weight:600}
-.links [aria-invalid=true]{border-bottom-color:#D9485F!important;outline-color:#D9485F}
-.links .send{cursor:pointer;border:0;background:linear-gradient(135deg,var(--ink),#43356e);color:#fff}
-.links .send:hover{background:linear-gradient(135deg,var(--deep),var(--green))}
-.links .send small{color:rgba(255,255,255,.72)}
-.links .send:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.links .send:disabled{opacity:.65;cursor:progress}
-.links .agree{grid-column:1/-1;margin-top:4px;text-align:center;font-size:14px;color:var(--sub)}
-.links .agree label{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);cursor:pointer}
-.links .agree input{width:18px;height:18px;accent-color:var(--green)}
-.links .agree input[aria-invalid=true]{outline:2px solid #D9485F;outline-offset:2px}
-.links .agree em{font-style:normal;color:var(--deep)}
-.links .agree p{margin-top:6px;font-size:12.5px;line-height:1.6}
-.form-msg{grid-column:1/-1;min-height:1.6em;text-align:center;font-size:15px;font-weight:700}
+/* contact: info card + inquiry form (glass) */
+.contact .wrap{max-width:1100px}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;margin-top:40px;text-align:left}
+.info-card{position:relative;padding:34px}
+.info-card .ico{--s:56px;margin-bottom:24px}
+.info-card dl{display:grid;grid-template-columns:auto 1fr;gap:16px 20px;font-size:16px;line-height:1.6}
+.info-card dt{font-size:14px;font-weight:800;color:var(--deep);padding-top:1px}
+.info-card dd{font-weight:600;word-break:break-all}
+.info-card a{border-bottom:2px solid rgba(47,191,143,.45);transition:border-color .3s}
+.info-card a:hover{border-color:var(--green)}
+.cform{position:relative;padding:34px;display:grid;gap:16px}
+.cform>label{display:block;font-size:14px;font-weight:700;color:var(--sub)}
+.cform b{color:#D9485F}
+.cform input:not([type=checkbox]){display:block;width:100%;margin-top:8px;padding:14px 16px;border:1px solid rgba(42,34,64,.12);border-radius:16px;background:rgba(255,255,255,.8);font:inherit;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink);outline:0;transition:border-color .25s,box-shadow .25s}
+.cform input:not([type=checkbox]):focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(47,191,143,.18)}
+.cform input::placeholder{color:rgba(94,86,116,.45)}
+.cform [aria-invalid=true]{border-color:#D9485F!important}
+.privacy-box{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.55);border:1px dashed rgba(42,34,64,.18);font-size:13px;line-height:1.75;color:var(--sub)}
+.privacy-box p+p{margin-top:6px}
+.privacy-box strong{color:var(--ink)}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:700;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--green)}
+.check input[aria-invalid=true]{outline:2px solid #D9485F;outline-offset:2px}
+.cform .send{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:17px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--ink),#43356e);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 14px 30px -12px rgba(42,34,64,.55);transition:background .3s,translate .4s var(--ease)}
+.cform .send:hover{background:linear-gradient(135deg,var(--deep),var(--green))}
+.cform .send:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.cform .send:disabled{opacity:.65;cursor:progress}
+.form-msg{min-height:1.6em;text-align:center;font-size:15px;font-weight:700}
 .form-msg.ok{color:var(--deep)}
 .form-msg.err{color:#D9485F}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.contact .alt{margin-top:14px;font-size:14px;color:var(--sub)}
-.contact .alt a{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* mobile menu button */
+.menu-btn{display:none;flex:none;width:42px;height:42px;border:0;border-radius:50%;background:var(--ink);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .3s var(--ease),opacity .3s}
+.nav.open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav.open .menu-btn span:nth-child(2){opacity:0}
+.nav.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero: round scroll-down button */
+.btn.round{width:50px;height:50px;padding:0;justify-content:center}
+.btn.round svg{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+
+/* programs: 4 icon cards with tag + meta */
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.pcard{padding:26px 12px 24px}
+.pcard .top{display:flex;align-items:center;justify-content:space-between;padding:0 14px;transform:translateZ(40px)}
+.pcard .ico{--s:62px}
+.tag{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--c2);font-size:13px;font-weight:800;letter-spacing:.02em}
+.card p.meta{margin-top:auto;padding-top:18px;font-size:14px;font-weight:800;color:var(--c2)}
+
+/* rehab: chips + 5 steps */
+.side-r .badge{margin:18px 0 0}
+.rehab .chips{margin:0 0 26px}
+.steps.reveal{opacity:1;transform:none}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;list-style:none}
+.rs{position:relative;padding:24px 20px 26px}
+.rs .ico{--s:50px;margin-bottom:18px}
+.rs .no{position:absolute;right:18px;top:16px;font-size:30px;font-weight:900;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rs b{display:block;font-size:19px;letter-spacing:-.03em;margin-bottom:6px}
+.rs p{font-size:14.5px;line-height:1.6;color:var(--sub)}
+.rs:not(:last-child)::before{content:"";position:absolute;z-index:3;right:-13px;top:44px;width:10px;height:10px;border-top:3px solid var(--green);border-right:3px solid var(--green);border-radius:2px;transform:rotate(45deg)}
+.rs:hover{box-shadow:0 30px 70px -24px rgba(42,34,64,.35)}
+.rehab .d-arrow{left:auto;right:7vw;top:96px}
+
+/* news: three dated cards */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ncard{position:relative;padding:28px;display:flex;flex-direction:column;gap:22px;transition:translate .4s var(--ease),box-shadow .4s}
+.ncard:hover{translate:0 -6px;box-shadow:0 30px 70px -24px rgba(42,34,64,.35)}
+.ncard .cal{width:96px;height:104px}
+.ncard .cal b{font-size:40px;margin-top:12px}
+.ncard.in .cal{transform:none}
+.ncard h3{font-size:21px;letter-spacing:-.03em;margin-bottom:8px}
+.ncard p{font-size:15px;line-height:1.7;color:var(--sub)}
+#news .d-snow{left:auto;right:9vw;top:110px}
 
 /* footer with moving waves */
 footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);line-height:1.8;overflow:hidden}
@@ -273,13 +320,13 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 .ico::before{content:"";position:absolute;inset:5%;background:url(images/icons.webp) calc(var(--i) * 100% / 9) 0/1000% 100% no-repeat;mix-blend-mode:multiply;transform:scale(0) rotate(-40deg);transition:transform .9s cubic-bezier(.3,1.7,.5,1)}
 .ico.pop::before{transform:none;animation:icoFloat 4.6s ease-in-out 1.2s infinite}
 .ico::after{content:"";position:absolute;inset:-5px;border-radius:36%;border:2px solid var(--g,var(--green));opacity:0;pointer-events:none}
-:is(.value,.step,.links .glass):hover .ico::before{animation:icoJump .75s cubic-bezier(.3,1.6,.5,1)}
-:is(.value,.step,.links .glass):hover .ico::after{animation:icoRing .8s ease-out}
+:is(.value,.step,.card,.rs,.info-card):hover .ico::before{animation:icoJump .75s cubic-bezier(.3,1.6,.5,1)}
+:is(.value,.step,.card,.rs,.info-card):hover .ico::after{animation:icoRing .8s ease-out}
 @keyframes icoFloat{50%{transform:translateY(-4px) rotate(-5deg)}}
 @keyframes icoJump{30%{transform:translateY(-9px) scale(1.18) rotate(-10deg)}60%{transform:scale(.94) rotate(6deg)}}
 @keyframes icoRing{from{opacity:.9;transform:scale(.85)}to{opacity:0;transform:scale(1.4)}}
 .step .ico{--s:40px;margin-bottom:10px}
-.links .ico{--s:48px;margin-bottom:14px}
+
 
 /* quick menu on the right: top, blog, kakao, instagram */
 .quick{position:fixed;right:14px;top:50%;z-index:15;width:70px;display:flex;flex-direction:column;border-radius:36px;background:#fff;box-shadow:0 16px 40px -14px rgba(42,34,64,.35);overflow:hidden;translate:0 -50%;animation:quickIn .9s cubic-bezier(.3,1.5,.5,1) 1.6s backwards}
@@ -301,13 +348,30 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
 .toast.on{opacity:1;translate:-50% 0}
 .f-logo{display:block;width:200px;height:auto;margin:0 auto 14px}
 
+@media (max-width:1080px){
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .rs:nth-child(3)::before{display:none}
+}
 @media (max-width:900px){
-  .grid{grid-template-columns:1fr 1fr}
-  .links{grid-template-columns:1fr 1fr}
-  .links .send{grid-column:1/-1}
+  .grid,.grid.g4{grid-template-columns:1fr 1fr}
+  .news-grid{grid-template-columns:1fr}
+  .ncard{flex-direction:row;align-items:center}
+  .ncard .cal{flex:none}
+  .contact-grid{grid-template-columns:1fr}
 }
 @media (max-width:768px){
   .nav ul{display:none}
+  .nav .btn{display:none}
+  .menu-btn{display:flex}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:calc(100% + 10px);left:0;right:0;padding:10px;border-radius:26px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 50px -16px rgba(42,34,64,.3)}
+  .nav.open ul a{padding:14px 18px;font-size:16px}
+  .nav .pill{display:none}
+  .grid.g4{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:18px}
+  .rs:nth-child(3)::before{display:block}
+  .rs:not(:last-child)::before{right:auto;left:42px;top:auto;bottom:-14px;transform:rotate(135deg)}
+  .ncard{flex-direction:column;align-items:flex-start}
+  .info-card,.cform{padding:26px 22px}
   section{padding:110px 22px 80px}
   .hero{padding:84px 12px 44px}
   .right .col{margin-left:0}
@@ -330,8 +394,8 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   .q-ic svg{width:18px;height:18px}
 }
 @media (max-width:640px){
-  .links label.glass{padding:22px 14px}
-  .links input:not([type=checkbox]){font-size:16px} /* 16px: phones don't zoom in on focus */
+  .info-card dl{grid-template-columns:1fr;gap:4px}
+  .info-card dd{margin-bottom:10px}
   .photo{height:clamp(260px,92vw,420px)}
   .photo img{object-position:70% 50%}
 }
@@ -361,12 +425,14 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   <a class="logo" href="#top"><img src="images/logo-mark.png" width="32" height="32" alt="">우리두리 <small>사회적협동조합</small></a>
   <ul>
     <li class="pill" aria-hidden="true"></li>
-    <li><a href="#about">소개</a></li>
-    <li><a href="#programs">프로그램</a></li>
-    <li><a href="#voucher">바우처</a></li>
-    <li><a href="#news">소식</a></li>
+    <li><a href="#about">조합 소개</a></li>
+    <li><a href="#program">교육 프로그램</a></li>
+    <li><a href="#rehab">발달재활</a></li>
+    <li><a href="#news">지역소식</a></li>
+    <li><a href="#contact">문의</a></li>
   </ul>
   <a class="btn primary" href="#contact">상담 신청</a>
+  <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
 <nav class="quick" aria-label="바로가기">
@@ -386,22 +452,23 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
     </div>
     <div class="wrap hero-text">
       <div>
-        <p class="eyebrow reveal">우리두리사회적협동조합 · 경기도 양주</p>
-        <h1>아이들의 <span class="grad">밝은 웃음</span>과<br>건강한 성장을 함께합니다</h1>
+        <p class="eyebrow reveal">우리두리 사회적협동조합</p>
+        <h1>아이와 마을이<br><span class="grad">같이 자라는 곳</span></h1>
       </div>
       <div class="side">
-        <p class="lead reveal">미술과 음악으로 마음을 잇는 <span style="white-space:nowrap">아동·청소년</span> <span style="white-space:nowrap">교육·심리·돌봄</span> 기관입니다.</p>
+        <p class="lead reveal">아이와 마을이 함께 자라는 곳, 우리두리 사회적협동조합입니다.</p>
         <div class="cta reveal">
-          <a class="btn primary" href="#programs">프로그램 보기</a>
-          <a class="btn ghost" href="#voucher">2027 바우처 신규 모집</a>
+          <a class="btn primary" href="#program">교육 프로그램 보기</a>
+          <a class="btn ghost" href="#rehab">발달재활 안내</a>
+          <a class="btn ghost round" href="#about" aria-label="아래로"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </div>
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="track">
-    <span>미술심리상담</span><span>미술재활</span><span>문화예술교육</span><span>디지털 드로잉</span><span>스마트 아트</span><span>바이올린</span><span>공유학교</span><span>방학 프로그램</span>
-    <span>미술심리상담</span><span>미술재활</span><span>문화예술교육</span><span>디지털 드로잉</span><span>스마트 아트</span><span>바이올린</span><span>공유학교</span><span>방학 프로그램</span>
+    <span>미술</span><span>놀이</span><span>독서</span><span>부모 모임</span><span>언어</span><span>감각통합</span><span>발달재활</span><span>지역소식</span>
+    <span>미술</span><span>놀이</span><span>독서</span><span>부모 모임</span><span>언어</span><span>감각통합</span><span>발달재활</span><span>지역소식</span>
   </div></div>
 
   <section class="right" id="about" data-scene>
@@ -410,64 +477,61 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
       <path pathLength="1" style="--dc:var(--yellow)" d="M88 10 L97 3 M91 20 L100 18"/>
     </svg>
     <div class="wrap"><div class="col">
-      <p class="eyebrow reveal">우리두리는</p>
-      <h2 class="reveal">각자의 속도로,<br><span class="grad">각자의 색으로.</span></h2>
-      <p class="body scrub">우리두리는 아동·청소년의 건강한 성장과 발달을 지원하는 교육·심리·돌봄 전문기관입니다. 경기도 양주에서 아이들과 가족을 만나며, 정서와 예술을 잇는 프로그램을 운영합니다.</p>
+      <p class="eyebrow reveal">조합 소개</p>
+      <h2 class="reveal">부모와 선생님이<br><span class="grad">함께 만든 조합</span></h2>
+      <p class="body scrub">우리두리는 동네 부모들과 선생님들이 함께 만든 사회적협동조합입니다. 아이 한 명 한 명의 속도에 맞춰 배우고 놀 수 있는 자리를 지역 안에 만들고 있습니다.</p>
       <figure class="coop reveal">
         <div class="pic"><img src="images/about-coop.webp" width="1024" height="640" loading="lazy" decoding="async" alt="선생님과 부모님, 할머니, 아이들이 그림 도구가 놓인 책상 가운데에 손을 모으고 웃는 모습"></div>
         <figcaption>함께 만들고 함께 나누는 사회적협동조합</figcaption>
       </figure>
       <div class="values">
-        <div class="value glass reveal"><i class="ico" style="--i:0;--g:var(--green)" aria-hidden="true"></i><div><h3>각자의 속도를 존중해요</h3><p>아이마다 다른 속도와 표현 방식을 있는 그대로 바라봅니다.</p></div></div>
-        <div class="value glass reveal"><i class="ico" style="--i:1;--g:var(--sky)" aria-hidden="true"></i><div><h3>결과보다 과정을 봐요</h3><p>색을 고르고 선을 긋는 시간, 그 과정에서 나오는 생각과 표현을 살핍니다.</p></div></div>
-        <div class="value glass reveal"><i class="ico" style="--i:2;--g:var(--coral)" aria-hidden="true"></i><div><h3>지역과 함께 자라요</h3><p>지역사회 안에서 아이들과 가족이 편안하게 배우고 만날 수 있는 환경을 만듭니다.</p></div></div>
+        <div class="value glass reveal"><i class="ico" style="--i:7;--g:var(--coral)" aria-hidden="true"></i><div><h3>함께 키웁니다</h3><p>부모, 교사, 이웃이 조합원으로 같이 운영합니다.</p></div></div>
+        <div class="value glass reveal"><i class="ico" style="--i:0;--g:var(--green)" aria-hidden="true"></i><div><h3>아이 속도에 맞춥니다</h3><p>비교하지 않고 아이마다 다른 성장 과정을 존중합니다.</p></div></div>
+        <div class="value glass reveal"><i class="ico" style="--i:2;--g:var(--sky)" aria-hidden="true"></i><div><h3>마을 안에 있습니다</h3><p>가까운 곳에서 꾸준히 다닐 수 있는 지역 기관입니다.</p></div></div>
       </div>
-      <p class="note reveal">사회적협동조합은 이익을 나누기보다 지역의 공익을 위해 운영되는 비영리 법인입니다.</p>
     </div></div>
   </section>
 
-  <section class="programs" id="programs" data-scene>
+  <section class="programs" id="program" data-scene>
     <svg class="doodle d-swirl reveal" viewBox="0 0 100 100" aria-hidden="true">
       <path pathLength="1" d="M52 50 C52 46 58 46 58 51 C58 58 47 59 45 51 C43 41 58 36 64 46 C71 58 58 70 46 67 C32 63 30 44 40 36 C52 26 72 32 76 48"/>
     </svg>
     <div class="wrap">
       <div class="head">
-        <div><p class="eyebrow reveal">프로그램</p><h2 class="reveal">마음과 예술이<br><span class="grad">만나는 시간</span></h2></div>
-        <p class="body reveal">미술과 음악, 디지털 도구를 매개로 아이마다 맞는 방식으로 참여할 수 있도록 돕습니다.</p>
+        <div><p class="eyebrow reveal">교육 프로그램</p><h2 class="reveal">놀이와 표현으로<br><span class="grad">함께 자라요</span></h2></div>
+        <p class="body reveal">놀이와 표현 활동을 중심으로 연령별 소그룹 수업을 운영합니다.</p>
       </div>
-      <div class="grid">
-        <article class="card glass reveal" style="--c:#FF8FA3;--c2:#E2566F"><div class="pic"><img src="images/prog-01.webp" width="800" height="500" loading="lazy" decoding="async" alt="선생님 곁에서 아이가 크레파스로 집과 가족을 그리는 모습"><span class="num">01</span></div><h3>미술심리상담</h3><p>그림과 색으로 마음을 표현하고, 아이의 정서를 함께 살펴요.</p></article>
-        <article class="card glass reveal" style="--c:#FFC94D;--c2:#C98E00"><div class="pic"><img src="images/prog-02.webp" width="800" height="500" loading="lazy" decoding="async" alt="선생님이 지켜보는 가운데 아이가 손으로 점토 그릇을 빚는 모습"><span class="num">02</span></div><h3>미술재활</h3><p>미술 활동으로 아이에게 필요한 발달과 성장을 차근차근 도와요.</p></article>
-        <article class="card glass reveal" style="--c:#5FD6B4;--c2:#1FA383"><div class="pic"><img src="images/prog-03.webp" width="800" height="500" loading="lazy" decoding="async" alt="앞치마를 두른 아이들이 이젤과 책상에서 즐겁게 그림을 그리는 미술 수업"><span class="num">03</span></div><h3>문화예술교육</h3><p>다양한 예술 경험으로 표현력과 자신감을 키워요.</p></article>
-        <article class="card glass reveal" style="--c:#7DB8FF;--c2:#3B82D6"><div class="pic"><img src="images/prog-04.webp" width="800" height="500" loading="lazy" decoding="async" alt="아이가 태블릿에 펜으로 공룡 그림을 그리는 디지털 드로잉 수업"><span class="num">04</span></div><h3>디지털 드로잉 · 스마트 아트</h3><p>AI 융합수업으로 새로운 도구를 만지며 상상을 그려봐요.</p></article>
-        <article class="card glass reveal" style="--c:#A98BFF;--c2:#7A5AE0"><div class="pic"><img src="images/prog-05.webp" width="800" height="500" loading="lazy" decoding="async" alt="선생님이 활 잡는 손을 잡아 주며 아이에게 바이올린을 가르치는 모습"><span class="num">05</span></div><h3>바이올린 음악</h3><p>소리를 듣고 연주를 익히며 집중과 성취를 경험해요.</p></article>
-        <article class="card glass reveal" style="--c:#9BE37A;--c2:#4C9A2A"><div class="pic"><img src="images/prog-06.webp" width="800" height="500" loading="lazy" decoding="async" alt="지역 축제의 협동조합 부스에서 가족과 아이들이 접시에 그림을 그리는 모습"><span class="num">06</span></div><h3>지역사회 연계</h3><p>바우처 사업, 공유학교, 방학 프로그램으로 지역과 함께해요.</p></article>
+      <div class="grid g4">
+        <article class="card pcard glass reveal" style="--c:#FFC94D;--c2:#B07C00"><div class="top"><i class="ico" style="--i:1;--g:#FFC94D" aria-hidden="true"></i><span class="tag">미술</span></div><h3>마음껏 그려요</h3><p>물감, 점토, 자연물로 생각을 자유롭게 표현하는 시간입니다.</p><p class="meta">5~9세 · 주 1회</p></article>
+        <article class="card pcard glass reveal" style="--c:#7DB8FF;--c2:#2F6FBF"><div class="top"><i class="ico" style="--i:5;--g:var(--sky)" aria-hidden="true"></i><span class="tag">놀이</span></div><h3>몸으로 놀아요</h3><p>규칙 있는 놀이로 친구와 어울리는 법을 익힙니다.</p><p class="meta">4~7세 · 주 2회</p></article>
+        <article class="card pcard glass reveal" style="--c:#5FD6B4;--c2:#1D7A60"><div class="top"><i class="ico" style="--i:9;--g:var(--mint)" aria-hidden="true"></i><span class="tag">독서</span></div><h3>같이 읽어요</h3><p>그림책을 함께 읽고 이야기를 나누며 말하기를 연습합니다.</p><p class="meta">6~10세 · 주 1회</p></article>
+        <article class="card pcard glass reveal" style="--c:#FF8FA3;--c2:#C9445C"><div class="top"><i class="ico" style="--i:6;--g:var(--coral)" aria-hidden="true"></i><span class="tag">부모</span></div><h3>부모 모임</h3><p>양육 고민을 나누고 전문가 이야기를 듣는 모임입니다.</p><p class="meta">월 1회</p></article>
       </div>
-      <p class="fine reveal">프로그램별 대상과 신청 방법, 모집 여부는 시기와 과정에 따라 달라질 수 있어요. 참여 전 문의해 주세요.</p>
     </div>
   </section>
 
-  <section class="right" id="voucher" data-scene>
+  <section class="rehab" id="rehab" data-scene>
     <svg class="doodle d-arrow reveal" viewBox="0 0 140 100" aria-hidden="true">
       <path pathLength="1" d="M10 14 C50 2 98 20 112 74"/>
       <path pathLength="1" d="M97 63 L113 77 L124 59"/>
     </svg>
-    <div class="wrap"><div class="col" style="max-width:620px">
-      <div class="voucher-card glass reveal">
-        <span class="badge">2027 상반기 신규 모집</span>
-        <h2 style="font-size:clamp(30px,3.6vw,46px)">양주시 <span class="grad">바우처</span><br>지금 신청하세요</h2>
-        <div class="count"><small>신청 시작</small><b>1월 4일</b><span></span></div>
-        <div class="timeline">
-          <div class="step on"><i class="ico" style="--i:3;--g:var(--green)" aria-hidden="true"></i><small>신청</small><b>1.4 ~ 1.15</b></div>
-          <div class="step"><i class="ico" style="--i:4;--g:var(--sky)" aria-hidden="true"></i><small>선정 검토</small><b>1.15 ~ 1.27</b></div>
-          <div class="step"><i class="ico" style="--i:5;--g:var(--coral)" aria-hidden="true"></i><small>이용 기간</small><b>27.2.1 ~ 28.1.31</b></div>
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow reveal">발달재활</p><h2 class="reveal">아이에게 필요한<br><span class="grad">재활 서비스</span></h2></div>
+        <div class="side-r reveal">
+          <p class="body">언어, 놀이, 미술, 감각통합 등 아이에게 필요한 재활 서비스를 제공합니다.</p>
+          <span class="badge">발달재활서비스 바우처 이용 가능</span>
         </div>
-        <p class="info">지역사회서비스투자사업으로 아래 서비스를 이용할 수 있어요.</p>
-        <div class="chips"><span class="chip">우리아이심리지원서비스</span><span class="chip">아동정서발달지원서비스</span></div>
-        <p class="info"><b>신청 방법</b> 신분증과 증빙서류를 챙겨 주소지 행정복지센터에 방문 신청<br><b>프로그램 문의</b> 031-852-5567<br><b>자격·서류 문의</b> 양주시청 사회복지과 031-8082-5706</p>
-        <a class="link" href="https://blog.naver.com/wooriduri1004/224521310686" target="_blank" rel="noopener">자세한 안내 보기 →</a>
       </div>
-    </div></div>
+      <div class="chips reveal"><span class="chip">언어</span><span class="chip">놀이</span><span class="chip">미술</span><span class="chip">감각통합</span></div>
+      <ol class="steps reveal">
+        <li class="rs glass reveal"><span class="no">01</span><i class="ico" style="--i:6;--g:var(--sky)" aria-hidden="true"></i><b>상담 신청</b><p>전화나 아래 문의 양식으로 신청합니다.</p></li>
+        <li class="rs glass reveal"><span class="no">02</span><i class="ico" style="--i:3;--g:var(--green)" aria-hidden="true"></i><b>초기 상담</b><p>보호자와 만나 아이의 상황을 듣습니다.</p></li>
+        <li class="rs glass reveal"><span class="no">03</span><i class="ico" style="--i:4;--g:var(--yellow)" aria-hidden="true"></i><b>평가</b><p>아이에게 맞는 영역과 횟수를 정합니다.</p></li>
+        <li class="rs glass reveal"><span class="no">04</span><i class="ico" style="--i:5;--g:var(--coral)" aria-hidden="true"></i><b>수업 시작</b><p>정해진 일정으로 개별 수업을 진행합니다.</p></li>
+        <li class="rs glass reveal"><span class="no">05</span><i class="ico" style="--i:0;--g:var(--lime)" aria-hidden="true"></i><b>정기 상담</b><p>보호자와 진행 상황을 함께 점검합니다.</p></li>
+      </ol>
+    </div>
   </section>
 
   <section id="news" data-scene>
@@ -475,18 +539,16 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
       <path pathLength="1" d="M40 6 V74 M10 23 L70 57 M10 57 L70 23"/>
       <path pathLength="1" d="M33 12 L40 19 L47 12 M33 68 L40 61 L47 68 M14 33 L23 30 L20 21 M66 47 L57 50 L60 59 M14 47 L23 50 L20 59 M66 33 L57 30 L60 21"/>
     </svg>
-    <div class="wrap"><div class="col" style="max-width:640px">
-      <p class="eyebrow reveal">우리두리 소식</p>
-      <h2 class="reveal">이번 겨울,<br><span class="grad">함께 그려요</span></h2>
-      <div class="news-card glass reveal">
-        <div class="pic"><img src="images/news-winter.webp" width="1024" height="512" loading="lazy" decoding="async" alt="눈 내리는 창가 교실에서 아이들이 눈사람 그림을 그리는 겨울 미술 수업"><div class="snow" aria-hidden="true"></div></div>
-        <div class="cal"><small>2027 · 1월</small><b>5</b><em>화요일 시작</em></div>
-        <div>
-          <h3>초등학생 겨울방학 미술교실</h3>
-          <p class="info">2027년 1월 5일(화)부터 매주 화요일 오후 2시. 미술 활동으로 생각과 느낌을 표현하는 시간이에요. 세부 일정과 신청 방법은 확정 후 공식 채널에 안내합니다.</p>
-        </div>
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow reveal">지역소식</p><h2 class="reveal">마을에서 전하는<br><span class="grad">우리두리 소식</span></h2></div>
       </div>
-    </div></div>
+      <div class="news-grid">
+        <article class="ncard glass reveal"><div class="cal"><small>2026 · 12월</small><b>10</b></div><div><h3>겨울방학 특별 프로그램 모집</h3><p>1월 한 달 동안 진행하는 미술·놀이 프로그램 참여자를 모집합니다.</p></div></article>
+        <article class="ncard glass reveal"><div class="cal"><small>2026 · 11월</small><b>28</b></div><div><h3>마을 작은 전시회 열려</h3><p>아이들이 한 해 동안 그린 그림을 주민센터 1층에 전시했습니다.</p></div></article>
+        <article class="ncard glass reveal"><div class="cal"><small>2026 · 11월</small><b>12</b></div><div><h3>조합원 정기 모임 안내</h3><p>12월 정기 모임에서 내년 운영 계획을 함께 이야기합니다.</p></div></article>
+      </div>
+    </div>
   </section>
 
   <section class="contact" id="contact" data-scene>
@@ -495,31 +557,43 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
       <path pathLength="1" style="--dc:var(--green)" d="M24 48 C25 56 29 60 37 61 C29 62 25 66 24 74 C23 66 19 62 11 61 C19 60 23 56 24 48 Z"/>
     </svg>
     <div class="wrap">
-      <p class="eyebrow reveal">상담 신청</p>
-      <h2 class="reveal">아이의 이야기를<br><span class="grad">들려주세요</span></h2>
-      <p class="body reveal">이름과 전화번호를 남겨 주시면 확인 후 상담 일정을 연락드려요.</p>
-      <!-- no script: posts straight to the 우리두리 Google Form inbox, so names and numbers never land in a URL -->
-      <form class="links" id="apply" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSfDXnIgINoU25D516QRV0FgcZYbhMSY6_cTq7aMBgsG3kHNhg/formResponse">
-        <label class="glass reveal"><i class="ico" style="--i:3;--g:var(--green)" aria-hidden="true"></i><small>이름</small><input id="ap-name" name="entry.1161688276" autocomplete="name" maxlength="30" placeholder="홍길동" required></label>
-        <label class="glass reveal"><i class="ico" style="--i:6;--g:var(--sky)" aria-hidden="true"></i><small>전화번호</small><input id="ap-phone" name="entry.1166924153" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" pattern="0\d{1,2}-?\d{3,4}-?\d{4}" required></label>
-        <button class="glass reveal send" type="submit"><i class="ico" style="--i:5;--g:var(--coral)" aria-hidden="true"></i><small>상담 예약</small><b>신청하기 <span aria-hidden="true">→</span></b></button>
-        <input class="hp" id="ap-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="agree reveal">
-          <label><input type="checkbox" id="ap-agree" required> 개인정보 수집·이용에 동의해요 <em>(필수)</em></label>
-          <p>수집 항목: 이름, 전화번호 · 목적: 상담 예약 확인과 연락 · 보관: 우리두리가 관리하는 Google 드라이브, 상담 종료 후 1년 뒤 파기 · 동의하지 않으면 온라인 신청은 할 수 없고 전화로 신청할 수 있어요.</p>
+      <p class="eyebrow reveal">문의</p>
+      <h2 class="reveal">궁금한 점을<br><span class="grad">편하게 물어보세요</span></h2>
+      <div class="contact-grid">
+        <div class="info-card glass reveal">
+          <i class="ico" style="--i:2;--g:var(--green)" aria-hidden="true"></i>
+          <dl>
+            <dt>전화</dt><dd><a href="tel:0318525567">031-852-5567</a></dd>
+            <dt>주소</dt><dd>경기도 양주시 옥정로 148, 401호</dd>
+            <dt>블로그</dt><dd><a href="https://blog.naver.com/wooriduri1004" target="_blank" rel="noopener">blog.naver.com/wooriduri1004</a></dd>
+            <dt>인스타그램</dt><dd><a href="https://www.instagram.com/wooriduri.center" target="_blank" rel="noopener">@wooriduri.center</a></dd>
+          </dl>
         </div>
-        <p class="form-msg" role="status" aria-live="polite"></p>
-      </form>
-      <p class="alt reveal">전화로도 신청할 수 있어요 · <a href="tel:0318525567">031-852-5567</a></p>
+        <!-- no script: posts straight to the 우리두리 Google Form inbox, so names and numbers never land in a URL -->
+        <form class="cform glass reveal" id="apply" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSfDXnIgINoU25D516QRV0FgcZYbhMSY6_cTq7aMBgsG3kHNhg/formResponse">
+          <label>이름 <b>*</b><input id="ap-name" name="entry.1161688276" autocomplete="name" maxlength="30" placeholder="홍길동" required></label>
+          <label>연락처 <b>*</b><input id="ap-phone" name="entry.1166924153" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" pattern="0\d{1,2}-?\d{3,4}-?\d{4}" required></label>
+          <div class="privacy">
+            <div class="privacy-box">
+              <p><strong>개인정보 수집·이용 동의</strong></p>
+              <p>1. 수집 항목: 이름, 연락처<br>2. 수집 목적: 상담 예약 확인과 연락<br>3. 보유 기간: 우리두리가 관리하는 Google 드라이브에 보관, 상담 종료 후 1년 뒤 파기<br>4. 동의를 거부할 수 있으며, 거부 시 온라인 신청은 어렵고 전화로 신청할 수 있습니다.</p>
+            </div>
+            <label class="check"><input type="checkbox" id="ap-agree" required> 개인정보 수집·이용에 동의합니다. <b>*</b></label>
+          </div>
+          <input class="hp" id="ap-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="send" type="submit">문의 보내기 <span aria-hidden="true">→</span></button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <img class="f-logo" src="images/logo.png" width="480" height="295" loading="lazy" alt="우리두리 사회적협동조합 로고">
-  <b>우리두리사회적협동조합</b> · 경기도 양주시<br>
-  아이들의 밝은 웃음과 건강한 성장을 함께하는 곳 · © 2026 Wooriduri<br>
-  일부 이미지는 AI로 만든 이미지입니다.
+  <b>우리두리 사회적협동조합</b><br>
+  경기도 양주시 옥정로 148, 401호 · 031-852-5567<br>
+  © 2026 우리두리 사회적협동조합 · 일부 이미지는 AI로 만든 이미지입니다.
   <div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 110" preserveAspectRatio="none">
     <path class="w2" d="M0 50 Q180 20 360 50 T720 50 T1080 50 T1440 50 T1800 50 T2160 50 T2520 50 T2880 50 V110 H0 Z"/>
     <path class="w1" d="M0 66 Q180 40 360 66 T720 66 T1080 66 T1440 66 T1800 66 T2160 66 T2520 66 T2880 66 V110 H0 Z"/>
@@ -594,7 +668,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && s
 document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
 
 /* cards and contact tiles: a light spot follows the pointer; program cards tilt and tint the 3D blob */
-document.querySelectorAll('.card, .links .glass, .photo').forEach(el => el.addEventListener('pointermove', e => {
+document.querySelectorAll('.card, .rs, .ncard, .info-card, .photo').forEach(el => el.addEventListener('pointermove', e => {
   const r = el.getBoundingClientRect();
   el.style.setProperty('--mx', e.clientX - r.left + 'px'); el.style.setProperty('--my', e.clientY - r.top + 'px');
   if (fine && el.classList.contains('card')) el.style.transform = `rotateY(${((e.clientX - r.left) / r.width - .5) * 12}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 12}deg) translateZ(10px)`;
@@ -605,7 +679,7 @@ document.querySelectorAll('.card').forEach(c => {
 });
 
 /* magnetic buttons; the fill grows from where the pointer came in */
-if (fine) document.querySelectorAll('.btn, .links .send').forEach(b => {
+if (fine) document.querySelectorAll('.btn, .cform .send').forEach(b => {
   const k = b.classList.contains('btn') ? .3 : .1;
   const at = e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', e.clientX - r.left + 'px'); b.style.setProperty('--y', e.clientY - r.top + 'px'); return r; };
   b.addEventListener('pointerenter', e => { at(e); b.classList.add('ready'); });
@@ -758,7 +832,7 @@ if (!reduce) document.querySelectorAll('.snow').forEach(s => { s.innerHTML = Arr
 const icoIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   icoIO.unobserve(e.target);
-  const el = e.target, n = [...el.closest('.values, .timeline, .links').querySelectorAll('.ico')].indexOf(el);
+  const el = e.target, n = [...(el.closest('.values, .grid, .steps, .contact-grid') || document).querySelectorAll('.ico')].indexOf(el);
   setTimeout(() => { el.classList.add('pop'); const r = el.getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top + r.height / 2, getComputedStyle(el).getPropertyValue('--g').trim(), 12, .6); }, 350 + n * 160);
 }), { threshold: .8 });
 document.querySelectorAll('.ico').forEach(el => icoIO.observe(el));
@@ -770,6 +844,11 @@ document.querySelectorAll('[data-soon]').forEach(a => a.addEventListener('click'
   toast.textContent = a.dataset.soon; toast.classList.add('on');
   clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 3200);
 }));
+
+/* mobile menu */
+const navEl = document.querySelector('.nav'), menuBtn = navEl.querySelector('.menu-btn');
+menuBtn.addEventListener('click', () => { const o = navEl.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+navEl.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => { navEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
 
 /* booking form: name + phone go quietly to the 우리두리 Google Form inbox (no-cors: the reply can't be read, staff get an email per request) */
 const apForm = document.getElementById('apply'), apName = apForm.querySelector('#ap-name'), apPhone = apForm.querySelector('#ap-phone'), apAgree = apForm.querySelector('#ap-agree'), apSend = apForm.querySelector('.send'), apMsg = apForm.querySelector('.form-msg');
@@ -975,7 +1054,7 @@ function start() {
 
   // --- scroll choreography: each section has a blob spot and a palette ---
   const sections = [...document.querySelectorAll('[data-scene]')];
-  const clear = [...document.querySelectorAll('.hero h1, .hero .side, .eyebrow, h2, p.body, .links')], tp = new THREE.Vector3(); // text the toys keep away from
+  const clear = [...document.querySelectorAll('.hero h1, .hero .side, .eyebrow, h2, p.body, .contact-grid')], tp = new THREE.Vector3(); // text the toys keep away from
   const heroText = clear.filter(el => el.closest('.hero')); // the blob keeps off this one
   const X = mobile ? [0, 0, 0, 0, 0, 0] : [-2.2, -2.2, 2.6, -2.3, 2.2, 0];
   const Y = mobile ? [0, 0, 0, 0, 0, -2.6] : [0, 0, -.4, 0, 0, -2.7];
