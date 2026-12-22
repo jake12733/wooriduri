@@ -30,11 +30,12 @@ h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.04em;line-height:1.15;font-
 .card h2{font-size:19px;letter-spacing:-.03em;margin-bottom:6px}
 .card p.d{font-size:14px;color:var(--sub);line-height:1.6;margin-bottom:16px}
 label{display:block;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:8px}
-input,textarea{width:100%;padding:14px 16px;border:1px solid rgba(42,34,64,.14);border-radius:16px;background:rgba(255,255,255,.85);font:inherit;font-size:16px;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s}
-input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(47,191,143,.18)}
+input,textarea,select{width:100%;padding:14px 16px;border:1px solid rgba(42,34,64,.14);border-radius:16px;background:rgba(255,255,255,.85);font:inherit;font-size:16px;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(47,191,143,.18)}
 textarea{resize:vertical;min-height:96px;line-height:1.6}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row input{flex:1;min-width:200px}
+.row input,.row select{flex:1;min-width:200px}
+select{appearance:none;cursor:pointer;background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%235E5674%27 stroke-width=%272%27/%3E%3C/svg%3E") no-repeat right 16px center}
 .row input.pin{flex:0 0 190px;min-width:0;text-align:center;font-size:28px;letter-spacing:.5em;padding:12px 10px 12px 22px;font-weight:800}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;transition:background .25s,transform .2s,opacity .2s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
@@ -130,7 +131,10 @@ details[open] summary{margin-bottom:16px}
       <div class="card glass">
         <details>
           <summary>⚙ 설정</summary>
-          <label for="newPw">비밀번호 4자리 바꾸기</label>
+          <label for="modelSel">사용할 Claude 모델</label>
+          <form class="row" id="modelForm"><select id="modelSel"></select><button class="btn ghost" type="submit">적용</button></form>
+          <p class="msg" id="modelMsg"></p>
+          <label for="newPw" style="margin-top:18px">비밀번호 4자리 바꾸기</label>
           <form class="row" id="pwForm"><input id="newPw" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="새 숫자 4자리" required><button class="btn ghost" type="submit">변경</button></form>
           <p class="msg" id="pwMsg"></p>
           <label for="apiKey2" style="margin-top:18px">Claude API 키 교체</label>
@@ -158,6 +162,12 @@ async function call(body) {
   return r.json();
 }
 function say(el, text, kind) { el.textContent = text || ''; el.className = 'msg ' + (kind || ''); }
+function modelName(id) { return String(id || '').replace(/^claude-/, 'Claude ').replace(/-(\d+)-(\d+)$/, ' $1.$2').replace(/-(\d+)$/, ' $1').replace(/(opus|sonnet|haiku|fable)/, m => m[0].toUpperCase() + m.slice(1)); }
+async function loadModels() {
+  const r = await call({ action: 'models' }); if (!r.ok) return;
+  const sel = $('modelSel'); sel.innerHTML = '';
+  r.items.forEach(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.name; o.selected = m.id === r.current; sel.appendChild(o); });
+}
 function fmt(d) { const t = new Date(d); return t.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
 
 async function enter() {
@@ -167,7 +177,8 @@ async function enter() {
   $('loginView').classList.add('hide'); $('appView').classList.remove('hide'); $('logout').classList.remove('hide');
   $('keyCard').classList.toggle('hide', s.hasKey);
   $('modelPill').className = 'pill ' + (s.hasKey ? 'on' : 'off');
-  $('modelPill').textContent = s.hasKey ? 'Claude 연결됨' : 'API 키 필요';
+  $('modelPill').textContent = s.hasKey ? modelName(s.model) + ' 연결됨' : 'API 키 필요';
+  if (s.hasKey) loadModels();
   $('runBtn').disabled = !s.hasKey;
   $('prev').src = './?v=' + Date.now();
   loadHist();
@@ -214,6 +225,11 @@ async function saveKey(input, msgEl) {
 }
 $('keyForm').onsubmit = e => { e.preventDefault(); saveKey($('apiKey'), $('keyMsg')); };
 $('keyForm2').onsubmit = e => { e.preventDefault(); saveKey($('apiKey2'), $('keyMsg2')); };
+$('modelForm').onsubmit = async e => {
+  e.preventDefault(); say($('modelMsg'), '바꾸는 중…', 'wait');
+  const r = await call({ action: 'setModel', model: $('modelSel').value });
+  if (r.ok) { say($('modelMsg'), r.name + '(으)로 바꿨어요.', 'ok'); $('modelPill').textContent = r.name + ' 연결됨'; } else say($('modelMsg'), r.error, 'err');
+};
 $('pwForm').onsubmit = async e => {
   e.preventDefault();
   const r = await call({ action: 'setPw', newPw: $('newPw').value });
