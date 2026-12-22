@@ -68,6 +68,8 @@ main,header,footer{position:relative;z-index:1}
 .nav ul a{position:relative;z-index:1;display:block;padding:9px 15px;border-radius:999px;transition:color .3s}
 .nav ul a:hover{color:var(--ink)}
 .nav ul a.on{color:#fff}
+.nav ul a.nav-ai{margin-left:4px;padding:7px 14px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--green),var(--sky) 60%,var(--lav));box-shadow:0 8px 18px -8px rgba(125,184,255,.9);transition:transform .25s,box-shadow .25s}
+.nav ul a.nav-ai:hover{color:#fff;transform:translateY(-1px);box-shadow:0 10px 22px -8px rgba(169,139,255,.95)}
 .pill{position:absolute;top:0;left:0;width:0;height:100%;border-radius:999px;background:var(--green);opacity:0;box-shadow:0 8px 20px -8px rgba(47,191,143,.8);transition:left .55s cubic-bezier(.5,1.5,.4,1),width .55s cubic-bezier(.5,1.5,.4,1),opacity .3s}
 .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:translate .4s var(--ease),box-shadow .3s,color .3s}
 .btn::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:0;aspect-ratio:1;border-radius:50%;background:var(--fill);transform:translate(-50%,-50%);transition:width .55s var(--ease)}
@@ -458,6 +460,7 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
     <li><a href="#rehab">발달재활</a></li>
     <li><a href="#news">지역소식</a></li>
     <li><a href="#contact">문의</a></li>
+    <li><a class="nav-ai" href="admin.html" title="AI 관리자 (비밀번호 4자리)">AI</a></li>
   </ul>
   <a class="btn primary" href="#contact">상담 신청</a>
   <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
