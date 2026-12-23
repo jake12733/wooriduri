@@ -192,10 +192,10 @@ details[open] summary{margin-bottom:16px}
     </div>
 
     <h2 class="sec"><i>04</i>이용 종료 안내문</h2>
-    <p class="sec-d">2027년 1월 31일 바우처 지원이 끝나는 분께 드리는 안내문이에요. 서비스를 골라 보고, 인쇄하거나 링크를 학부모님께 보낼 수 있어요.</p>
+    <p class="sec-d">바우처 지원이 끝나는 분께 드리는 안내문이에요. 종료일을 고르고, 서비스별로 보고 인쇄하거나 링크를 학부모님께 보낼 수 있어요.</p>
     <div class="card glass">
-      <h2>이용 종료(예정) 안내문 · 2027년 1월</h2>
-      <p class="d">지원 종료일 2027년 1월 31일 · 연장 가능 최대 1회 · 제공기관 유니팝 아트센터</p>
+      <h2>이용 종료(예정) 안내문</h2>
+      <p class="d"><label>지원 종료일 <input type="date" id="enDate" value="2027-01-31" required style="font:inherit;font-weight:700;padding:4px 8px;border:1px solid rgba(0,0,0,.15);border-radius:8px;background:#fff"></label> · 연장 가능 최대 1회 · 제공기관 유니팝 아트센터</p>
       <ul class="hist">
         <li><div class="t"><b>아동정서발달지원 서비스</b><small>안내문 1쪽</small></div><a class="btn ghost sm" href="end-notice.html?s=1" target="_blank" rel="noopener">보기 · 인쇄</a><button class="btn ghost sm" type="button" data-copy="end-notice.html?s=1">링크 복사</button></li>
         <li><div class="t"><b>우리아이심리지원 서비스</b><small>안내문 1쪽</small></div><a class="btn ghost sm" href="end-notice.html?s=2" target="_blank" rel="noopener">보기 · 인쇄</a><button class="btn ghost sm" type="button" data-copy="end-notice.html?s=2">링크 복사</button></li>
@@ -429,6 +429,9 @@ async function loadSurvey() {
     '<td>' + esc(get(o, '문15)')) + '</td></tr>'; }).join('');
 }
 $('svReload').onclick = loadSurvey;
+// 이용 종료 안내문: 고른 종료일을 보기·복사 링크에 붙임 (이 기기에 기억)
+const enDate = $('enDate'), enSet = () => { const d = enDate.value || '2027-01-31'; localStorage.setItem('wd_end_date', d); document.querySelectorAll('a[href^="end-notice.html"], [data-copy^="end-notice.html"]').forEach(e => { const k = e.hasAttribute('data-copy') ? 'data-copy' : 'href'; e.setAttribute(k, e.getAttribute(k).split('&d=')[0] + '&d=' + d); }); };
+enDate.value = localStorage.getItem('wd_end_date') || enDate.value; enDate.onchange = enSet; enSet();
 document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { const u = new URL(b.dataset.copy, location.href).href; try { await navigator.clipboard.writeText(u); b.textContent = '복사됨'; } catch (x) { prompt('아래 링크를 복사해 주세요', u); } setTimeout(() => b.textContent = '링크 복사', 1500); });
 $('svCopy').onclick = async () => { try { await navigator.clipboard.writeText($('svUrl').textContent); $('svCopy').textContent = '복사됨'; } catch (x) { prompt('아래 링크를 복사해 주세요', $('svUrl').textContent); } setTimeout(() => $('svCopy').textContent = '링크 복사', 1500); };
 $('inqReload').onclick = loadInq;
