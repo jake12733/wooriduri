@@ -191,7 +191,19 @@ details[open] summary{margin-bottom:16px}
       </table></div>
     </div>
 
-    <h2 class="sec"><i>04</i>기록 · 설정</h2>
+    <h2 class="sec"><i>04</i>이용 종료 안내문</h2>
+    <p class="sec-d">2027년 1월 31일 바우처 지원이 끝나는 분께 드리는 안내문이에요. 서비스를 골라 보고, 인쇄하거나 링크를 학부모님께 보낼 수 있어요.</p>
+    <div class="card glass">
+      <h2>이용 종료(예정) 안내문 · 2027년 1월</h2>
+      <p class="d">지원 종료일 2027년 1월 31일 · 연장 가능 최대 1회 · 제공기관 유니팝 아트센터</p>
+      <ul class="hist">
+        <li><div class="t"><b>아동정서발달지원 서비스</b><small>안내문 1쪽</small></div><a class="btn ghost sm" href="end-notice.html?s=1" target="_blank" rel="noopener">보기 · 인쇄</a><button class="btn ghost sm" type="button" data-copy="end-notice.html?s=1">링크 복사</button></li>
+        <li><div class="t"><b>우리아이심리지원 서비스</b><small>안내문 1쪽</small></div><a class="btn ghost sm" href="end-notice.html?s=2" target="_blank" rel="noopener">보기 · 인쇄</a><button class="btn ghost sm" type="button" data-copy="end-notice.html?s=2">링크 복사</button></li>
+        <li><div class="t"><b>두 서비스 함께</b><small>한글 원본과 같은 2쪽</small></div><a class="btn ghost sm" href="end-notice.html?s=all" target="_blank" rel="noopener">보기 · 인쇄</a><a class="btn ghost sm" href="docs/end-notice-2027-01.hwpx" download="이용종료안내문(27년 1월).hwpx">한글 원본 받기</a></li>
+      </ul>
+    </div>
+
+    <h2 class="sec"><i>05</i>기록 · 설정</h2>
     <div class="grid2">
       <div class="card glass">
         <h2>수정 기록</h2>
@@ -405,6 +417,7 @@ async function loadSurvey() {
     '<td>' + esc(get(o, '문15)')) + '</td></tr>'; }).join('');
 }
 $('svReload').onclick = loadSurvey;
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { const u = new URL(b.dataset.copy, location.href).href; try { await navigator.clipboard.writeText(u); b.textContent = '복사됨'; } catch (x) { prompt('아래 링크를 복사해 주세요', u); } setTimeout(() => b.textContent = '링크 복사', 1500); });
 $('svCopy').onclick = async () => { try { await navigator.clipboard.writeText($('svUrl').textContent); $('svCopy').textContent = '복사됨'; } catch (x) { prompt('아래 링크를 복사해 주세요', $('svUrl').textContent); } setTimeout(() => $('svCopy').textContent = '링크 복사', 1500); };
 $('inqReload').onclick = loadInq;
 $('hideDone').onchange = drawInq;
