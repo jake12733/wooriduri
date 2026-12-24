@@ -183,8 +183,13 @@ details[open] summary{margin-bottom:16px}
     <div class="card glass">
       <div class="row" style="justify-content:space-between;margin-bottom:14px">
         <div class="row" style="gap:8px"><h2 style="margin:0">설문 응답 명단</h2><span class="pill on" id="svTotal">0명</span></div>
-        <div class="row" style="gap:8px"><button class="btn ghost sm" id="svReload" type="button">새로고침</button><a class="btn ghost sm" href="https://jake12733.github.io/academy-survey/admin.html" target="_blank" rel="noopener">전체 보기 · 한글/엑셀</a></div>
+        <div class="row" style="gap:8px"><button class="btn ghost sm" id="svReload" type="button">새로고침</button><a class="btn ghost sm" href="https://jake12733.github.io/academy-survey/admin.html" target="_blank" rel="opener">전체 보기 · 한글/엑셀</a></div>
       </div>
+      <form class="hide" id="svLogin" style="margin-bottom:14px">
+        <label for="svPw">설문 명단 비밀번호</label>
+        <div class="row"><input id="svPw" type="password" autocomplete="off" required><button class="btn primary" type="submit">명단 열기</button></div>
+        <p class="msg" id="svMsg"></p>
+      </form>
       <div class="logwrap"><table class="log" id="svTbl">
         <thead><tr><th>제출 일시</th><th>보호자</th><th>아동</th><th>연락처</th><th>서비스</th><th>설문일자</th><th>전반 만족도</th></tr></thead>
         <tbody><tr><td colspan="7" class="empty">불러오는 중…</td></tr></tbody>
@@ -364,7 +369,7 @@ $('loginForm').onsubmit = async e => {
   e.preventDefault(); PW = $('pw').value; say($('loginMsg'), '확인 중…', 'wait');
   const err = await enter(); say($('loginMsg'), err || '', err ? 'err' : ''); if (err) { $('pw').value = ''; $('pw').focus(); }
 };
-$('logout').onclick = () => { sessionStorage.removeItem('wd_admin_pw'); location.reload(); };
+$('logout').onclick = () => { sessionStorage.removeItem('wd_admin_pw'); sessionStorage.removeItem('survey_admin_token_v1'); location.reload(); };
 
 async function saveKey(input, msgEl) {
   say(msgEl, '키 확인 중…', 'wait');
@@ -409,10 +414,40 @@ $('undoBtn').onclick = async () => {
 };
 // 학부모 설문 (academy-survey 의 구글 시트 저장소에서 명단을 읽어 옴)
 const SURVEY_API = 'https://script.google.com/macros/s/AKfycbzP-nTpqNsfCDmdX6gy5SgciDjKlWlm9oLGiGv84_fN7y3LMxTzz2D1PYZfn569Xa46BQ/exec';
+const SV_TOKEN = 'survey_admin_token_v1'; // 설문 관리자 화면과 같은 이름이라, 여기서 열면 '전체 보기'도 열림
+const svPost = async b => (await fetch(SURVEY_API, { method: 'POST', body: JSON.stringify(b) })).json();
+function svLock(text) {
+  sessionStorage.removeItem(SV_TOKEN);
+  $('svLogin').classList.remove('hide'); $('svTotal').textContent = '잠김';
+  $('svTbl').tBodies[0].innerHTML = '<tr><td colspan="7" class="empty">비밀번호를 넣으면 명단이 보여요.</td></tr>';
+  say($('svMsg'), text, 'err');
+}
+$('svLogin').onsubmit = async e => {
+  e.preventDefault(); say($('svMsg'), '확인 중…', 'wait');
+  try {
+    // 잠금이 배포된 서버인지 확인한 뒤에만 비밀번호를 보냄
+    const s = await (await fetch(SURVEY_API + '?t=' + Date.now())).json();
+    if (!s.auth) { say($('svMsg'), '구글 Apps Script에 잠금 코드가 아직 배포되지 않았어요.', 'err'); return; }
+    const r = await svPost({ action: 'login', password: $('svPw').value });
+    if (!r.ok) { say($('svMsg'), r.error, 'err'); return; }
+    sessionStorage.setItem(SV_TOKEN, r.token); $('svPw').value = ''; say($('svMsg'), '');
+    loadSurvey();
+  } catch (x) { say($('svMsg'), '서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'err'); }
+};
 async function loadSurvey() {
-  const tb = $('svTbl').tBodies[0];
+  const tb = $('svTbl').tBodies[0], token = sessionStorage.getItem(SV_TOKEN);
   let rows;
-  try { const r = await (await fetch(SURVEY_API + '?action=list&t=' + Date.now())).json(); if (!r.ok) throw 0; rows = r.rows || []; }
+  try {
+    let r;
+    if (token) r = await svPost({ action: 'list', token });
+    else {
+      // 잠금이 배포된 서버면 비밀번호 칸을, 배포 전이면 지금까지처럼 명단을 보여 줌
+      if ((await (await fetch(SURVEY_API + '?t=' + Date.now())).json()).auth) { svLock(''); return; }
+      r = await (await fetch(SURVEY_API + '?action=list&t=' + Date.now())).json();
+    }
+    if (r.needLogin) { svLock('로그인 시간이 지났어요. 다시 넣어 주세요.'); return; }
+    if (!r.ok) throw 0; rows = r.rows || []; $('svLogin').classList.add('hide');
+  }
   catch (x) { tb.innerHTML = '<tr><td colspan="7" class="empty">설문 명단을 불러오지 못했어요.</td></tr>'; return; }
   $('svTotal').textContent = rows.length + '명';
   if (!rows.length) { tb.innerHTML = '<tr><td colspan="7" class="empty">아직 제출한 분이 없어요.</td></tr>'; return; }
