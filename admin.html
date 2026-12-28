@@ -69,6 +69,15 @@ select{appearance:none;cursor:pointer;background:rgba(255,255,255,.85) url("data
 .yr b{margin-left:6px;font-weight:800;opacity:.7}
 .yr.on{background:var(--deep);border-color:var(--deep);color:#fff}
 .yr.on b{opacity:.9}
+.svmonths{gap:5px;flex-wrap:wrap;margin:2px 0 10px;padding:10px;border-radius:16px;background:#F4FBF8;border:1px solid var(--line)}
+.mo{border:1px solid transparent;background:#fff;color:var(--ink);border-radius:10px;padding:6px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.mo b{margin-left:5px;font-weight:800;color:var(--deep);opacity:.8}
+.mo.on{background:var(--deep);color:#fff}
+.mo.on b{color:#fff;opacity:.9}
+.mo:disabled{background:transparent;color:#B7BEC4;cursor:default}
+.mo:disabled b{color:#C9CFD4}
+.log tr.mhead td{background:#EEF8F3;font-weight:800;color:var(--deep);font-size:13px;padding-top:10px;padding-bottom:10px}
+.log tr.mhead span{font-weight:600;color:#6B7780;margin-left:6px}
 .svsum{margin:0 0 12px;font-size:13px}
 .pill.off{background:#FFE9ED;color:#C9445C}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -180,7 +189,7 @@ details[open] summary{margin-bottom:16px}
     </div>
 
     <h2 class="sec"><i>03</i>사회서비스 모니터링 조사</h2>
-    <p class="sec-d">학부모님께 조사 링크를 보내면, 제출한 분이 아래 명단에 연도별로 바로 떠요. 문항별 답, 한글·엑셀 받기, 삭제는 '전체 보기'에서 할 수 있어요.</p>
+    <p class="sec-d">학부모님께 조사 링크를 보내면, 제출한 분이 아래 명단에 연도·월별로 바로 떠요. 문항별 답, 한글·엑셀 받기, 삭제는 '전체 보기'에서 할 수 있어요.</p>
     <div class="card glass">
       <h2>사회서비스 모니터링 조사 링크</h2>
       <p class="d">이 링크만 학부모님께 보내 주세요. 응답 명단 주소는 보내지 마세요.</p>
@@ -192,6 +201,7 @@ details[open] summary{margin-bottom:16px}
         <div class="row" style="gap:8px"><button class="btn ghost sm" id="svReload" type="button">새로고침</button><a class="btn ghost sm" href="https://jake12733.github.io/academy-survey/admin.html" target="_blank" rel="opener">전체 보기 · 한글/엑셀</a></div>
       </div>
       <div class="row svyears" id="svYears"></div>
+      <div class="row svmonths hide" id="svMonths"></div>
       <p class="d svsum" id="svSum"></p>
       <form class="hide" id="svLogin" style="margin-bottom:14px">
         <label for="svPw">설문 명단 비밀번호</label>
@@ -459,35 +469,57 @@ async function loadSurvey() {
   catch (x) { tb.innerHTML = '<tr><td colspan="7" class="empty">설문 명단을 불러오지 못했어요.</td></tr>'; return; }
   svRows = rows; svRender();
 }
-// 연도별 보기: 설문일자의 연도(없으면 제출 연도)로 묶음. 고른 연도는 이 기기에 기억
-let svRows = [], svYear = localStorage.getItem('wd_sv_year') || '';
+// 연도 > 월 보기: 설문일자 기준(없으면 제출 시각). 고른 연도·월은 이 기기에 기억
+let svRows = [], svYear = localStorage.getItem('wd_sv_year') || '', svMonth = localStorage.getItem('wd_sv_month') || '';
 const svGet = (o, k) => { const key = Object.keys(o).find(n => n.startsWith(k)); return key ? String(o[key] ?? '') : ''; };
 const svWhen = s => { const d = new Date(s); return isNaN(d) ? String(s || '') : d.toLocaleString('ko-KR', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); };
-const svYearOf = o => { const m = svGet(o, '설문일자').match(/20\d\d/); if (m) return m[0]; const t = new Date(svGet(o, '제출시각')); return isNaN(t) ? '기타' : String(t.getFullYear()); };
+const svYM = o => {
+  const m = svGet(o, '설문일자').match(/(20\d\d)\D{1,3}(\d{1,2})/);
+  if (m && +m[2] >= 1 && +m[2] <= 12) return [m[1], String(+m[2])];
+  const t = new Date(svGet(o, '제출시각')); return isNaN(t) ? ['기타', ''] : [String(t.getFullYear()), String(t.getMonth() + 1)];
+};
+const svKind = list => { const j = list.filter(o => /정서/.test(svGet(o, '세부 서비스'))).length, s = list.filter(o => /심리/.test(svGet(o, '세부 서비스'))).length, e = list.length - j - s;
+  return '정서 ' + j + '명 · 심리(우아심) ' + s + '명' + (e ? ' · 기타 ' + e + '명' : ''); };
+const svRow = o => { const ph = svGet(o, '연락처'), day = svGet(o, '설문일자'); return '<tr>' +
+  '<td class="t">' + esc(svWhen(svGet(o, '제출시각'))) + '</td>' +
+  '<td class="n">' + esc(svGet(o, '응답자')) + '</td>' +
+  '<td>' + esc(svGet(o, '이용자(아동)')) + '</td>' +
+  '<td class="p"><a href="tel:' + esc(ph.replace(/[^0-9+]/g, '')) + '">' + esc(ph) + '</a></td>' +
+  '<td>' + esc(svGet(o, '세부 서비스')) + '</td>' +
+  '<td class="t">' + esc(day.slice(0, 10)) + '</td>' +
+  '<td>' + esc(svGet(o, '문15)')) + '</td></tr>'; };
 function svRender() {
-  const tb = $('svTbl').tBodies[0], rows = svRows;
-  const count = {}; rows.forEach(o => { const y = svYearOf(o); count[y] = (count[y] || 0) + 1; });
-  const thisYear = String(new Date().getFullYear()); if (!count[thisYear]) count[thisYear] = 0;
-  const years = Object.keys(count).sort((a, b) => b.localeCompare(a));
-  if (svYear !== 'all' && !years.includes(svYear)) svYear = years.find(y => count[y]) || years[0];
-  $('svYears').innerHTML = years.map(y => '<button type="button" class="yr' + (y === svYear ? ' on' : '') + '" data-y="' + esc(y) + '">' + esc(y) + (y === '기타' ? '' : '년') + '<b>' + count[y] + '명</b></button>').join('') +
+  const tb = $('svTbl').tBodies[0], rows = svRows.slice().sort((a, b) => new Date(svGet(b, '제출시각')) - new Date(svGet(a, '제출시각')));
+  rows.forEach(o => o.__ym = svYM(o));
+  // 연도
+  const yc = {}; rows.forEach(o => { yc[o.__ym[0]] = (yc[o.__ym[0]] || 0) + 1; });
+  const thisYear = String(new Date().getFullYear()); if (!yc[thisYear]) yc[thisYear] = 0;
+  const years = Object.keys(yc).sort((a, b) => b.localeCompare(a));
+  if (svYear !== 'all' && !years.includes(svYear)) svYear = years.find(y => yc[y]) || years[0];
+  $('svYears').innerHTML = years.map(y => '<button type="button" class="yr' + (y === svYear ? ' on' : '') + '" data-y="' + esc(y) + '">' + esc(y) + (y === '기타' ? '' : '년') + '<b>' + yc[y] + '명</b></button>').join('') +
     '<button type="button" class="yr' + (svYear === 'all' ? ' on' : '') + '" data-y="all">전체<b>' + rows.length + '명</b></button>';
-  const list = rows.filter(o => svYear === 'all' || svYearOf(o) === svYear)
-    .sort((a, b) => new Date(svGet(b, '제출시각')) - new Date(svGet(a, '제출시각')));
-  const jung = list.filter(o => /정서/.test(svGet(o, '세부 서비스'))).length, sim = list.filter(o => /심리/.test(svGet(o, '세부 서비스'))).length;
+  // 월 (고른 연도 안에서)
+  const inYear = rows.filter(o => svYear === 'all' || o.__ym[0] === svYear);
+  const mc = {}; inYear.forEach(o => { mc[o.__ym[1]] = (mc[o.__ym[1]] || 0) + 1; });
+  const showMonths = svYear !== 'all' && svYear !== '기타';
+  if (showMonths && svMonth !== 'all' && !mc[svMonth]) { const has = Object.keys(mc).map(Number).sort((a, b) => b - a); svMonth = has.length ? String(has[0]) : 'all'; }
+  if (!showMonths) svMonth = 'all';
+  $('svMonths').classList.toggle('hide', !showMonths);
+  $('svMonths').innerHTML = showMonths ? '<button type="button" class="mo' + (svMonth === 'all' ? ' on' : '') + '" data-m="all">연간 전체<b>' + inYear.length + '</b></button>' +
+    Array.from({ length: 12 }, (_, i) => String(i + 1)).map(m => '<button type="button" class="mo' + (m === svMonth ? ' on' : '') + '" data-m="' + m + '"' + (mc[m] ? '' : ' disabled') + '>' + m + '월<b>' + (mc[m] || 0) + '</b></button>').join('') : '';
+  const list = inYear.filter(o => svMonth === 'all' || o.__ym[1] === svMonth);
+  const label = svYear === 'all' ? '전체' : (svYear + (svYear === '기타' ? '' : '년') + (svMonth === 'all' ? ' 연간' : ' ' + svMonth + '월'));
   $('svTotal').textContent = list.length + '명';
-  $('svSum').textContent = (svYear === 'all' ? '전체' : svYear + '년') + ' · 정서 ' + jung + '명 · 심리(우아심) ' + sim + '명' + (list.length - jung - sim ? ' · 기타 ' + (list.length - jung - sim) + '명' : '');
-  if (!list.length) { tb.innerHTML = '<tr><td colspan="7" class="empty">' + (rows.length ? '이 연도에 제출한 분이 없어요.' : '아직 제출한 분이 없어요.') + '</td></tr>'; return; }
-  tb.innerHTML = list.map(o => { const ph = svGet(o, '연락처'), day = svGet(o, '설문일자'); return '<tr>' +
-    '<td class="t">' + esc(svWhen(svGet(o, '제출시각'))) + '</td>' +
-    '<td class="n">' + esc(svGet(o, '응답자')) + '</td>' +
-    '<td>' + esc(svGet(o, '이용자(아동)')) + '</td>' +
-    '<td class="p"><a href="tel:' + esc(ph.replace(/[^0-9+]/g, '')) + '">' + esc(ph) + '</a></td>' +
-    '<td>' + esc(svGet(o, '세부 서비스')) + '</td>' +
-    '<td class="t">' + esc(day.slice(0, 10)) + '</td>' +
-    '<td>' + esc(svGet(o, '문15)')) + '</td></tr>'; }).join('');
+  $('svSum').textContent = label + ' · ' + svKind(list);
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="7" class="empty">' + (rows.length ? '이 기간에 제출한 분이 없어요.' : '아직 제출한 분이 없어요.') + '</td></tr>'; return; }
+  if (svMonth !== 'all') { tb.innerHTML = list.map(svRow).join(''); return; }
+  // 연간·전체 보기: 연월별 머리줄로 묶어서 보여 줌
+  const groups = []; list.forEach(o => { const k = o.__ym[0] + '|' + o.__ym[1]; let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, y: o.__ym[0], m: o.__ym[1], items: [] }); g.items.push(o); });
+  groups.sort((a, b) => b.y.localeCompare(a.y) || (+b.m) - (+a.m));
+  tb.innerHTML = groups.map(g => '<tr class="mhead"><td colspan="7">' + esc(g.y) + (g.y === '기타' ? '' : '년 ' + esc(g.m) + '월') + ' <span>' + g.items.length + '명 · ' + svKind(g.items) + '</span></td></tr>' + g.items.map(svRow).join('')).join('');
 }
-$('svYears').onclick = e => { const b = e.target.closest('.yr'); if (!b) return; svYear = b.dataset.y; localStorage.setItem('wd_sv_year', svYear); svRender(); };
+$('svYears').onclick = e => { const b = e.target.closest('.yr'); if (!b) return; svYear = b.dataset.y; svMonth = ''; localStorage.setItem('wd_sv_year', svYear); localStorage.removeItem('wd_sv_month'); svRender(); };
+$('svMonths').onclick = e => { const b = e.target.closest('.mo'); if (!b || b.disabled) return; svMonth = b.dataset.m; localStorage.setItem('wd_sv_month', svMonth); svRender(); };
 $('svReload').onclick = loadSurvey;
 // 이용 종료 안내문: 고른 종료일을 보기·복사 링크에 붙임 (이 기기에 기억)
 const enDate = $('enDate'), enSet = () => { const d = enDate.value || '2027-01-31'; localStorage.setItem('wd_end_date', d); document.querySelectorAll('a[href^="end-notice.html"], [data-copy^="end-notice.html"]').forEach(e => { const k = e.hasAttribute('data-copy') ? 'data-copy' : 'href'; e.setAttribute(k, e.getAttribute(k).split('&d=')[0] + '&d=' + d); }); };
