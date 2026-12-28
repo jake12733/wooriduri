@@ -78,6 +78,15 @@ select{appearance:none;cursor:pointer;background:rgba(255,255,255,.85) url("data
 .mo:disabled b{color:#C9CFD4}
 .log tr.mhead td{background:#EEF8F3;font-weight:800;color:var(--deep);font-size:13px;padding-top:10px;padding-bottom:10px}
 .log tr.mhead span{font-weight:600;color:#6B7780;margin-left:6px}
+.svsvcs{gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.sv{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.sv b{margin-left:6px;opacity:.75}
+.sv.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sv.jung{border-color:#9FD8BE}.sv.jung.on{background:#1F9D6B;border-color:#1F9D6B;color:#fff}
+.sv.sim{border-color:#A9C6F0}.sv.sim.on{background:#3B74D1;border-color:#3B74D1;color:#fff}
+.log tr.shead td{font-weight:800;font-size:14px;padding-top:12px;padding-bottom:12px;color:#fff;background:#5B6770}
+.log tr.shead.jung td{background:#1F9D6B}.log tr.shead.sim td{background:#3B74D1}
+.log tr.shead span{font-weight:700;opacity:.85;margin-left:6px}
 .svsum{margin:0 0 12px;font-size:13px}
 .pill.off{background:#FFE9ED;color:#C9445C}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -202,6 +211,7 @@ details[open] summary{margin-bottom:16px}
       </div>
       <div class="row svyears" id="svYears"></div>
       <div class="row svmonths hide" id="svMonths"></div>
+      <div class="row svsvcs" id="svSvcs"></div>
       <p class="d svsum" id="svSum"></p>
       <form class="hide" id="svLogin" style="margin-bottom:14px">
         <label for="svPw">설문 명단 비밀번호</label>
@@ -470,7 +480,7 @@ async function loadSurvey() {
   svRows = rows; svRender();
 }
 // 연도 > 월 보기: 설문일자 기준(없으면 제출 시각). 고른 연도·월은 이 기기에 기억
-let svRows = [], svYear = localStorage.getItem('wd_sv_year') || '', svMonth = localStorage.getItem('wd_sv_month') || '';
+let svRows = [], svYear = localStorage.getItem('wd_sv_year') || '', svMonth = localStorage.getItem('wd_sv_month') || '', svSvc = localStorage.getItem('wd_sv_svc') || 'all';
 const svGet = (o, k) => { const key = Object.keys(o).find(n => n.startsWith(k)); return key ? String(o[key] ?? '') : ''; };
 const svWhen = s => { const d = new Date(s); return isNaN(d) ? String(s || '') : d.toLocaleString('ko-KR', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); };
 const svYM = o => {
@@ -507,18 +517,34 @@ function svRender() {
   $('svMonths').classList.toggle('hide', !showMonths);
   $('svMonths').innerHTML = showMonths ? '<button type="button" class="mo' + (svMonth === 'all' ? ' on' : '') + '" data-m="all">연간 전체<b>' + inYear.length + '</b></button>' +
     Array.from({ length: 12 }, (_, i) => String(i + 1)).map(m => '<button type="button" class="mo' + (m === svMonth ? ' on' : '') + '" data-m="' + m + '"' + (mc[m] ? '' : ' disabled') + '>' + m + '월<b>' + (mc[m] || 0) + '</b></button>').join('') : '';
-  const list = inYear.filter(o => svMonth === 'all' || o.__ym[1] === svMonth);
+  const period = inYear.filter(o => svMonth === 'all' || o.__ym[1] === svMonth);
+  // 서비스 나누기: 아동정서 / 우리아이심리
+  const SV = [{ k: 'jung', name: '아동정서발달지원서비스', short: '아동정서발달', re: /정서/ }, { k: 'sim', name: '우리아이심리지원서비스', short: '우리아이심리(우아심)', re: /심리/ }];
+  const svcOf = o => (SV.find(s => s.re.test(svGet(o, '세부 서비스'))) || { k: 'etc' }).k;
+  const sc = { jung: 0, sim: 0, etc: 0 }; period.forEach(o => sc[svcOf(o)]++);
+  if (!['all', 'jung', 'sim', 'etc'].includes(svSvc) || (svSvc === 'etc' && !sc.etc)) svSvc = 'all';
+  $('svSvcs').innerHTML = '<button type="button" class="sv' + (svSvc === 'all' ? ' on' : '') + '" data-s="all">둘 다 보기<b>' + period.length + '</b></button>' +
+    SV.map(s => '<button type="button" class="sv ' + s.k + (svSvc === s.k ? ' on' : '') + '" data-s="' + s.k + '">' + s.short + '<b>' + sc[s.k] + '</b></button>').join('') +
+    (sc.etc ? '<button type="button" class="sv' + (svSvc === 'etc' ? ' on' : '') + '" data-s="etc">기타<b>' + sc.etc + '</b></button>' : '');
+  const list = period.filter(o => svSvc === 'all' || svcOf(o) === svSvc);
   const label = svYear === 'all' ? '전체' : (svYear + (svYear === '기타' ? '' : '년') + (svMonth === 'all' ? ' 연간' : ' ' + svMonth + '월'));
   $('svTotal').textContent = list.length + '명';
-  $('svSum').textContent = label + ' · ' + svKind(list);
-  if (!list.length) { tb.innerHTML = '<tr><td colspan="7" class="empty">' + (rows.length ? '이 기간에 제출한 분이 없어요.' : '아직 제출한 분이 없어요.') + '</td></tr>'; return; }
-  if (svMonth !== 'all') { tb.innerHTML = list.map(svRow).join(''); return; }
-  // 연간·전체 보기: 연월별 머리줄로 묶어서 보여 줌
-  const groups = []; list.forEach(o => { const k = o.__ym[0] + '|' + o.__ym[1]; let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, y: o.__ym[0], m: o.__ym[1], items: [] }); g.items.push(o); });
-  groups.sort((a, b) => b.y.localeCompare(a.y) || (+b.m) - (+a.m));
-  tb.innerHTML = groups.map(g => '<tr class="mhead"><td colspan="7">' + esc(g.y) + (g.y === '기타' ? '' : '년 ' + esc(g.m) + '월') + ' <span>' + g.items.length + '명 · ' + svKind(g.items) + '</span></td></tr>' + g.items.map(svRow).join('')).join('');
+  $('svSum').textContent = label + ' · 아동정서 ' + sc.jung + '명 · 우리아이심리 ' + sc.sim + '명' + (sc.etc ? ' · 기타 ' + sc.etc + '명' : '');
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="7" class="empty">' + (svRows.length ? '이 기간·서비스에 제출한 분이 없어요.' : '아직 제출한 분이 없어요.') + '</td></tr>'; return; }
+  // 월 머리줄(연간·전체 보기일 때만)
+  const byMonth = items => {
+    if (svMonth !== 'all') return items.map(svRow).join('');
+    const groups = []; items.forEach(o => { const k = o.__ym[0] + '|' + o.__ym[1]; let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, y: o.__ym[0], m: o.__ym[1], items: [] }); g.items.push(o); });
+    groups.sort((a, b) => b.y.localeCompare(a.y) || (+b.m) - (+a.m));
+    return groups.map(g => '<tr class="mhead"><td colspan="7">' + esc(g.y) + (g.y === '기타' ? '' : '년 ' + esc(g.m) + '월') + ' <span>' + g.items.length + '명</span></td></tr>' + g.items.map(svRow).join('')).join('');
+  };
+  if (svSvc !== 'all') { tb.innerHTML = byMonth(list); return; }
+  const blocks = SV.concat([{ k: 'etc', name: '기타(서비스 미선택)' }]).map(s => ({ s, items: list.filter(o => svcOf(o) === s.k) })).filter(b => b.items.length || b.s.k !== 'etc');
+  tb.innerHTML = blocks.map(b => '<tr class="shead ' + b.s.k + '"><td colspan="7">' + esc(b.s.name) + ' <span>' + b.items.length + '명</span></td></tr>' +
+    (b.items.length ? byMonth(b.items) : '<tr><td colspan="7" class="empty">이 기간에 제출한 분이 없어요.</td></tr>')).join('');
 }
 $('svYears').onclick = e => { const b = e.target.closest('.yr'); if (!b) return; svYear = b.dataset.y; svMonth = ''; localStorage.setItem('wd_sv_year', svYear); localStorage.removeItem('wd_sv_month'); svRender(); };
+$('svSvcs').onclick = e => { const b = e.target.closest('.sv'); if (!b) return; svSvc = b.dataset.s; localStorage.setItem('wd_sv_svc', svSvc); svRender(); };
 $('svMonths').onclick = e => { const b = e.target.closest('.mo'); if (!b || b.disabled) return; svMonth = b.dataset.m; localStorage.setItem('wd_sv_month', svMonth); svRender(); };
 $('svReload').onclick = loadSurvey;
 // 이용 종료 안내문: 고른 종료일을 보기·복사 링크에 붙임 (이 기기에 기억)
