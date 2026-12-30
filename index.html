@@ -309,7 +309,11 @@ p.body{font-size:18px;line-height:1.75;color:var(--sub)}
 .sup-acc{font-weight:700}
 .sup-acc a{color:var(--deep);border-bottom:2px solid rgba(47,191,143,.45)}
 .sup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.sup-card{padding:28px}
+.sup-card{padding:16px 16px 26px}
+.sup-card h3,.sup-card p{padding:0 12px}
+.sup-card .pic{aspect-ratio:16/10;margin-bottom:20px;border-radius:16px}
+.sup-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;padding:22px 34px 22px 22px}
+.sup-hero .pic{aspect-ratio:16/10}
 .sup-card p{font-size:15px;line-height:1.7;color:var(--sub)}
 #news .d-snow{left:auto;right:9vw;top:110px}
 
@@ -394,6 +398,8 @@ footer{padding:40px 6vw 150px;text-align:center;font-size:13px;color:var(--sub);
   .grid,.grid.g4{grid-template-columns:1fr 1fr}
   .news-grid{grid-template-columns:1fr}
   .sup-grid{grid-template-columns:1fr}
+  .sup-hero{grid-template-columns:1fr;gap:20px;padding:18px 18px 26px}
+  .sup-hero h3,.sup-hero p{padding:0 8px}
   .ncard{flex-direction:row;align-items:center}
   .ncard .cal{flex:none}
   .contact-grid{grid-template-columns:1fr}
@@ -614,18 +620,21 @@ p.body,.lead,.card p,.ncard p,.rs p,.value p{letter-spacing:-.005em}
     <div class="wrap">
       <p class="eyebrow reveal">후원</p>
       <h2 class="reveal">아이들의 내일을<br><span class="grad">함께 키워 주세요</span></h2>
-      <div class="sup-box glass reveal">
-        <h3>후원 목적</h3>
-        <p>우리두리 사회적협동조합은 아이와 가족, 마을이 함께 자라는 지역 공동체를 만들어 가는 사회적협동조합입니다.<br>보내 주시는 소중한 후원금은 나눔의 실천이며, 지역 아이들을 위한 교육 프로그램과 발달재활 지원, 도움이 필요한 가정의 아이들을 위해 쓰입니다.</p>
+      <div class="sup-box sup-hero glass reveal">
+        <div class="pic"><img src="images/support-main.webp" width="1200" height="675" loading="lazy" decoding="async" alt="선생님과 아이들이 공부방 원목 책상에 둘러앉아 함께 그림을 그리며 웃는 모습"></div>
+        <div>
+          <h3>후원 목적</h3>
+          <p>우리두리 사회적협동조합은 아이와 가족, 마을이 함께 자라는 지역 공동체를 만들어 가는 사회적협동조합입니다.<br>보내 주시는 소중한 후원금은 나눔의 실천이며, 지역 아이들을 위한 교육 프로그램과 발달재활 지원, 도움이 필요한 가정의 아이들을 위해 쓰입니다.</p>
+        </div>
       </div>
       <div class="sup-box glass reveal">
         <h3>후원 내용</h3>
         <p class="sup-acc">후원 계좌는 전화 <a href="tel:0318661566">031-866-1566</a> 또는 <a href="https://pf.kakao.com/_kxmLDX/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 문의해 주시면 안내해 드립니다.</p>
       </div>
       <div class="sup-grid">
-        <article class="sup-card glass reveal"><h3>정기후원</h3><p>매월 정해진 금액으로 꾸준히 함께하는 후원</p></article>
-        <article class="sup-card glass reveal"><h3>목적후원</h3><p>교육 프로그램, 발달재활 등 특정 사업을 지정하여 후원</p></article>
-        <article class="sup-card glass reveal"><h3>물품후원</h3><p>교구·도서·학용품·간식·생활용품 등</p></article>
+        <article class="sup-card glass reveal"><div class="pic"><img src="images/support-regular.webp" width="1200" height="675" loading="lazy" decoding="async" alt="아이와 어른이 함께 종이 하트를 유리병에 넣는 모습"></div><h3>정기후원</h3><p>매월 정해진 금액으로 꾸준히 함께하는 후원</p></article>
+        <article class="sup-card glass reveal"><div class="pic"><img src="images/support-purpose.webp" width="1200" height="675" loading="lazy" decoding="async" alt="치료사 선생님과 아이가 원목 블록을 함께 쌓는 발달 놀이 수업"></div><h3>목적후원</h3><p>교육 프로그램, 발달재활 등 특정 사업을 지정하여 후원</p></article>
+        <article class="sup-card glass reveal"><div class="pic"><img src="images/support-goods.webp" width="1200" height="675" loading="lazy" decoding="async" alt="그림책과 학용품, 간식을 담은 후원 상자에 책을 넣는 모습"></div><h3>물품후원</h3><p>교구·도서·학용품·간식·생활용품 등</p></article>
       </div>
     </div>
   </section>
